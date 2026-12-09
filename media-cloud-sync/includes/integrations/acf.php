@@ -205,13 +205,9 @@ class Acf {
 			return false; // Failed not offloaded
 		}
 
-		$callers = debug_backtrace(); // phpcs:ignore
-		foreach ( $callers as $caller ) {
-			if ( isset( $caller['function'] ) && 'image_downsize' === $caller['function'] ) {
-				// Don't copy when downsizing the image, which would result in bringing back
-				// the newly cropped image from S3.
-				return false; // 'Skip when Copying back cropped file'
-			}
+		// Don't copy back while downsizing, or the newly cropped image would come back from the bucket.
+		if ( Utils::is_called_from( null, 'image_downsize', 0 ) ) {
+			return false;
 		}
 
 		// Copy back the original file for cropping

@@ -74,7 +74,7 @@ class Admin {
             delete_option( $this->token . '_do_activation_redirect' );
 
             if ( ! Utils::get_service() ) {
-                wp_redirect(
+                wp_safe_redirect(
                     admin_url( 'admin.php?page=' . $this->token . '-admin-ui#/configure' )
                 );
                 exit;
@@ -134,13 +134,14 @@ class Admin {
             )
         );
 
+        $filesystem = Utils::filesystem();
+        if (!$filesystem) {
+            return;
+        }
         foreach ($files as $file) {
-            if ((wp_mkdir_p($file['base'])) && (!file_exists(trailingslashit($file['base']) . $file['file']))  // If file not exist
-            ) {
-                if ($file_handle = @fopen(trailingslashit($file['base']) . $file['file'], 'w')) {
-                    fwrite($file_handle, $file['content']);
-                    fclose($file_handle);
-                }
+            $path = trailingslashit($file['base']) . $file['file'];
+            if (wp_mkdir_p($file['base']) && !file_exists($path)) {
+                $filesystem->put_contents($path, $file['content'], FS_CHMOD_FILE);
             }
         }
     }
@@ -204,8 +205,8 @@ class Admin {
             }
 
             // Enqueue custom backend script.
-            // wp-hooks: the admin app's extension API for add-ons.
-            wp_enqueue_script($this->token . '-backend', esc_url($this->assets_url) . 'js/backend.js', array('wp-i18n', 'wp-hooks'), $this->version, true);
+            // WordPress's React; wp-hooks is the admin app's extension API for add-ons.
+            wp_enqueue_script($this->token . '-backend', esc_url($this->assets_url) . 'js/backend.js', array('react', 'react-dom', 'wp-i18n', 'wp-hooks'), $this->version, true);
 
             // Localize a script.
             wp_localize_script(
@@ -245,7 +246,7 @@ class Admin {
         $screen = get_current_screen();
         if (in_array($screen->id, $this->hook_suffix)) {
             wp_register_style($this->token.'-backend',
-                esc_url($this->assets_url).'css/backend.css?nocache='.rand(0, 10000), array(), $this->version);
+                esc_url($this->assets_url).'css/backend.css?nocache='.wp_rand(0, 10000), array(), $this->version);
             wp_enqueue_style($this->token.'-backend');
         }
 
@@ -433,10 +434,10 @@ class Admin {
                     <h2>We Value Your Feedback</h2>
                     <p>We're sorry to see you go! Please let us know why you are deactivating this plugin. Your feedback is anonymous and will help us improve.</p>
                     <form method="POST">
-                        <input name="plugin_name" type="hidden" value="<?= esc_attr($this->token); ?>" required>
-                        <input name="website" type="hidden" value="<?= esc_url(get_site_url()); ?>" required>
-                        <input name="title" type="hidden" value="<?= esc_attr(get_bloginfo('name')); ?>" required>
-                        <input name="version" type="hidden" value="<?= esc_attr($this->version); ?>" required>
+                        <input name="plugin_name" type="hidden" value="<?php echo esc_attr($this->token); ?>" required>
+                        <input name="website" type="hidden" value="<?php echo esc_url(get_site_url()); ?>" required>
+                        <input name="title" type="hidden" value="<?php echo esc_attr(get_bloginfo('name')); ?>" required>
+                        <input name="version" type="hidden" value="<?php echo esc_attr($this->version); ?>" required>
                         
                         <div class="dw-wpmcs-reason">
                             <label><input type="radio" name="reason" value="I\'m only deactivating temporarily"> I'm only deactivating temporarily</label>

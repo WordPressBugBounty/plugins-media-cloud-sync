@@ -1,13 +1,12 @@
 <?php
 /**
  * Plugin Name: Media Cloud Sync
- * Version: 1.5.1
+ * Version: 1.5.2
  * Description: Media Cloud Sync helps to sync your wordpress media to the cloud based services like Amazon S3, DigitalOcean Spaces, Google Cloud Storage, Cloudflare R2 and S3 Compatible Services.
  * Author: Dudlewebs
  * Author URI: http://dudlewebs.com
  * License: GPLv2 or later
- * Requires at least: 5.9
- * Tested up to: 7.1
+ * Requires at least: 6.2
  * Requires PHP: 8.1
  * Text Domain: media-cloud-sync
  */
@@ -18,7 +17,7 @@ if (!defined('WPMCS_FILE')) {
     define('WPMCS_FILE', __FILE__);
 }
 
-define('WPMCS_VERSION', '1.5.1');
+define('WPMCS_VERSION', '1.5.2');
 define('WPMCS_PLUGIN_NAME', 'Media Cloud Sync');
 
 define('WPMCS_TOKEN', 'wpmcs');
@@ -35,19 +34,5 @@ define('WPMCS_DB_VERSION', '1.0.6');
 // Force DB upgrade using UI if needed
 define('WPMCS_DB_UPGRADE_VERSION', '1.0.0');
 
-add_action('plugins_loaded', 'wpmcs_load_plugin_textdomain');
 
 require WPMCS_INCLUDES_PATH . 'main.php';
-
-/**
- * Load Plugin textdomain.
- *
- * Load gettext translate for Plugin text domain.
- *
- * @return void
- * @since 1.0.0
- *
- */
-function wpmcs_load_plugin_textdomain(){
-    load_plugin_textdomain('media-cloud-sync');
-}

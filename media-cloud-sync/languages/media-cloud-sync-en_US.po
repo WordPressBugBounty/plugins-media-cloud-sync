@@ -26,8 +26,8 @@ msgid "Confirm"
 msgstr ""
 
 #: src/components/ConfirmDialog/index.jsx:13
-#: src/pages/ChooseCDN/index.jsx:246
-#: src/pages/MediaSettings/index.jsx:652
+#: src/pages/ChooseCDN/index.jsx:240
+#: src/pages/MediaSettings/index.jsx:654
 msgid "Cancel"
 msgstr ""
 
@@ -41,7 +41,7 @@ msgid "Remove files from server"
 msgstr ""
 
 #: src/components/ConnectionCard/index.jsx:108
-#: src/pages/ChooseCDN/index.jsx:310
+#: src/pages/ChooseCDN/index.jsx:304
 msgid "Private media"
 msgstr ""
 
@@ -419,79 +419,75 @@ msgstr ""
 msgid "Click the button to check the read status of your Provider."
 msgstr ""
 
-#: src/helper/index.js:106
+#: src/helper/index.js:101
 msgid "Maximum length exceeded"
 msgstr ""
 
-#: src/helper/index.js:123
+#: src/helper/index.js:118
 msgid "Invalid Format"
 msgstr ""
 
-#: src/helper/index.js:167
+#: src/helper/index.js:162
 msgid "Never"
 msgstr ""
 
-#: src/helper/index.js:94
+#: src/helper/index.js:89
 msgid "This field is required"
 msgstr ""
 
-#: src/pages/ChooseCDN/index.jsx:129
+#: src/pages/ChooseCDN/index.jsx:121
 #: src/pages/MediaSettings/index.jsx:356
 msgid "Please fix the highlighted errors before proceeding"
 msgstr ""
 
-#: src/pages/ChooseCDN/index.jsx:174
+#: src/pages/ChooseCDN/index.jsx:168
 msgid "Failed to save provider. Please try again."
 msgstr ""
 
-#: src/pages/ChooseCDN/index.jsx:185
+#: src/pages/ChooseCDN/index.jsx:179
 msgid "Saving Provider"
 msgstr ""
 
-#: src/pages/ChooseCDN/index.jsx:208
+#: src/pages/ChooseCDN/index.jsx:202
 #: src/pages/Configure/index.jsx:627
 msgid "Exit to Dashboard"
 msgstr ""
 
-#: src/pages/ChooseCDN/index.jsx:209
+#: src/pages/ChooseCDN/index.jsx:203
 #: src/pages/Configure/index.jsx:623
 msgid "Back to Settings"
 msgstr ""
 
-#: src/pages/ChooseCDN/index.jsx:216
+#: src/pages/ChooseCDN/index.jsx:210
 msgid "Configure storage before choosing a delivery provider."
 msgstr ""
 
-#: src/pages/ChooseCDN/index.jsx:222
+#: src/pages/ChooseCDN/index.jsx:216
 msgid "Configure Storage"
 msgstr ""
 
-#: src/pages/ChooseCDN/index.jsx:241
+#: src/pages/ChooseCDN/index.jsx:235
 msgid "Skip for now"
 msgstr ""
 
-#: src/pages/ChooseCDN/index.jsx:242
+#: src/pages/ChooseCDN/index.jsx:236
 msgid "Finish setup"
 msgstr ""
 
-#: src/pages/ChooseCDN/index.jsx:247
+#: src/pages/ChooseCDN/index.jsx:241
 msgid "Save"
 msgstr ""
 
-#: src/pages/ChooseCDN/index.jsx:322
+#: src/pages/ChooseCDN/index.jsx:316
 msgid "Provider Name"
 msgstr ""
 
-#: src/pages/ChooseCDN/index.jsx:325
+#: src/pages/ChooseCDN/index.jsx:319
 msgid "Enter Provider Name"
 msgstr ""
 
-#: src/pages/ChooseCDN/index.jsx:333
+#: src/pages/ChooseCDN/index.jsx:327
 msgid "Please enter a provider name"
-msgstr ""
-
-#: src/pages/ChooseCDN/index.jsx:76
-msgid "Enter the domain to deliver media from this provider."
 msgstr ""
 
 #: src/pages/Configure/Footer/index.jsx:14
@@ -647,23 +643,23 @@ msgstr ""
 msgid "Bulk tools"
 msgstr ""
 
-#: src/pages/MediaSettings/index.jsx:390
+#: src/pages/MediaSettings/index.jsx:392
 msgid "Failed to save settings. Please try again."
 msgstr ""
 
-#: src/pages/MediaSettings/index.jsx:401
+#: src/pages/MediaSettings/index.jsx:403
 msgid "Saving configuration"
 msgstr ""
 
-#: src/pages/MediaSettings/index.jsx:511
+#: src/pages/MediaSettings/index.jsx:513
 msgid "Settings"
 msgstr ""
 
-#: src/pages/MediaSettings/index.jsx:666
+#: src/pages/MediaSettings/index.jsx:668
 msgid "Save Changes"
 msgstr ""
 
-#: src/pages/MediaSettings/index.jsx:686
+#: src/pages/MediaSettings/index.jsx:688
 msgid "Enable"
 msgstr ""
 

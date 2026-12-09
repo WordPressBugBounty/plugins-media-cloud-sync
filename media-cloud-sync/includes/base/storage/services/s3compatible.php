@@ -11,6 +11,7 @@ use Dudlewebs\WPMCS\s3\Aws\S3\Exception\S3Exception;
 use Dudlewebs\WPMCS\s3\Aws\S3\MultipartUploader;
 use Dudlewebs\WPMCS\s3\Aws\Exception\MultipartUploadException;
 use Dudlewebs\WPMCS\s3\Aws\S3\ObjectUploader;
+use Dudlewebs\WPMCS\s3\GuzzleHttp\Psr7\LazyOpenStream;
 use Dudlewebs\WPMCS\s3\Aws\Command;
 use Exception;
 
@@ -263,7 +264,7 @@ class S3Compatible {
                 'message' => __('Bucket created successfully.', 'media-cloud-sync'),
                 'data'    => [
                     'Name'         => $bucket_name,
-                    'CreationDate' => date('Y-m-d\TH:i:s\Z'),
+                    'CreationDate' => gmdate('Y-m-d\TH:i:s\Z'),
                 ],
                 'code'    => 200,
                 'success' => true,
@@ -632,7 +633,7 @@ class S3Compatible {
      * @since 1.4.0
      */
     private function build_object_uploader($absolute_source_path, $key, $options = []) {
-        $handle = fopen($absolute_source_path, 'rb');
+        $handle = new LazyOpenStream($absolute_source_path, 'rb');
         $params = [];
         $cache_control = Utils::get_cache_control_header();
         if ($cache_control) {

@@ -265,9 +265,12 @@ class Upgrade {
         // Total count (once)
         if ( $state['total'] === null ) {
             $state['total'] = (int) $wpdb->get_var(
-                "SELECT COUNT(*) FROM {$table}
-                WHERE (original_source_path IS NULL OR original_source_path = '')
-                AND extra IS NOT NULL"
+                $wpdb->prepare(
+                    "SELECT COUNT(*) FROM %i
+                    WHERE (original_source_path IS NULL OR original_source_path = '')
+                    AND extra IS NOT NULL",
+                    $table
+                )
             );
 
             if ( ! $state['total'] ) {
@@ -279,12 +282,13 @@ class Upgrade {
         // Cursor-based fetch
         $rows = $wpdb->get_results(
             $wpdb->prepare(
-                "SELECT id, extra FROM {$table}
+                "SELECT id, extra FROM %i
                 WHERE id > %d
                 AND (original_source_path IS NULL OR original_source_path = '')
                 AND extra IS NOT NULL
                 ORDER BY id ASC
                 LIMIT %d",
+                $table,
                 $state['last_id'],
                 $limit
             ),
@@ -296,11 +300,8 @@ class Upgrade {
             return [ 'done' => true, 'percentage' => 100 ];
         }
 
-        $case_sp   = [];
-        $case_k    = [];
-        $case_ext  = [];
-        $ids       = [];
-        $max_id    = $state['last_id'];
+        $updated = 0;
+        $max_id  = $state['last_id'];
 
         foreach ( $rows as $r ) {
             $max_id = max( $max_id, (int) $r['id'] );
@@ -313,20 +314,27 @@ class Upgrade {
                 continue;
             }
 
-            $id = (int) $r['id'];
-
-            $ids[]      = $id;
-            $case_sp[]  = $wpdb->prepare( "WHEN id=%d THEN %s", $id, $r['extra'] ? $e['original']['source_path'] ?? '' : '' );
-            $case_k[]   = $wpdb->prepare( "WHEN id=%d THEN %s", $id, $r['extra'] ? $e['original']['key'] ?? '' : '' );
+            $source_path = $e['original']['source_path'];
+            $object_key  = $e['original']['key'];
 
             // Cleanup extra
             unset( $e['original'] );
-            $new_extra = Utils::maybe_serialize( $e );
 
-            $case_ext[] = $wpdb->prepare( "WHEN id=%d THEN %s", $id, $new_extra );
+            $wpdb->query(
+                $wpdb->prepare(
+                    "UPDATE %i SET original_source_path = %s, original_key = %s, extra = %s
+                    WHERE id = %d AND (original_source_path IS NULL OR original_source_path = '')",
+                    $table,
+                    $source_path,
+                    $object_key,
+                    Utils::maybe_serialize( $e ),
+                    (int) $r['id']
+                )
+            );
+            $updated++;
         }
 
-        if ( ! $ids ) {
+        if ( ! $updated ) {
             $state['last_id'] = $max_id;
             $state['stall']++;
             set_transient( $key, $state, DAY_IN_SECONDS );
@@ -337,18 +345,7 @@ class Upgrade {
             ];
         }
 
-        // Single UPDATE (migration + cleanup)
-        $wpdb->query(
-            "UPDATE {$table}
-            SET
-            original_source_path = CASE " . implode( ' ', $case_sp ) . " ELSE original_source_path END,
-            original_key         = CASE " . implode( ' ', $case_k )  . " ELSE original_key END,
-            extra                = CASE " . implode( ' ', $case_ext ) . " ELSE extra END
-            WHERE id IN (" . implode( ',', $ids ) . ")
-            AND (original_source_path IS NULL OR original_source_path = '')"
-        );
-
-        $state['done']     += count( $ids );
+        $state['done']     += $updated;
         $state['last_id']   = $max_id;
         $state['stall']     = 0;
 

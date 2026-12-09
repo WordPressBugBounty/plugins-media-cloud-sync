@@ -37,14 +37,14 @@ class Cdn {
         ) {
             $url_parts = explode($key, $url);
             if (!empty($url_parts[0])) {
-                $cdn_url = 'https://' . preg_replace('#^https?://#i', '', trim($settings['cdn_url']));
+                $cdn_url = self::base_url($settings);
                 $new_url = str_replace(trailingslashit($url_parts[0]), trailingslashit($cdn_url), $url);
                 $new_url = apply_filters('wpmcs_cdn_url', $new_url, $url, $cdn_url);
-                return preg_replace('/([^:])(\/{2,})/', '$1/', $new_url); // remove double slashes
+                return self::maybe_force_https(preg_replace('/([^:])(\/{2,})/', '$1/', $new_url), $settings); // remove double slashes
             }
         }
 
-        return $url;
+        return self::maybe_force_https($url, $settings);
     }
 
 
@@ -60,7 +60,7 @@ class Cdn {
             $settings['enable_cdn'] && !empty($settings['cdn_url']) &&
             isset($url) && !Utils::is_empty($url)
         ) {
-            $cdn_url = 'https://' . preg_replace('#^https?://#i', '', trim($settings['cdn_url']));
+            $cdn_url = self::base_url($settings);
             return (strpos($url, $cdn_url . '/') !== false);
         }
 
@@ -81,13 +81,26 @@ class Cdn {
             isset($settings['enable_cdn'], $settings['cdn_url']) &&
             $settings['enable_cdn'] && !empty($settings['cdn_url'])
         ) {
-            return 'https://' . preg_replace('#^https?://#i', '', trim($settings['cdn_url']));
+            return self::base_url($settings);
         }
 
         return '';
     }
 
     
+    // Force HTTPS (a common delivery option) upgrades any http:// media URL.
+    private static function maybe_force_https($url, $settings) {
+        return !empty($settings['force_https']) && is_string($url) ? preg_replace('#^http://#i', 'https://', $url) : $url;
+    }
+
+    // The custom domain as configured (https when it has no scheme); Force HTTPS makes it https.
+    private static function base_url($settings) {
+        $url  = trim((string) $settings['cdn_url']);
+        $host = preg_replace('#^https?://#i', '', $url);
+        $scheme = !empty($settings['force_https']) || !preg_match('#^http://#i', $url) ? 'https://' : 'http://';
+        return $scheme . $host;
+    }
+
     public static function instance(){
         if (is_null(self::$instance)) {
             self::$instance = new self();

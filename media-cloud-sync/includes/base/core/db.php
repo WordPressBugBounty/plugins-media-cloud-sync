@@ -44,7 +44,7 @@ class Db {
         $table_name = self::get_table_name();
         $queries = array();
         $charset_collate = $wpdb->get_charset_collate();
-        if($wpdb->get_var("SHOW TABLES LIKE '$table_name'") != $table_name) {
+        if($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table_name)) != $table_name) {
             $queries[] = "
                 CREATE TABLE {$table_name} (
                     id BIGINT(20) NOT NULL AUTO_INCREMENT,
@@ -141,7 +141,7 @@ class Db {
                             $credentials['config']['config_json'] = $config_json;
                             $updated = Utils::update_option('credentials', $credentials, Schema::getConstant('GLOBAL_SETTINGS_KEY'));
                             if ($updated) {
-                                unlink($config_json_path);
+                                wp_delete_file($config_json_path);
                             }
                         }
                     }
@@ -193,7 +193,7 @@ class Db {
                 );
                 foreach ($files_to_delete as $file) {
                     if (file_exists($file)) {
-                        @unlink($file); // deletes the file
+                        wp_delete_file($file);
                     }
                 }
             }
@@ -222,16 +222,20 @@ class Db {
              */
             $exists = $wpdb->get_var(
                 $wpdb->prepare(
-                    "SHOW COLUMNS FROM {$table_name} LIKE %s",
+                    "SHOW COLUMNS FROM %i LIKE %s",
+                    $table_name,
                     'original_source_path'
                 )
             );
 
             if ( ! $exists ) {
                 $wpdb->query(
-                    "ALTER TABLE {$table_name}
+                    $wpdb->prepare(
+                        "ALTER TABLE %i
                     ADD COLUMN original_source_path VARCHAR(1024) NOT NULL
-                    AFTER `key`"
+                    AFTER `key`",
+                        $table_name
+                    )
                 );
             }
 
@@ -240,16 +244,20 @@ class Db {
              */
             $exists = $wpdb->get_var(
                 $wpdb->prepare(
-                    "SHOW COLUMNS FROM {$table_name} LIKE %s",
+                    "SHOW COLUMNS FROM %i LIKE %s",
+                    $table_name,
                     'original_key'
                 )
             );
 
             if ( ! $exists ) {
                 $wpdb->query(
-                    "ALTER TABLE {$table_name}
+                    $wpdb->prepare(
+                        "ALTER TABLE %i
                     ADD COLUMN original_key VARCHAR(1024) NOT NULL
-                    AFTER original_source_path"
+                    AFTER original_source_path",
+                        $table_name
+                    )
                 );
             }
 
@@ -258,15 +266,19 @@ class Db {
              */
             $exists = $wpdb->get_var(
                 $wpdb->prepare(
-                    "SHOW INDEX FROM {$table_name} WHERE Key_name = %s",
+                    "SHOW INDEX FROM %i WHERE Key_name = %s",
+                    $table_name,
                     'uidx_original_source_path'
                 )
             );
 
             if ( ! $exists ) {
                 $wpdb->query(
-                    "ALTER TABLE {$table_name}
-                    ADD UNIQUE KEY uidx_original_source_path (original_source_path(190), id)"
+                    $wpdb->prepare(
+                        "ALTER TABLE %i
+                    ADD UNIQUE KEY uidx_original_source_path (original_source_path(190), id)",
+                        $table_name
+                    )
                 );
             }
 
@@ -275,15 +287,19 @@ class Db {
              */
             $exists = $wpdb->get_var(
                 $wpdb->prepare(
-                    "SHOW INDEX FROM {$table_name} WHERE Key_name = %s",
+                    "SHOW INDEX FROM %i WHERE Key_name = %s",
+                    $table_name,
                     'uidx_original_key'
                 )
             );
 
             if ( ! $exists ) {
                 $wpdb->query(
-                    "ALTER TABLE {$table_name}
-                    ADD UNIQUE KEY uidx_original_key (original_key(190), id)"
+                    $wpdb->prepare(
+                        "ALTER TABLE %i
+                    ADD UNIQUE KEY uidx_original_key (original_key(190), id)",
+                        $table_name
+                    )
                 );
             }
 
@@ -292,21 +308,25 @@ class Db {
              */
             $exists = $wpdb->get_var(
                 $wpdb->prepare(
-                    "SHOW INDEX FROM {$table_name} WHERE Key_name = %s",
+                    "SHOW INDEX FROM %i WHERE Key_name = %s",
+                    $table_name,
                     'idx_item_lookup'
                 )
             );
 
             if ( ! $exists ) {
                 $wpdb->query(
-                    "ALTER TABLE {$table_name}
+                    $wpdb->prepare(
+                        "ALTER TABLE %i
                     ADD KEY idx_item_lookup (
                         source_id,
                         source_type,
                         provider,
                         storage,
                         region
-                    )"
+                    )",
+                        $table_name
+                    )
                 );
             }
 
@@ -315,20 +335,24 @@ class Db {
              */
             $exists = $wpdb->get_var(
                 $wpdb->prepare(
-                    "SHOW INDEX FROM {$table_name} WHERE Key_name = %s",
+                    "SHOW INDEX FROM %i WHERE Key_name = %s",
+                    $table_name,
                     'idx_source_path_provider'
                 )
             );
 
             if ( ! $exists ) {
                 $wpdb->query(
-                    "ALTER TABLE {$table_name}
+                    $wpdb->prepare(
+                        "ALTER TABLE %i
                     ADD KEY idx_source_path_provider (
                         provider,
                         storage,
                         region,
                         source_path(190)
-                    )"
+                    )",
+                        $table_name
+                    )
                 );
             }
 

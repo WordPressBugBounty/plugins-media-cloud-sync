@@ -87,11 +87,11 @@ class Notices {
         );
 
         /* translators: 1: PRO version required, 2: installed PRO version. */
-        $message = esc_html(sprintf(__('Media Cloud Sync PRO is paused: this version of Media Cloud Sync needs PRO %1$s or later (installed: %2$s). Your settings and license are kept.', 'media-cloud-sync'), self::PRO_MIN_VERSION, WPMCS_PRO_VERSION));
+        $message = sprintf(__('Media Cloud Sync PRO is paused: this version of Media Cloud Sync needs PRO %1$s or later (installed: %2$s). Your settings and license are kept.', 'media-cloud-sync'), self::PRO_MIN_VERSION, WPMCS_PRO_VERSION);
 
         printf(
             '<div class="notice notice-error"><p>%1$s</p><p><a class="button button-primary" href="%2$s">%3$s</a></p></div>',
-            $message,
+            esc_html($message),
             esc_url($url),
             esc_html__('Update PRO now', 'media-cloud-sync')
         );
@@ -152,7 +152,7 @@ class Notices {
             return false;
         }
 
-        if (!version_compare(get_bloginfo('version'), '5.9', '>=')) {
+        if (!version_compare(get_bloginfo('version'), '6.2', '>=')) {
             add_action('admin_notices', [$this, 'wp_version_check_fail']);
             return false;
         }
@@ -180,7 +180,7 @@ class Notices {
      */
     public function wp_version_check_fail() {
         /* translators: 1: Plugin name, 2: WordPress version. */
-        $message = sprintf(esc_html__('%1$s requires WordPress version %2$s+. Because you are using an earlier version, the plugin is currently not running.', 'media-cloud-sync'), WPMCS_PLUGIN_NAME, '5.9');
+        $message = sprintf(esc_html__('%1$s requires WordPress version %2$s+. Because you are using an earlier version, the plugin is currently not running.', 'media-cloud-sync'), WPMCS_PLUGIN_NAME, '6.2');
         echo wp_kses_post(sprintf('<div class="notice notice-error is-dismissible">%s</div>', wpautop($message)));
     }
 }

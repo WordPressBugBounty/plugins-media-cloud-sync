@@ -5,9 +5,9 @@ Contributors: dudlewebs
 Tags: sync, cloud, offload, media, aws
 License: GPLv2 or later
 Requires PHP: 8.1
-Requires at least: 5.9
-Tested up to: 7.1
-Stable tag: 1.5.1
+Requires at least: 6.2
+Tested up to: 7.2
+Stable tag: 1.5.2
 
 Offload media to cloud storage (S3, DigitalOcean, Google Cloud, Cloudflare R2, S3 compatible Services) and rewrite URLs for seamless file delivery.
 
@@ -190,6 +190,35 @@ This plugin integrates with third-party services to enhance its functionality. B
   - **Data Sent**: User authentication data, file metadata (name, size, MIME type).
 
 == Changelog ==
+= 1.5.2 =
+* Feature: Works with Dudle Image Optimizer. New uploads are offloaded once they're optimized, WebP copies are offloaded and served with the image, and images optimized, restored or re-cropped later are uploaded again.
+* Bug Fix: Dudle Image Optimizer can optimize, restore and re-crop images already removed from your server: their files are copied back for the run and removed again afterwards.
+* Bug Fix: Image sizes Dudle Image Optimizer deletes or re-makes are also removed from the bucket.
+* Bug Fix: With Dudle Image Optimizer serving WebP by URL and AVIF in <picture>, offloaded images get their AVIF source too.
+* Bug Fix: An image Dudle Image Optimizer re-optimizes is uploaded once the run ends, not part-way through it.
+* Tweak: The original Dudle Image Optimizer keeps for restores is offloaded and removed from your server like the image's other files; Restore and "View original" still work, including restoring a PNG that was converted to JPEG.
+* Tweak: Old files Dudle Image Optimizer Pro keeps after a PNG to JPEG conversion stay in the bucket, at their old URLs, until it removes them.
+* Tweak: Dudle Image Optimizer's duplicates scan reads offloaded images straight from the bucket (as does its Pro AI alt text), and its missing width/height option covers them, without copying files to your server.
+* Bug Fix: When an image goes back to an earlier file name (e.g. an edit is restored), files whose names the old and new versions share are no longer deleted from the bucket, and files made again are uploaded instead of the old ones being reused.
+* Feature: Force HTTPS delivery option, on every delivery provider: media URLs are served over https even when the bucket or custom domain uses http://. Without it, URLs keep the scheme they're configured with, so an http:// custom domain is no longer changed to https:// (a domain without a scheme still uses https).
+* Bug Fix: Editing (rotate, flip, crop) or restoring an image removed from your server in the WordPress image editor no longer fails or breaks the image's file path; the file is copied back for the edit, and sizes the edit kept are no longer logged as missing.
+* Tweak: New `wpmcs_use_stream_wrapper` filter, to keep the local path an integration chose instead of the read-only stream wrapper.
+* Tweak: The `wpmcs_wait_for_generate_attachment_metadata` filter also receives the attachment ID and metadata.
+* Tweak: New `wpmcs_item_url` filter for the cloud URL of an offloaded file.
+* Tweak: Tested with WordPress 7.2.
+* Tweak: Settings save even when the storage or delivery status check fails. A delivery provider missing its domain only shows a warning, and media is served from your server until the domain is set.
+* Bug Fix: A line showed above disabled toggles (e.g. PRO previews) on the settings screens.
+* Tweak: The admin screens use the React that ships with WordPress instead of a bundled copy, so the plugin now needs WordPress 6.2 or later.
+* Bug Fix: After a reset, sites with a persistent object cache (e.g. Redis) could keep serving the plugin's deleted post and user meta.
+* Tweak: Code updates for WordPress.org Plugin Check: escaped output, translator comments, prepared queries, and WordPress file and date functions.
+* Tweak: Translations load automatically from WordPress.org, so the plugin no longer loads them itself.
+* Tweak: The admin screen's settings data is fully escaped for use inside a script tag.
+* Bug Fix: Translations for the admin screens didn't load, so those screens always showed English.
+* Bug Fix: With WordPress 7.1+ image processing in the browser (block editor, and in 7.2 the Media Library and media popup), a new image was offloaded before its sizes arrived. It now waits and offloads the image with all its sizes.
+* Bug Fix: When the browser finished a WordPress 7.1+ upload, the plugin skipped the `wpmcs_wait_for_generate_attachment_metadata` filter, so the image could be offloaded before other plugins were done with it.
+* Tweak: `wp mcs settings` shows setting values as JSON (e.g. `true`, `"https://cdn.example.com"`).
+* Tweak: Developer cleanup: Item::get_items_by_paths() always matches paths exactly, Utils::get_post_meta() no longer takes a $db_query argument, and the Media Library details response drops its unused `exclude` field.
+
 = 1.5.1 =
 * Tweak: PRO features now live entirely in the PRO add-on; this plugin only shows previews of them.
 * Tweak: Saving settings keeps settings this screen doesn't show (e.g. an add-on's) instead of clearing them.

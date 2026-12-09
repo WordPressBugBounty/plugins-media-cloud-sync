@@ -608,7 +608,7 @@ class Service {
         }
         $path_parts = pathinfo($save_path);
         if (!file_exists($path_parts['dirname'])) {
-            mkdir($path_parts['dirname'], 0755, true);
+            wp_mkdir_p($path_parts['dirname']);
         }
         return $this->service->object_to_server($key, $save_path);
     }

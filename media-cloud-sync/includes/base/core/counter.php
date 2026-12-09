@@ -151,20 +151,17 @@ class Counter {
                 }
                 // Fetch uploaded counts grouped by source type
                 $table_name = Db::get_table_name();
-                $query = "SELECT source_type, COUNT(*) AS count 
-                    FROM {$table_name} 
-                    WHERE provider=%s 
-                    AND storage=%s";
-
                 if(!empty(($region))) {
-                    $query .= " AND region=%s GROUP BY source_type";
-                    $query = $wpdb->prepare($query, $service, $bucket_name, $region);
+                    $results = $wpdb->get_results($wpdb->prepare(
+                        "SELECT source_type, COUNT(*) AS count FROM %i WHERE provider=%s AND storage=%s AND region=%s GROUP BY source_type",
+                        $table_name, $service, $bucket_name, $region
+                    ), ARRAY_A);
                 } else {
-                    $query .= " GROUP BY source_type";
-                    $query = $wpdb->prepare($query, $service, $bucket_name);
+                    $results = $wpdb->get_results($wpdb->prepare(
+                        "SELECT source_type, COUNT(*) AS count FROM %i WHERE provider=%s AND storage=%s GROUP BY source_type",
+                        $table_name, $service, $bucket_name
+                    ), ARRAY_A);
                 }
-
-                $results = $wpdb->get_results($query, ARRAY_A);
 
                 foreach ($results as $row) {
                     $source_key = $row['source_type'];

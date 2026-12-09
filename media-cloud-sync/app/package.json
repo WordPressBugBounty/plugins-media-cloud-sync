@@ -1,6 +1,6 @@
 {
 	"name": "media-cloud-sync-app",
-	"version": "1.5.1",
+	"version": "1.5.2",
 	"private": true,
 	"description": "Media Cloud Sync admin app (React). Builds to ../assets; see README.md.",
 	"main": "src/App.js",

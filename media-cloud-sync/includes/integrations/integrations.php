@@ -20,6 +20,7 @@ class Integration {
             'MediaLibrary',
             'Acf',
             'Imagify',
+            'DudleImageOptimizer',
             'WooCommerce',
         ];
 

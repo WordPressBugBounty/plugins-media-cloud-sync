@@ -33,7 +33,13 @@ yarn start
 ```
 
 Rebuilds on every change. To have the browser reload the WordPress admin after each
-rebuild, copy `.env-sample` to `.env` and set:
+rebuild, create `app/.env` with:
+
+```ini
+HOST=localhost
+PORT=3000
+PROXY=http://localhost/site/
+```
 
 | Key | Meaning |
 |---|---|

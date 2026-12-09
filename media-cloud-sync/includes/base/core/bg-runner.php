@@ -586,14 +586,10 @@ class BGRunner {
         ];
     }
 
-    /**
-     * Forces removal of the bg runner lock. This is a debug utility and should not be used in production.
-     * The lock is removed when the query string parameter 'force_reset_sync' is set to '1'.
-     * The purpose of this function is to allow for easy reset of the bg runner lock in debug environments.
-     * It is not intended for use in production and can potentially cause issues with the bg runner's operation.
-     */
+    // Hard reset of every job's state and lock: ?force_reset_sync=1 as an admin.
     public function force_remove_lock() {
-        if (isset($_GET['force_reset_sync']) && $_GET['force_reset_sync'] == '1') {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- admin-only recovery URL, kept nonce-free so support can share it; caps checked below.
+        if (isset($_GET['force_reset_sync']) && sanitize_key(wp_unslash($_GET['force_reset_sync'])) === '1') {
             if (! current_user_can('manage_options')) {
                 return;
             }
@@ -610,7 +606,7 @@ class BGRunner {
             }
 
             if (! defined('DOING_AJAX')) {
-                wp_die('Locks removed successfully.');
+                wp_die(esc_html__('Locks removed successfully.', 'media-cloud-sync'));
             }
         }
     }

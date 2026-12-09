@@ -44,7 +44,7 @@ class UISchema {
 			'settingsPage'              => $this->settings_page(),
 			'settingsSections'          => $this->settings_sections(),
 			// Setting keys reset to defaults when the delivery provider changes.
-			'deliveryResetKeys'         => [ 'rewrite_url', 'enable_cdn', 'cdn_url' ],
+			'deliveryResetKeys'         => [ 'rewrite_url', 'enable_cdn', 'cdn_url', 'force_https' ],
 			'syncMethods'               => $this->sync_methods(),
 			'welcome'                   => $this->welcome(),
 			'wizard'                    => $this->wizard(),
@@ -67,7 +67,7 @@ class UISchema {
 		foreach ( (array) $sections['cdnServers'] as $service => $entries ) {
 			foreach ( (array) $entries as $key => $entry ) {
 				if ( is_array( $entry ) ) {
-					$fields = array_merge( (array) ( $entry['fields'] ?? [] ), $this->pro_preview_delivery_fields( ! empty( $entry['privateSupport'] ) ) );
+					$fields = $this->with_force_https( array_merge( (array) ( $entry['fields'] ?? [] ), $this->pro_preview_delivery_fields( ! empty( $entry['privateSupport'] ) ) ) );
 					$sections['cdnServers'][ $service ][ $key ]['fields'] = $this->with_sections( apply_filters( 'wpmcs_ui_schema_delivery_fields', $fields, $service, $key, $entry ) );
 				}
 			}
@@ -81,9 +81,11 @@ class UISchema {
 	 * @return string
 	 */
 	public function get_json() {
-		$json = wp_json_encode( $this->get_all(), JSON_INVALID_UTF8_SUBSTITUTE | JSON_HEX_TAG );
+		// Hex-escaped so the JSON is safe inside an inline <script>.
+		$flags = JSON_INVALID_UTF8_SUBSTITUTE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
+		$json  = wp_json_encode( $this->get_all(), $flags );
 		if ( false === $json ) {
-			$json = wp_json_encode( $this->get_all( false ), JSON_INVALID_UTF8_SUBSTITUTE | JSON_HEX_TAG );
+			$json = wp_json_encode( $this->get_all( false ), $flags );
 		}
 		return false === $json ? '{}' : $json;
 	}
@@ -372,6 +374,7 @@ class UISchema {
 			'extensions_exclude_enabled' => 'fileTypes',
 			'rewrite_url'                => 'delivery',
 			'enable_cdn'                 => 'delivery',
+			'force_https'                => 'delivery',
 			'cache_control_enabled'      => 'delivery',
 			'enable_private_media'       => 'privateMedia',
 		];
@@ -1586,7 +1589,7 @@ class UISchema {
 					'external' => true,
 					'link' => 'https://dudlewebs.com/support',
 				],
-				'consoleLink' => 'https://dash.cloudflare.com/',
+				'consoleLink' => 'https://dash.cloudflare.com/', // phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- dashboard link, not an offloaded asset.
 				'fields' => [
 					[
 						'type' => 'text',
@@ -1986,6 +1989,7 @@ class UISchema {
 				'object_versioning' => false,
 				'enable_cdn' => false,
 				'cdn_url' => '',
+				'force_https' => false,
 				'remove_from_server' => false,
 				'rewrite_url' => true,
 			],
@@ -1997,6 +2001,7 @@ class UISchema {
 				'object_versioning' => false,
 				'enable_cdn' => false,
 				'cdn_url' => '',
+				'force_https' => false,
 				'remove_from_server' => false,
 				'rewrite_url' => true,
 			],
@@ -2008,6 +2013,7 @@ class UISchema {
 				'object_versioning' => false,
 				'enable_cdn' => false,
 				'cdn_url' => '',
+				'force_https' => false,
 				'remove_from_server' => false,
 				'rewrite_url' => true,
 			],
@@ -2019,6 +2025,7 @@ class UISchema {
 				'object_versioning' => false,
 				'enable_cdn' => false,
 				'cdn_url' => '',
+				'force_https' => false,
 				'remove_from_server' => false,
 				'rewrite_url' => true,
 			],
@@ -2030,6 +2037,7 @@ class UISchema {
 				'object_versioning' => false,
 				'enable_cdn' => false,
 				'cdn_url' => '',
+				'force_https' => false,
 				'remove_from_server' => false,
 				'rewrite_url' => true,
 			],
@@ -2163,7 +2171,7 @@ class UISchema {
 						'label' => __( 'Cloudflare R2', 'media-cloud-sync' ),
 						'mainLabel' => __( 'Cloudflare R2', 'media-cloud-sync' ),
 						'icon' => $this->img( 'cloudflareR2.png' ),
-						'consoleLink' => 'https://dash.cloudflare.com/',
+						'consoleLink' => 'https://dash.cloudflare.com/', // phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- dashboard link, not an offloaded asset.
 						'consoleLabel' => __( 'Provider Console', 'media-cloud-sync' ),
 						'documentation' => 'https://dudlewebs.com',
 						'speed' => __( 'Slow', 'media-cloud-sync' ),
@@ -2247,6 +2255,27 @@ class UISchema {
 				] ]
 			),
 		];
+	}
+
+	/** Common delivery row: serve every media URL over https. */
+	private function force_https_field() {
+		return [
+			'label' => __( 'Force HTTPS', 'media-cloud-sync' ),
+			'desc' => __( 'Serve media over https, even when the bucket or custom domain URL starts with http://. When off, URLs keep the scheme they are configured with.', 'media-cloud-sync' ),
+			'name' => 'force_https',
+			'type' => 'toggle',
+		];
+	}
+
+	/** Every delivery entry gets Force HTTPS, right after "Deliver Synced Media". */
+	private function with_force_https( $fields ) {
+		$names = array_column( $fields, 'name' );
+		if ( in_array( 'force_https', $names, true ) ) {
+			return $fields;
+		}
+		$at = array_search( 'rewrite_url', $names, true );
+		array_splice( $fields, false === $at ? 0 : $at + 1, 0, [ $this->force_https_field() ] );
+		return $fields;
 	}
 
 	/** Fields shared by every named CDN provider (custom-domain rewrite). */

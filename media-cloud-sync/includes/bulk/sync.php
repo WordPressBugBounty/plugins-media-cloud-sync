@@ -99,9 +99,13 @@ class Sync {
             }
             return $status;
         } else {
-            /* translators: %s: action name */
-            throw new \Exception(sprintf(__('Invalid action: %s', 'media-cloud-sync'), $action));
+            $this->throw_invalid_action($action);
         }
+    }
+
+    private function throw_invalid_action( $action ): never {
+        /* translators: %s: action name */
+        throw new \Exception(esc_html(sprintf(__('Invalid action: %s', 'media-cloud-sync'), $action)));
     }
 
     // Action string of another registered action currently running/paused, or null.
@@ -134,7 +138,7 @@ class Sync {
             $action_class->pause();
             return $action_class->get_status();
         } else {
-            throw new \Exception(sprintf(__('Invalid action: %s', 'media-cloud-sync'), $action));
+            $this->throw_invalid_action($action);
         }
     }
 
@@ -150,7 +154,7 @@ class Sync {
             $action_class->resume();
             return $action_class->get_status();
         } else {
-            throw new \Exception(sprintf(__('Invalid action: %s', 'media-cloud-sync'), $action));
+            $this->throw_invalid_action($action);
         }
     }
 
@@ -166,7 +170,7 @@ class Sync {
             $action_class->stop();
             return $action_class->get_status();
         } else {
-            throw new \Exception(sprintf(__('Invalid action: %s', 'media-cloud-sync'), $action));
+            $this->throw_invalid_action($action);
         }
     }
 

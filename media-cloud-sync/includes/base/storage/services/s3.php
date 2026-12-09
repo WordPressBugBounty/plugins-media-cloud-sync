@@ -11,6 +11,7 @@ use Dudlewebs\WPMCS\s3\Aws\S3\Exception\S3Exception;
 use Dudlewebs\WPMCS\s3\Aws\S3\MultipartUploader;
 use Dudlewebs\WPMCS\s3\Aws\Exception\MultipartUploadException;
 use Dudlewebs\WPMCS\s3\Aws\S3\ObjectUploader;
+use Dudlewebs\WPMCS\s3\GuzzleHttp\Psr7\LazyOpenStream;
 use Dudlewebs\WPMCS\s3\Aws\Command;
 use Dudlewebs\WPMCS\s3\GuzzleHttp\Promise\Each;
 use Exception;
@@ -294,7 +295,7 @@ class S3 {
                         'message' => __('Bucket created successfully. Choose bucket from list to select the bucket.', 'media-cloud-sync'),
                         'data'    => [
                             'Name'         => $bucket_name,
-                            'CreationDate' => date('Y-m-d\TH:i:s\Z'),
+                            'CreationDate' => gmdate('Y-m-d\TH:i:s\Z'),
                         ],
                         'code'    => 200,
                         'success' => true,
@@ -1052,7 +1053,7 @@ class S3 {
      * @since 1.4.0
      */
     private function build_object_uploader($absolute_source_path, $key, $options = []) {
-        $handle = fopen($absolute_source_path, 'rb');
+        $handle = new LazyOpenStream($absolute_source_path, 'rb');
         $params = [];
         $cache_control = Utils::get_cache_control_header();
         if ($cache_control) {
@@ -1232,7 +1233,7 @@ class S3 {
      */
     public function get_domain() {
         $region = isset($this->config['region']) ? $this->config['region'] : '';
-        return "https://{$this->bucket_name}.s3.{$region}.amazonaws.com";
+        return "https://{$this->bucket_name}.s3.{$region}.amazonaws.com"; // phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- the user's own bucket endpoint (core feature).
     }
 
 

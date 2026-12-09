@@ -7,8 +7,7 @@ import style from './style.scss';
 import {
 	ClassNames,
 	fetchWP,
-	getDomainField,
-	deliveryNeedsDomain
+	getDomainField
 } from '../../helper';
 import getSchema from '../../schema';
 import TextInput from '../../components/TextInput';
@@ -69,15 +68,8 @@ export default function ChooseCDN() {
 		navigate(setupFlow ? '/' : '/settings');
 	};
 
-	const validate = (nextSettings) => {
+	const validate = () => {
 		const valid = {};
-		// Entries with a CNAME field can't serve media without their domain.
-		if (deliveryNeedsDomain(activeEntry, nextSettings)) {
-			valid.domain = wp.i18n.__(
-				'Enter the domain to deliver media from this provider.',
-				'media-cloud-sync'
-			);
-		}
 		if (cdnServers?.[service]?.[activeCdn]?.mainLabel?.length === 0) {
 			if (providerLabel?.length === 0) {
 				valid.providerLabel = wp.i18n.__(
@@ -123,7 +115,7 @@ export default function ChooseCDN() {
 			};
 		}
 
-		if (!validate(newSettings)) {
+		if (!validate()) {
 			setSaveLoader(false);
 			toast.error(
 				wp.i18n.__(
@@ -162,6 +154,8 @@ export default function ChooseCDN() {
 					toast.success(res.message, {
 						autoClose: 3000
 					});
+					// Saved, but media stays on the server until the domain is set.
+					if (res.warning) toast.warning(res.warning, { autoClose: 8000 });
 				} else {
 					toast.error(res.message, {
 						autoClose: 3000
@@ -350,12 +344,7 @@ export default function ChooseCDN() {
 						icon="globe"
 						placeholder={domainChild?.placeholder}
 						value={domain}
-						error={errors?.domain?.length > 0}
-						errorMessage={errors?.domain}
-						onChange={(name, value) => {
-							setErrors((prev) => ({ ...prev, domain: '' }));
-							setDomain(value);
-						}}
+						onChange={(name, value) => setDomain(value)}
 					/>
 				</div>
 			) : null}

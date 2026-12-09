@@ -140,6 +140,7 @@ class Autoloader {
 			'Acf' 			=> 'includes/integrations/acf.php',
 			'Imagify' 		=> 'includes/integrations/imagify/imagify.php',
 			'ImagifyPushCDN' => 'includes/integrations/imagify/push-cdn.php',
+			'DudleImageOptimizer' => 'includes/integrations/dudle-image-optimizer.php',
 			'WooCommerce' 	=> 'includes/integrations/woocommerce.php',
 
 			// Compatibility

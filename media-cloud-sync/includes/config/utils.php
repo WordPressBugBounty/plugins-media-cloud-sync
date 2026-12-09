@@ -58,23 +58,14 @@ class Utils {
     }
 
     /**
-     * Get Post Meta Data By Query
+     * Get Post Meta Data
      * @since 1.0.0
-     * @return boolean
+     * @return mixed
      */
-    public static function get_post_meta($post_id, $key, $single=false, $db_query=false){
-        global $wpdb;
+    public static function get_post_meta($post_id, $key, $single=false){
         if(!(!empty($key) || $post_id)) return false;
 
-        if($db_query) {
-            $meta_data = $wpdb->get_row( $wpdb->prepare( "SELECT meta_value FROM $wpdb->postmeta WHERE post_id=%d AND meta_key=%s", $post_id, $key ) );
-            if ($wpdb->last_error || null === $meta_data || !isset($meta_data)) {
-                return false;
-            }
-            return $meta_data->meta_value;
-        } else {
-            return get_post_meta( $post_id, $key, $single );
-        }
+        return get_post_meta( $post_id, $key, $single );
     }
 
     /**
@@ -87,7 +78,7 @@ class Utils {
         if(!(!empty($key))) return false;
 
         if($db_query) {
-            $meta_data = $wpdb->get_row( $wpdb->prepare( "SELECT option_value FROM $wpdb->options WHERE option_name=%s", $key ) );
+            $meta_data = $wpdb->get_row( $wpdb->prepare( "SELECT option_value FROM $wpdb->options WHERE option_name=%s", $key ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- reads past the request cache; jobs in other processes update this row.
             if ($wpdb->last_error || null === $meta_data || !isset($meta_data)) {
                 return false;
             }
@@ -199,17 +190,17 @@ class Utils {
 
         if( in_array('postmeta', $meta_tables) ) {
             // Clear post meta
-            $wpdb->query( $wpdb->prepare( "DELETE FROM $wpdb->postmeta WHERE meta_key = %s", $meta_name ) );
+            $wpdb->query( $wpdb->prepare( "DELETE FROM $wpdb->postmeta WHERE meta_key = %s", $meta_name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- bulk delete of the plugin's own meta key; core API loads every row. Caches cleared below.
         }
 
         if( in_array('usermeta', $meta_tables) ) {
             // Clear user meta
-            $wpdb->query( $wpdb->prepare( "DELETE FROM $wpdb->usermeta WHERE meta_key = %s", $meta_name ) );
+            $wpdb->query( $wpdb->prepare( "DELETE FROM $wpdb->usermeta WHERE meta_key = %s", $meta_name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- bulk delete of the plugin's own meta key; core API loads every row. Caches cleared below.
         }
 
         if( in_array('options', $meta_tables) ) {
             // Clear options
-            $wpdb->query( $wpdb->prepare( "DELETE FROM $wpdb->options WHERE option_name = %s", $meta_name ) );
+            $wpdb->query( $wpdb->prepare( "DELETE FROM $wpdb->options WHERE option_name = %s", $meta_name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- bulk delete of the plugin's own meta key; core API loads every row. Caches cleared below.
         }
 
         self::invalidate_core_meta_cache($meta_tables, $meta_name);
@@ -231,7 +222,7 @@ class Utils {
         global $wpdb;
         $meta_name = $meta_name == false || empty($meta_name) ? Schema::getConstant('CONTENT_META_KEY') : $meta_name;
         
-        $wpdb->query( $wpdb->prepare( "DELETE FROM $wpdb->postmeta WHERE meta_key = %s", $meta_name ) );
+        $wpdb->query( $wpdb->prepare( "DELETE FROM $wpdb->postmeta WHERE meta_key = %s", $meta_name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- bulk delete of the plugin's own meta key; core API loads every row. Caches cleared below.
 
         self::invalidate_core_meta_cache(['postmeta'], $meta_name);
 
@@ -261,6 +252,19 @@ class Utils {
             } elseif (function_exists('wp_cache_delete')) {
                 wp_cache_delete('last_changed', 'posts');
             }
+        }
+
+        // Per-object meta caches still hold the deleted rows.
+        $groups = array_intersect_key(['postmeta' => 'post_meta', 'usermeta' => 'user_meta'], array_flip($meta_tables));
+        if (empty($groups)) {
+            return;
+        }
+        if (function_exists('wp_cache_supports') && wp_cache_supports('flush_group')) {
+            foreach ($groups as $group) {
+                wp_cache_flush_group($group);
+            }
+        } else {
+            wp_cache_flush();
         }
     }
 
@@ -548,8 +552,21 @@ class Utils {
             self::is_service_enabled() &&
             self::has_delivery_provider() &&
             self::get_settings('rewrite_url') &&
+            !self::is_delivery_domain_missing() &&
             ( $check_id ? isset($attachment_id) && !empty($attachment_id) : true )
         );
+    }
+
+    // delivery_needs_domain() for the saved settings, once per request per configuration (it reads the UI schema).
+    private static function is_delivery_domain_missing() {
+        static $memo = [];
+        $settings    = self::get_settings();
+        $credentials = self::get_credentials();
+        $key = md5((string) wp_json_encode([$settings['rewrite_url'] ?? null, $settings['enable_cdn'] ?? null, $settings['cdn_url'] ?? null, $credentials['service'] ?? '', $credentials['cdn']['service'] ?? '']));
+        if (!isset($memo[$key])) {
+            $memo[$key] = self::delivery_needs_domain($settings);
+        }
+        return $memo[$key];
     }
 
     /**
@@ -854,7 +871,7 @@ class Utils {
         // Use current time so that object version is unique
         $time = current_time('timestamp');
 
-        $object_version = date($date_format, $time) . '/';
+        $object_version = gmdate($date_format, $time) . '/';
         $object_version = apply_filters('wpmcs_object_version_prefix', $object_version);
 
         return $object_version;
@@ -922,7 +939,7 @@ class Utils {
                 if($year_month_prefix) {
                     $upload_path.= '/'.$year_month_prefix;
                 } else {
-                    $upload_path.= '/'.date("Y/m");
+                    $upload_path.= '/'.gmdate("Y/m");
                 }
             }
 
@@ -1068,6 +1085,27 @@ class Utils {
         return false;
     }
 
+    /** Direct WP_Filesystem for the plugin's own files (no FTP credentials needed), or null. */
+    public static function filesystem() {
+        global $wp_filesystem;
+        static $filesystem = null;
+        if (!$filesystem) {
+            require_once ABSPATH . 'wp-admin/includes/file.php';
+            $force_direct = function () {
+                return 'direct';
+            };
+            $previous = $wp_filesystem;
+            add_filter('filesystem_method', $force_direct, PHP_INT_MAX);
+            if (WP_Filesystem() && $wp_filesystem instanceof \WP_Filesystem_Direct) {
+                $filesystem = $wp_filesystem;
+            }
+            remove_filter('filesystem_method', $force_direct, PHP_INT_MAX);
+            // Leave the global as other code set it up (e.g. with FTP credentials).
+            $wp_filesystem = $previous;
+        }
+        return $filesystem;
+    }
+
     /**
      * Parses a URL into its components. Compatible with PHP < 5.4.7.
      *
@@ -1085,7 +1123,7 @@ class Utils {
             $url = 'http:' . $url;
         }
 
-        $parts = parse_url( $url, $component );
+        $parts = wp_parse_url( $url, $component );
 
         if ( 0 < $component ) {
             return $parts;
@@ -1169,7 +1207,7 @@ class Utils {
      */
     public static function maybe_unserialize( $data ) {
         if ( is_serialized( $data ) ) {
-            return @unserialize( $data, array( 'allowed_classes' => false ) ); // @phpcs:ignore
+            return @unserialize( $data, array( 'allowed_classes' => false ) );
         }
 
         return $data;
@@ -1227,7 +1265,7 @@ class Utils {
         int $depth = 15
     ) : bool {
 
-        $trace = debug_backtrace( DEBUG_BACKTRACE_IGNORE_ARGS, $depth );
+        $trace = debug_backtrace( DEBUG_BACKTRACE_IGNORE_ARGS, $depth ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_debug_backtrace -- runtime caller check, not debug output.
 
         foreach ( $trace as $frame ) {
 

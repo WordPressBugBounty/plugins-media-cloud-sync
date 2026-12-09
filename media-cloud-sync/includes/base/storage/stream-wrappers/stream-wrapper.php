@@ -34,6 +34,10 @@ class StreamWrapper {
         if (empty($item) || empty($item['key'])) {
             return $url;
         }
+        // Lets an integration keep the local path it chose, e.g. one WordPress builds new file names from.
+        if (!apply_filters('wpmcs_use_stream_wrapper', true, $url, $file, $attachment_id)) {
+            return $url;
+        }
         if ($this->register()) {
             // $url always resolves to the main file's URL regardless of which WP core hook fired; $file doesn't, so use it to detect an original-image request.
             $key = $item['key'];

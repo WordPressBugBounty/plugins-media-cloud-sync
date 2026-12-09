@@ -52,6 +52,7 @@ class Compatibility {
         add_filter( 'wpmcs_get_attached_file', array( $this, 'customizer_crop_download_file' ), 10, 4 );
         add_filter( 'wpmcs_pre_update_item_additional_files_to_remove_from_server', [ $this, 'customizer_crop_remove_restored_files' ], 10, 5 );
         add_filter( 'wpmcs_do_reupload_media', [ $this, 'force_reupload_on_image_editor_save' ], 10, 3 );
+        add_filter( 'wpmcs_use_stream_wrapper', [ $this, 'image_editor_keep_local_path' ], 10, 2 );
 
         /*
          * WP_Customize_Control
@@ -185,23 +186,30 @@ class Compatibility {
         $action = Utils::filter_input('action', INPUT_GET) ?: Utils::filter_input('action', INPUT_POST);
         $do     = Utils::filter_input('do', INPUT_POST);
 
-        // Avoid multiple rewrites when restoring/saving.
-        if ($action === 'image-editor' && in_array($do, ['restore', 'save'], true)) {
-            return $file; // Return the file if image editor is doing a restore or save
+        // Copy back only once during a save triggered by the image editor (it loads the image first).
+        if ($do === 'save' && in_array($action, ['image-editor', 'imgedit-preview'], true)
+            && Utils::is_called_from(null, '_load_image_to_edit_path', 16)) {
+            $provider_file = $this->copy_provider_file_to_server($attachment_id, $file);
+            return $provider_file ?: $url;
         }
 
-        // Copy back only once during a save triggered by the image editor.
-        if ($do === 'save' && in_array($action, ['image-editor', 'imgedit-preview'], true)) {
-            foreach (debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 15) as $caller) {
-                if (!empty($caller['function']) && $caller['function'] === '_load_image_to_edit_path') {
-                    $provider_file = $this->copy_provider_file_to_server($attachment_id, $file);
-                    return $provider_file ?: $url;
-                }
-            }
+        // Its other lookups during a save/restore build new file names from the path, so they get the local one.
+        if ($action === 'image-editor' && in_array($do, ['restore', 'save'], true)) {
+            return $file;
         }
 
         return $url;
 }
+
+    // The image editor's save/restore turns the local path into new file names; a stream path would be saved as the image's file.
+    public function image_editor_keep_local_path($use, $url) {
+        if (!$use || !Utils::is_ajax() || Utils::is_url((string) $url)) {
+            return $use;
+        }
+        $action = Utils::filter_input('action', INPUT_GET) ?: Utils::filter_input('action', INPUT_POST);
+        $do     = Utils::filter_input('do', INPUT_POST);
+        return !($action === 'image-editor' && in_array($do, ['restore', 'save'], true));
+    }
 
     /**
      * A flip or 180° rotation changes pixel content without changing any
@@ -442,13 +450,13 @@ class Compatibility {
         }
 
         $var_type = 'GET';
+        $action   = Utils::filter_input('action');
 
-        if (isset($_GET['action'])) {
-            $action = Utils::filter_input('action');
-        } elseif (isset($_POST['action'])) {
+        if ($action === null) {
             $var_type = 'POST';
-            $action = Utils::filter_input('action', INPUT_POST);
-        } else {
+            $action   = Utils::filter_input('action', INPUT_POST);
+        }
+        if ($action === null) {
             return false;
         }
 

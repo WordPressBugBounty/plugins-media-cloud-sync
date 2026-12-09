@@ -22,7 +22,7 @@ class Logger {
 
     public function __destruct() {
         if (is_resource($this->handle)) {
-            fclose($this->handle);
+            fclose($this->handle); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- flock'd log handle; WP_Filesystem has no locking.
         }
     }
 
@@ -49,7 +49,7 @@ class Logger {
             return null;
         }
 
-        $this->handle = fopen($this->log_file, 'c+');
+        $this->handle = fopen($this->log_file, 'c+'); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- flock needs a handle; WP_Filesystem has no locking.
         return $this->handle ?: null;
     }
 
@@ -91,7 +91,7 @@ class Logger {
 
                 rewind($handle);
                 ftruncate($handle, 0);
-                fwrite($handle, wp_json_encode($logs));
+                fwrite($handle, wp_json_encode($logs)); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- written under the exclusive flock.
                 fflush($handle);
             }
         } finally {
@@ -284,12 +284,12 @@ class Logger {
      */
     public function clear_logs() {
         if (is_resource($this->handle)) {
-            fclose($this->handle);
+            fclose($this->handle); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- flock'd log handle; WP_Filesystem has no locking.
             $this->handle = null;
         }
 
         if (file_exists($this->log_file)) {
-            unlink($this->log_file);
+            wp_delete_file($this->log_file);
         }
     }
 }

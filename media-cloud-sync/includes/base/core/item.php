@@ -101,7 +101,7 @@ class Item {
         // attachment around the same time; this converges on one row instead of erroring.
         $table = Db::get_table_name();
         $inserted = $wpdb->query($wpdb->prepare(
-            "INSERT INTO {$table}
+            "INSERT INTO %i
                 (provider, region, storage, source_id, source_path, source_type, url, `key`, original_source_path, original_key, is_private, extra)
             VALUES (%s, %s, %s, %d, %s, %s, %s, %s, %s, %s, %d, %s)
             ON DUPLICATE KEY UPDATE
@@ -113,7 +113,7 @@ class Item {
                 original_key = VALUES(original_key),
                 is_private = VALUES(is_private),
                 extra = VALUES(extra)",
-            $data['provider'], $data['region'], $data['storage'], $data['source_id'], $data['source_path'],
+            $table, $data['provider'], $data['region'], $data['storage'], $data['source_id'], $data['source_path'],
             $data['source_type'], $data['url'], $data['key'], $data['original_source_path'], $data['original_key'],
             $data['is_private'], $data['extra']
         ));
@@ -151,20 +151,17 @@ class Item {
             $item = Integration::get_meta($source_id, 'item', false, false, false, $source_type);
             if($item == false){
                 $item_table = Db::get_table_name();
-                $query = "SELECT * FROM {$item_table} 
-                    WHERE source_id = %d 
-                    AND source_type = %s
-                    AND provider = %s
-                    AND storage = %s";
-                
                 if(!empty($this->region)) {
-                    $query .= " AND region = %s";
-                    $query = $wpdb->prepare($query, $source_id, $source_type, $this->service, $this->bucket_name, $this->region);
+                    $item = $wpdb->get_row($wpdb->prepare(
+                        "SELECT * FROM %i WHERE source_id = %d AND source_type = %s AND provider = %s AND storage = %s AND region = %s",
+                        $item_table, $source_id, $source_type, $this->service, $this->bucket_name, $this->region
+                    ), ARRAY_A);
                 } else {
-                    $query = $wpdb->prepare($query, $source_id, $source_type, $this->service, $this->bucket_name);
+                    $item = $wpdb->get_row($wpdb->prepare(
+                        "SELECT * FROM %i WHERE source_id = %d AND source_type = %s AND provider = %s AND storage = %s",
+                        $item_table, $source_id, $source_type, $this->service, $this->bucket_name
+                    ), ARRAY_A);
                 }
-                
-                $item = $wpdb->get_row( $query, ARRAY_A);
 
                 if($wpdb->last_error || null === $item || !(isset($item) && !empty($item))) {
                     Cache::update_item_cache($source_id.'_item_'.$source_type, '');
@@ -396,7 +393,7 @@ class Item {
      * Get items by source paths
      *
      * @param array|string $paths
-     * @param bool         $exact_match Use exact paths or greedy match
+     * @param bool         $exact_match Kept for compatibility; paths always match exactly
      * @param bool         $first_only  Return only the first matched item
      *
      * @return array
@@ -437,73 +434,55 @@ class Item {
         }
 
         // Normalize & deduplicate
-        $paths = array_unique( $paths );
+        $paths = array_values( array_unique( $paths ) );
 
-        $table = Db::get_table_name();
+        $table   = Db::get_table_name();
+        $columns = array_keys( $fields );
+        $indexes = array_values( $fields );
 
-        // Build USE INDEX clause from field map
-        $index_list = implode( ', ', array_values( $fields ) );
-
-        $sql = "
-            SELECT DISTINCT source_id, source_type
-            FROM {$table} USE INDEX ({$index_list})
-            WHERE provider = %s
-            AND storage  = %s
-        ";
-
-        $params = [
-            $this->service,
-            $this->bucket_name,
-        ];
-
-        // Optional region
         if ( ! empty( $this->region ) ) {
-            $sql     .= " AND region = %s";
-            $params[] = $this->region;
-        }
-
-        /**
-         * Path conditions
-         */
-        $conditions = [];
-
-        if ( $exact_match ) {
-            $placeholders = implode( ',', array_fill( 0, count( $paths ), '%s' ) );
-
-            foreach ( array_keys( $fields ) as $column ) {
-                $conditions[] = "`{$column}` IN ({$placeholders})";
-                foreach ( $paths as $path ) {
-                    $params[] = $path;
-                }
-            }
+            $results = $wpdb->get_results(
+                $wpdb->prepare(
+                    "SELECT DISTINCT source_id, source_type FROM %i USE INDEX (%i, %i)
+                    WHERE provider = %s AND storage = %s AND region = %s
+                    AND ( %i IN (" . implode( ',', array_fill( 0, count( $paths ), '%s' ) ) . ")
+                        OR %i IN (" . implode( ',', array_fill( 0, count( $paths ), '%s' ) ) . ") )",
+                    array_merge(
+                        [ $table, $indexes[0], $indexes[1], $this->service, $this->bucket_name, $this->region, $columns[0] ],
+                        $paths,
+                        [ $columns[1] ],
+                        $paths
+                    )
+                ),
+                ARRAY_A
+            );
         } else {
-            foreach ( $paths as $path ) {
-                $ext  = pathinfo( $path, PATHINFO_EXTENSION );
-                $base = $ext
-                    ? substr_replace( $path, '%', -strlen( $ext ) - 1 )
-                    : $path . '%';
-
-                foreach ( array_keys( $fields ) as $column ) {
-                    $conditions[] = "`{$column}` LIKE %s";
-                    $params[]     = $base;
-                }
-            }
+            $results = $wpdb->get_results(
+                $wpdb->prepare(
+                    "SELECT DISTINCT source_id, source_type FROM %i USE INDEX (%i, %i)
+                    WHERE provider = %s AND storage = %s
+                    AND ( %i IN (" . implode( ',', array_fill( 0, count( $paths ), '%s' ) ) . ")
+                        OR %i IN (" . implode( ',', array_fill( 0, count( $paths ), '%s' ) ) . ") )",
+                    array_merge(
+                        [ $table, $indexes[0], $indexes[1], $this->service, $this->bucket_name, $columns[0] ],
+                        $paths,
+                        [ $columns[1] ],
+                        $paths
+                    )
+                ),
+                ARRAY_A
+            );
         }
-
-        if ( ! empty( $conditions ) ) {
-            $sql .= " AND ( " . implode( ' OR ', $conditions ) . " )";
-        }
-
-        // First only
-        if ( $first_only ) {
-            $sql .= " ORDER BY source_id ASC LIMIT 1";
-        }
-
-        $prepared = $wpdb->prepare( $sql, $params );
-        $results  = $wpdb->get_results( $prepared, ARRAY_A );
 
         if ( $wpdb->last_error || empty( $results ) ) {
             return [];
+        }
+
+        // Lowest source_id first, as the old ORDER BY did.
+        if ( $first_only ) {
+            usort( $results, function ( $a, $b ) {
+                return (int) $a['source_id'] <=> (int) $b['source_id'];
+            } );
         }
 
         // Hydration
@@ -547,38 +526,33 @@ class Item {
         $table = Db::get_table_name();
         $like  = $wpdb->esc_like( $path ) . '%';
 
-        $base_where = "
-            provider = %s
-            AND storage = %s
-            " . ( ! empty( $this->region ) ? "AND region = %s" : '' );
-
-        $params = [ $this->service, $this->bucket_name ];
         if ( ! empty( $this->region ) ) {
-            $params[] = $this->region;
+            $results = $wpdb->get_results(
+                $wpdb->prepare(
+                    "(SELECT source_path FROM %i USE INDEX (idx_source_path_provider)
+                        WHERE provider = %s AND storage = %s AND region = %s AND source_path LIKE %s)
+                    UNION DISTINCT
+                    (SELECT original_source_path AS source_path FROM %i USE INDEX (uidx_original_source_path)
+                        WHERE provider = %s AND storage = %s AND region = %s AND original_source_path LIKE %s)",
+                    $table, $this->service, $this->bucket_name, $this->region, $like,
+                    $table, $this->service, $this->bucket_name, $this->region, $like
+                ),
+                ARRAY_A
+            );
+        } else {
+            $results = $wpdb->get_results(
+                $wpdb->prepare(
+                    "(SELECT source_path FROM %i USE INDEX (idx_source_path_provider)
+                        WHERE provider = %s AND storage = %s AND source_path LIKE %s)
+                    UNION DISTINCT
+                    (SELECT original_source_path AS source_path FROM %i USE INDEX (uidx_original_source_path)
+                        WHERE provider = %s AND storage = %s AND original_source_path LIKE %s)",
+                    $table, $this->service, $this->bucket_name, $like,
+                    $table, $this->service, $this->bucket_name, $like
+                ),
+                ARRAY_A
+            );
         }
-
-        $sql = "
-            (
-                SELECT source_path
-                FROM {$table} USE INDEX (idx_source_path_provider)
-                WHERE {$base_where}
-                AND source_path LIKE %s
-            )
-            UNION DISTINCT
-            (
-                SELECT original_source_path AS source_path
-                FROM {$table} USE INDEX (uidx_original_source_path)
-                WHERE {$base_where}
-                AND original_source_path LIKE %s
-            )
-        ";
-
-        $params = array_merge( $params, [ $like ], $params, [ $like ] );
-
-        $results = $wpdb->get_results(
-            $wpdb->prepare( $sql, $params ),
-            ARRAY_A
-        );
 
         return ( $wpdb->last_error || empty( $results ) )
             ? false
@@ -622,7 +596,8 @@ class Item {
                 } else {
                     $url = Service::instance()->get_url($key);
                     if(!Utils::is_empty($url)) {
-                        return Cdn::may_generate_cdn_url($url, $key);
+                        // Lets integrations serve another tracked file for this size (e.g. an optimizer's WebP copy).
+                        return apply_filters('wpmcs_item_url', Cdn::may_generate_cdn_url($url, $key), $source_id, $size, $source_type);
                     }
                 }
             }
@@ -854,13 +829,15 @@ class Item {
     /**
      * Delete media item
      */
-    public function delete_attachments_by_item($item, $delete_backup = true) {
+    public function delete_attachments_by_item($item, $delete_backup = true, $keep_item = []) {
         // Lets an integration veto the delete when another row still relies on the same key.
         if (!apply_filters('wpmcs_should_delete_cloud_files', true, $item)) {
             return;
         }
 
-        foreach ($this->get_cloud_keys($item, false) as $key) {
+        // Keys a newer record of the same image still uses (same file names) stay.
+        $keep = $keep_item ? $this->get_cloud_keys($keep_item) : [];
+        foreach (array_diff($this->get_cloud_keys($item, false), $keep) as $key) {
             Service::instance()->deleteSingle($key);
         }
 
@@ -898,6 +875,32 @@ class Item {
             $keys = array_merge($keys, $this->get_cloud_keys($backup, false));
         }
         return array_values(array_unique($keys));
+    }
+
+    /**
+     * Uploads-relative paths of every file an item record holds, its backup's included.
+     * @since 1.5.2
+     */
+    public function get_source_paths($item) {
+        $paths  = [];
+        $extras = !empty($item['extra']) ? Utils::maybe_unserialize($item['extra']) : [];
+        foreach (['sizes', 'additional_files'] as $group) {
+            foreach ((array) ($extras[$group] ?? []) as $file) {
+                if (!empty($file['source_path'])) {
+                    $paths[] = $file['source_path'];
+                }
+            }
+        }
+        foreach (['source_path', 'original_source_path'] as $field) {
+            if (!empty($item[$field])) {
+                $paths[] = $item[$field];
+            }
+        }
+        $backup = $this->get_backup_item($item);
+        if (!empty($backup)) {
+            $paths = array_merge($paths, $this->get_source_paths($backup));
+        }
+        return array_values(array_unique($paths));
     }
 
     // The backup record kept in an item's extras, or [].
@@ -1113,7 +1116,7 @@ class Item {
     /**
      * Function to remove media from server by item
      */
-    public function delete_server_files_by_item( $item, $delete_main_file=false ) {
+    public function delete_server_files_by_item( $item, $delete_main_file=false, $keep_item = [] ) {
         $upload_dir     = wp_get_upload_dir();
         $has_original   = false;
         $files_to_remove  = array();
@@ -1174,7 +1177,11 @@ class Item {
                 $files_to_remove[] = $file_path;
             }
         }
-
+        // Files a newer record of the same image still uses stay.
+        if ($keep_item) {
+            $base            = trailingslashit($upload_dir['basedir']);
+            $files_to_remove = array_diff($files_to_remove, array_map(static fn ($path) => $base . $path, $this->get_source_paths($keep_item)));
+        }
 
         $files_to_remove = apply_filters('wpmcs_files_to_remove_from_server', array_unique($files_to_remove), $item['source_id'], $item);
 

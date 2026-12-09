@@ -112,6 +112,10 @@ class SettingsTransfer {
             $warnings[] = __('The file comes from another storage provider. Options this provider doesn\'t have are skipped.', 'media-cloud-sync');
         }
 
+        if (Utils::delivery_needs_domain($new, $storage, $new_delivery)) {
+            $warnings[] = Utils::delivery_domain_message($storage, $new_delivery);
+        }
+
         $changes = $this->changes($current, $new, $schema, $storage, $delivery, $new_delivery, (string) ($credentials['cdn']['label'] ?? ''), $new_label);
         if (!$apply) {
             return ['success' => true, 'changes' => $changes, 'warnings' => $warnings];
@@ -121,9 +125,6 @@ class SettingsTransfer {
         }
 
         // The same checks as saving Settings.
-        if (Utils::delivery_needs_domain($new, $storage, $new_delivery)) {
-            return ['success' => false, 'message' => Utils::delivery_domain_message($storage, $new_delivery)];
-        }
         $validation = apply_filters('wpmcs_validate_settings_save', ['ok' => true, 'message' => ''], $new, 'settings');
         if (empty($validation['ok'])) {
             return ['success' => false, 'message' => !empty($validation['message']) ? $validation['message'] : __('Settings could not be saved.', 'media-cloud-sync')];

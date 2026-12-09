@@ -11,11 +11,6 @@ export const getDomainField = (entry) =>
 		field?.childrens?.some((child) => child?.name === 'cdn_url')
 	);
 
-// Mirrors Utils::delivery_needs_domain(): delivery on through an entry with a CNAME field but no domain.
-export const deliveryNeedsDomain = (entry, settings) =>
-	!!getDomainField(entry) &&
-	!!settings?.rewrite_url &&
-	!(settings?.enable_cdn && String(settings?.cdn_url || '').trim());
 
 // Where a PRO preview points; the schema `upsell` entry decides (an add-on may point it at an in-app route).
 export const getProUnlockCta = () => {

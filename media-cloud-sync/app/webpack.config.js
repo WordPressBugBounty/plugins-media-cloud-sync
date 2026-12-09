@@ -21,6 +21,12 @@ const webpackConfig = {
 	resolve: {
 		extensions: ['.js', '.jsx', '.json']
 	},
+	// WordPress's own React (scripts 'react' and 'react-dom'), not a bundled copy.
+	externals: {
+		react: 'React',
+		'react-dom': 'ReactDOM',
+		'react-dom/client': 'ReactDOM'
+	},
 	devServer: {},
 
 	plugins: [
@@ -142,7 +148,9 @@ const webpackConfig = {
 					warnings: false,
 					parse: {},
 					compress: {
-						drop_console: process.env.NODE_ENV === 'production'
+						drop_console: process.env.NODE_ENV === 'production',
+						// Inlining calls with arguments emits `(a=b,[...new X])`, which make-pot can't parse, so it skips the bundle's strings.
+						inline: 1
 					},
 					mangle: {
 						reserved: ['__']

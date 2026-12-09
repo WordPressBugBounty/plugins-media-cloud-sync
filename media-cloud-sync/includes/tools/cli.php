@@ -517,6 +517,7 @@ class CLI {
         $counts = Counter::get_count('all');
         $total  = (int) ($counts['total'] ?? 0);
         $synced = (int) ($counts['uploaded'] ?? 0);
+        /* translators: %1$d: total media, %2$d: synced media, %3$d: pending media */
         WP_CLI::line(sprintf(__('Media: %1$d total, %2$d synced, %3$d pending', 'media-cloud-sync'), $total, $synced, max(0, $total - $synced)));
     }
 
@@ -616,7 +617,7 @@ class CLI {
                     /* translators: %s: setting name */
                     WP_CLI::error(sprintf(__('Unknown setting "%s".', 'media-cloud-sync'), $key));
                 }
-                WP_CLI::line(is_scalar($settings[$key]) ? var_export($settings[$key], true) : wp_json_encode($settings[$key]));
+                WP_CLI::line(wp_json_encode($settings[$key], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
                 return;
             }
             if (($assoc_args['format'] ?? 'table') === 'json') {
@@ -625,7 +626,7 @@ class CLI {
             }
             $rows = [];
             foreach ($settings as $name => $value) {
-                $rows[] = ['setting' => $name, 'value' => is_scalar($value) ? var_export($value, true) : wp_json_encode($value)];
+                $rows[] = ['setting' => $name, 'value' => wp_json_encode($value, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)];
             }
             CLIUtils\format_items('table', $rows, ['setting', 'value']);
             return;
@@ -649,7 +650,7 @@ class CLI {
             WP_CLI::error(wp_strip_all_tags($response['message'] ?? __('Settings could not be saved.', 'media-cloud-sync')));
         }
         /* translators: %1$s: setting name, %2$s: new value */
-        WP_CLI::success(sprintf(__('%1$s set to %2$s.', 'media-cloud-sync'), $key, var_export($settings[$key], true)));
+        WP_CLI::success(sprintf(__('%1$s set to %2$s.', 'media-cloud-sync'), $key, wp_json_encode($settings[$key], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)));
     }
 
     /** Converts a CLI value to the type of the setting's current value. */

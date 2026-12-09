@@ -164,7 +164,7 @@ class SiteHealth {
             /* translators: %1$d: synced media, %2$d: media not synced, %3$d: total media */
             'media'          => [__('Media', 'media-cloud-sync'), sprintf(__('%1$d synced, %2$d not synced, %3$d total', 'media-cloud-sync'),
                 $synced, max(0, $total_media - $synced), $total_media)],
-            'items_table'    => [__('Synced items table rows', 'media-cloud-sync'), $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table)) === $table ? (int) $wpdb->get_var("SELECT COUNT(*) FROM {$table}") : __('Table missing', 'media-cloud-sync')],
+            'items_table'    => [__('Synced items table rows', 'media-cloud-sync'), $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table)) === $table ? (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM %i', $table)) : __('Table missing', 'media-cloud-sync')],
             'integrations'   => [__('Active integrations', 'media-cloud-sync'), implode(', ', array_values((array) Integration::$source_labels))],
             'failed_items'   => [__('Failed items in the error log', 'media-cloud-sync'), (int) ($logs['total'] ?? 0)],
         ];

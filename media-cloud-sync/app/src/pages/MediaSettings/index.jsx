@@ -241,8 +241,8 @@ export default function MediaSettings() {
 
 	const currentService = services?.[service];
 	const currentCdnServer = cdnServers?.[service]?.[cdn?.service];
-	const storageOperational =
-		!!service && serviceEnabled !== false;
+	// Settings save even when the storage or delivery status check fails; they only need a provider.
+	const hasService = !!service;
 
 	useEffect(() => {
 		dispatch(
@@ -378,6 +378,8 @@ export default function MediaSettings() {
 					toast.success(res.message, {
 						autoClose: 3000
 					});
+					// Saved, but media stays on the server until the domain is set.
+					if (res.warning) toast.warning(res.warning, { autoClose: 8000 });
 				} else {
 					toast.error(res.message, {
 						autoClose: 3000
@@ -563,7 +565,7 @@ export default function MediaSettings() {
 							/>
 						</div>
 						{renderGroups(currentService?.settings, (field) => ({
-							disabled: !storageOperational || !!field?.preview
+							disabled: !hasService || !!field?.preview
 						}))}
 					</section>
 
@@ -669,7 +671,7 @@ export default function MediaSettings() {
 						loading?.disabled ||
 						loading?.loading ||
 						hasSyncRunning ||
-						!storageOperational
+						!hasService
 					}
 					type="button"
 					onClick={handleSaveSettings}

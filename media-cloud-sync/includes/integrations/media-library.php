@@ -29,6 +29,7 @@ class MediaLibrary {
     protected $region = '';
 
 	private $deleting_attachment = false;
+	private $browser_sizes = false;
 
 
     public static $source_type_prefix = "media";
@@ -114,6 +115,8 @@ class MediaLibrary {
         /** FILE MANAGEMENT HOOKS */
         add_filter( 'wp_unique_filename', [ $this, 'wp_unique_filename' ], 10, 3 );
         add_filter( 'wp_update_attachment_metadata', [ $this, 'update_attachment_metadata' ], 110, 2 );
+        // WP 7.1+ browser-side uploads: the sizes arrive in later requests; upload once finalize saves them.
+        add_filter( 'rest_request_before_callbacks', [ $this, 'detect_browser_sizes' ], 10, 3 );
 		add_filter( 'pre_delete_attachment', [ $this, 'pre_delete_attachment' ], 20  );
         add_filter( 'delete_attachment', [ $this, 'delete_attachment' ], 20 );
 		add_action( 'delete_post',  [$this, 'delete_post'] );
@@ -247,24 +250,41 @@ class MediaLibrary {
     }
 
     /**
+     * Flags a browser-side upload (POST /wp/v2/media with generate_sub_sizes=false) for this request.
+     */
+    public function detect_browser_sizes( $response, $handler, $request ) {
+        if ( $request->get_method() === 'POST' && $request->get_route() === '/wp/v2/media' && $request->has_param( 'generate_sub_sizes' ) && ! rest_sanitize_boolean( $request['generate_sub_sizes'] ) ) {
+            $this->browser_sizes = true;
+        }
+        return $response;
+    }
+
+    /**
      * Checks if we should wait for WordPress to generate subsizes.
      */
     private function should_wait_for_subsizes($attachment_meta, $attachment_id) {
-        if (
-            empty($attachment_meta) || 
-            !function_exists('wp_get_registered_image_subsizes') || 
-            !function_exists('wp_get_missing_image_subsizes')
-        ) {
+        if (empty($attachment_meta)) {
             return false;
         }
 
         // Wait for generate_attachment_metadata if the filter is set to true.
-        if (apply_filters('wpmcs_wait_for_generate_attachment_metadata', false)) {
+        if (apply_filters('wpmcs_wait_for_generate_attachment_metadata', false, $attachment_id, $attachment_meta)) {
             return true;
+        }
+
+        // Browser-side upload being created: core empties the size list here, but the browser sends the sizes next.
+        if ($this->browser_sizes) {
+            return true;
+        }
+
+        // Not loaded in some REST requests (e.g. WP 7.1+'s media finalize, where the sizes are complete).
+        if (!function_exists('wp_get_registered_image_subsizes') || !function_exists('wp_get_missing_image_subsizes')) {
+            return false;
         }
 
         // Check if there are any missing image subsizes.
         $image_sizes = apply_filters(
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core's own hook, applied to match core's size list.
             'intermediate_image_sizes_advanced',
             wp_get_registered_image_subsizes(),
             $attachment_meta,
@@ -376,6 +396,7 @@ class MediaLibrary {
      */
     private function handle_media_with_backup($attachment_meta, $attachment_id, $source_path, $existing, $backup) {
         $delete_existing = false;
+        $reupload        = false;
 
         if ($backup['source_path'] != $source_path) {
             $uploaded_data = $this->uploadMedia($attachment_meta, $attachment_id, $source_path);
@@ -384,8 +405,16 @@ class MediaLibrary {
             if ($existing['source_path'] != $source_path) {
                 $delete_existing = true;
             }
+        } elseif (
+            ($reupload = apply_filters('wpmcs_do_reupload_media', false, $attachment_id, 'media_library'))
+            && file_exists(trailingslashit(wp_get_upload_dir()['basedir']) . $source_path)
+        ) {
+            // Back to the backup's file, but made again here (e.g. by an optimizer): upload it.
+            $delete_existing = true;
+            $uploaded_data   = $this->uploadMedia($attachment_meta, $attachment_id, $source_path);
         } else {
             $delete_existing = true;
+            $reupload        = false;
 
             // construct upload data from backup
             $uploaded_data = [
@@ -400,12 +429,17 @@ class MediaLibrary {
             ];
         }
 
-        if ($delete_existing) {
-            Item::instance()->delete_attachments_by_item($existing, false);
-            Item::instance()->delete_server_files_by_item($existing, true);
-        }
-
         $this->update_item_if_uploaded($attachment_id, $uploaded_data);
+
+        if ($delete_existing) {
+            // After the save, so keys and files the new record shares with the old one (same names) stay.
+            $item = Item::instance()->get($attachment_id, 'media_library');
+            Item::instance()->delete_attachments_by_item($existing, false, $item);
+            Item::instance()->delete_server_files_by_item($existing, true, $item);
+            if (!empty($reupload)) {
+                Item::instance()->delete_attachments_by_item($backup, false, $item);
+            }
+        }
     }
 
     /**
@@ -1419,8 +1453,9 @@ class MediaLibrary {
             // WooCommerce on-the-fly regen of one size only) rather than a plain bool.
             $force_this_size = ($do_reupload === true) || (is_array($do_reupload) && in_array($size, $do_reupload, true));
 
+            // Forced, but not on this server (e.g. a size an edit kept but didn't re-make): the bucket's copy is still it.
             if (
-                !$force_this_size &&
+                (!$force_this_size || !file_exists($sub_file_path)) &&
                 !Utils::is_empty($existing_extras) &&
                 isset($existing_extras['sizes']) && !Utils::is_empty($existing_extras['sizes']) &&
                 isset($existing_extras['sizes'][$size]) && !Utils::is_empty($existing_extras['sizes'][$size]) &&
@@ -1533,12 +1568,33 @@ class MediaLibrary {
      */
     public function get_pending_ids( $source_type, $limit = 50, $after_id = 0 ) {
         global $wpdb;
-        $query = $this->pending_query( $source_type, 'posts.ID', $after_id );
-        if ( ! $query ) {
+        $posts = $this->pending_posts_table( $source_type );
+        if ( ! $posts ) {
             return [];
         }
-        $query['params'][] = (int) $limit;
-        return array_map( 'intval', (array) $wpdb->get_col( $wpdb->prepare( $query['sql'] . ' ORDER BY posts.ID ASC LIMIT %d', $query['params'] ) ) );
+        $items = Db::get_table_name();
+
+        if ( ! empty( $this->region ) ) {
+            $ids = $wpdb->get_col( $wpdb->prepare(
+                "SELECT posts.ID FROM %i AS posts
+                LEFT JOIN %i AS items USE INDEX (idx_item_lookup)
+                    ON items.source_id = posts.ID AND items.source_type = %s AND items.provider = %s AND items.storage = %s AND items.region = %s
+                WHERE posts.post_type = 'attachment' AND items.source_id IS NULL AND posts.ID > %d
+                ORDER BY posts.ID ASC LIMIT %d",
+                $posts, $items, $source_type, $this->service, $this->bucket_name, $this->region, (int) $after_id, (int) $limit
+            ) );
+        } else {
+            $ids = $wpdb->get_col( $wpdb->prepare(
+                "SELECT posts.ID FROM %i AS posts
+                LEFT JOIN %i AS items USE INDEX (idx_item_lookup)
+                    ON items.source_id = posts.ID AND items.source_type = %s AND items.provider = %s AND items.storage = %s
+                WHERE posts.post_type = 'attachment' AND items.source_id IS NULL AND posts.ID > %d
+                ORDER BY posts.ID ASC LIMIT %d",
+                $posts, $items, $source_type, $this->service, $this->bucket_name, (int) $after_id, (int) $limit
+            ) );
+        }
+
+        return array_map( 'intval', (array) $ids );
     }
 
     /**
@@ -1547,56 +1603,35 @@ class MediaLibrary {
      */
     public function count_pending( $source_type ) {
         global $wpdb;
-        $query = $this->pending_query( $source_type, 'COUNT(*)' );
-        return $query ? (int) $wpdb->get_var( $wpdb->prepare( $query['sql'], $query['params'] ) ) : 0;
-    }
-
-    /** The pending-attachments query (no item row for this provider/bucket/region), as [sql, params]; null for an unknown source type. */
-    private function pending_query( $source_type, $select, $after_id = 0 ) {
-        global $wpdb;
-        $source_type_data = self::$source_types[ $source_type ] ?? false;
-        if ( ! $source_type_data ) {
-            return null;
+        $posts = $this->pending_posts_table( $source_type );
+        if ( ! $posts ) {
+            return 0;
         }
-
-        $posts = $wpdb->prefix . $source_type_data['table'];
         $items = Db::get_table_name();
 
-        $join  = "
-            items.source_id   = posts.ID
-            AND items.source_type = %s
-            AND items.provider    = %s
-            AND items.storage     = %s
-        ";
-
-        $params = [
-            $source_type,
-            $this->service,
-            $this->bucket_name,
-        ];
-
         if ( ! empty( $this->region ) ) {
-            $join    .= " AND items.region = %s";
-            $params[] = $this->region;
+            return (int) $wpdb->get_var( $wpdb->prepare(
+                "SELECT COUNT(*) FROM %i AS posts
+                LEFT JOIN %i AS items USE INDEX (idx_item_lookup)
+                    ON items.source_id = posts.ID AND items.source_type = %s AND items.provider = %s AND items.storage = %s AND items.region = %s
+                WHERE posts.post_type = 'attachment' AND items.source_id IS NULL",
+                $posts, $items, $source_type, $this->service, $this->bucket_name, $this->region
+            ) );
         }
+        return (int) $wpdb->get_var( $wpdb->prepare(
+            "SELECT COUNT(*) FROM %i AS posts
+            LEFT JOIN %i AS items USE INDEX (idx_item_lookup)
+                ON items.source_id = posts.ID AND items.source_type = %s AND items.provider = %s AND items.storage = %s
+            WHERE posts.post_type = 'attachment' AND items.source_id IS NULL",
+            $posts, $items, $source_type, $this->service, $this->bucket_name
+        ) );
+    }
 
-        $after_id_sql = '';
-        if ( $after_id > 0 ) {
-            $after_id_sql = 'AND posts.ID > %d';
-            $params[]     = (int) $after_id;
-        }
-
-        $sql = "
-            SELECT {$select}
-            FROM {$posts} AS posts
-            LEFT JOIN {$items} AS items USE INDEX (idx_item_lookup)
-                ON {$join}
-            WHERE posts.post_type = 'attachment'
-            AND items.source_id IS NULL
-            {$after_id_sql}
-        ";
-
-        return [ 'sql' => $sql, 'params' => $params ];
+    /** Posts table of a source type for the pending queries; null for an unknown source type. */
+    private function pending_posts_table( $source_type ) {
+        global $wpdb;
+        $source_type_data = self::$source_types[ $source_type ] ?? false;
+        return $source_type_data ? $wpdb->prefix . $source_type_data['table'] : null;
     }
 
     public function upload_pending_media( $source_type, $limit = 50, $after_id = 0 ) {
@@ -1696,7 +1731,6 @@ class MediaLibrary {
         $result = array(
             'status'    => false,
             'data'      => array(),
-            'exclude'   => false
         );
 
         if(!Utils::is_service_enabled()) {
@@ -1723,7 +1757,6 @@ class MediaLibrary {
         // Return if extension not allowed
         $path = get_attached_file( $id );
         if(!Utils::is_extension_available($path)) {
-            $result['exclude'] = true;
             wp_send_json_success( $result );
         }
 

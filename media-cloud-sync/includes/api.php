@@ -223,14 +223,14 @@ class Api {
 		$serviceOk 		= true;
 		$settingsOk 	= true;
 
-		// Delivery through an entry with a CNAME field can't serve media without its domain.
-		// The admin's page-load autofill save (only adds missing default keys) is exempt.
+		// Saved anyway; without its domain, media is served from the server (Utils::is_ok_to_serve()) and the admin is warned.
+		$domainWarning = '';
 		if ( in_array( $action, [ 'all', 'cdn', 'settings' ], true ) && empty( $saveData['background'] ) ) {
 			$current  = Utils::get_credentials();
 			$storage  = $action === 'all' ? $service : ( $current['service'] ?? '' );
 			$delivery = $action === 'settings' ? ( $current['cdn']['service'] ?? '' ) : ( $cdn['service'] ?? '' );
 			if ( Utils::delivery_needs_domain( $settings, $storage, $delivery ) ) {
-				return new WP_REST_Response( [ 'success' => false, 'message' => Utils::delivery_domain_message( $storage, $delivery ) ], 200 );
+				$domainWarning = Utils::delivery_domain_message( $storage, $delivery );
 			}
 		}
 		
@@ -347,6 +347,9 @@ class Api {
 				// Save-time hooks can change statuses (e.g. a policy marked Not Applied); the UI refreshes from this.
 				'status'	=> Utils::get_status('', false),
 			];
+			if ( $domainWarning !== '' ) {
+				$result['warning'] = $domainWarning;
+			}
 		}
 
 		return new WP_REST_Response( $result, 200 );

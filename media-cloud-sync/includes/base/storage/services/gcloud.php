@@ -6,6 +6,7 @@ defined('ABSPATH') || exit;
 // Libraries
 use Dudlewebs\WPMCS\GCP\Google\Cloud\Storage\StorageClient;
 use Dudlewebs\WPMCS\GCP\GuzzleHttp\Psr7\MimeType;
+use Dudlewebs\WPMCS\GCP\GuzzleHttp\Psr7\LazyOpenStream;
 use Dudlewebs\WPMCS\GCP\Google\Cloud\Core\Exception\ServiceException;
 use Dudlewebs\WPMCS\GCP\Google\Auth\CredentialsLoader;
 
@@ -310,7 +311,7 @@ class GCloud {
                     'message' => __('Bucket created successfully. But failed to set IAM policy.', 'media-cloud-sync'),
                     'data'    => [
                         'Name'         => $bucket_name,
-                        'CreationDate' => date('Y-m-d\TH:i:s\Z'),
+                        'CreationDate' => gmdate('Y-m-d\TH:i:s\Z'),
                     ],
                     'code'    => 200,
                     'success' => true,
@@ -320,7 +321,7 @@ class GCloud {
                     'message' => __('Bucket created successfully. But failed to set IAM policy.', 'media-cloud-sync'),
                     'data'    => [
                         'Name'         => $bucket_name,
-                        'CreationDate' => date('Y-m-d\TH:i:s\Z'),
+                        'CreationDate' => gmdate('Y-m-d\TH:i:s\Z'),
                     ],
                     'code'    => 200,
                     'success' => true,
@@ -331,7 +332,7 @@ class GCloud {
                 'message' => __('Bucket created successfully.', 'media-cloud-sync'),
                 'data'    => [
                     'Name'         => $bucket_name,
-                    'CreationDate' => date('Y-m-d\TH:i:s\Z'),
+                    'CreationDate' => gmdate('Y-m-d\TH:i:s\Z'),
                 ],
                 'code'    => 200,
                 'success' => true,
@@ -379,14 +380,9 @@ class GCloud {
             if ($bucket_found) {
                 $object_key = Utils::get_permission_check_object_key();
 
-                // Prepare a temporary file with content to check write permission
-                $stream = fopen('php://temp', 'r+');
-                fwrite($stream, 'This is a test object to check write permission.');
-                rewind($stream);
-
-                // Upload the object to the bucket
+                // Upload a small test object to check write permission
                 $object = $bucket->upload(
-                    $stream,
+                    'This is a test object to check write permission.',
                     [
                         'name' => $object_key,
                     ]
@@ -400,10 +396,6 @@ class GCloud {
             }
         } catch (Exception $ex) {
             return ['message' => $ex->getMessage() ?? __('Please check the authorization details', 'media-cloud-sync'), 'code' => 200, 'success' => false];
-        } finally {
-            if (isset($stream) && is_resource($stream)) {
-                fclose($stream);
-            }
         }
     }
 
@@ -503,11 +495,8 @@ class GCloud {
             // Check if the object was created successfully
             if (!$this->exists($object_key)) {
                 // Create a dummy object to check write permission
-                $stream = fopen('php://temp', 'r+');
-                fwrite($stream, 'This is a test object to check read permission.');
-                rewind($stream);
                 $this->bucket->upload(
-                    $stream,
+                    'This is a test object to check read permission.',
                     [
                         'name' => $object_key,
                         'metadata' => ['cacheControl' => 'no-cache, no-store, must-revalidate'],
@@ -570,10 +559,6 @@ class GCloud {
         } catch (Exception $ex) {
             $result['message'] = $ex->getMessage() ?? __('Please check the authorization details', 'media-cloud-sync');
             return ['message' => $ex->getMessage() ?? __('Please check the authorization details', 'media-cloud-sync'), 'code' => 200, 'success' => false, 'lastChecked' => time()];
-        } finally {
-            if (isset($stream) && is_resource($stream)) {
-                fclose($stream);
-            }
         }
     }
 
@@ -821,7 +806,7 @@ class GCloud {
         }
 
         try {
-            $handle = fopen($absolute_source_path, 'rb');
+            $handle = new LazyOpenStream($absolute_source_path, 'rb');
             $upload = $this->bucket->upload($handle, $options);
 
             if ($upload->exists()) {
@@ -844,10 +829,6 @@ class GCloud {
                 'code'    => 200,
                 'message' => $e->getMessage(),
             ];
-        } finally {
-            if (isset($handle) && is_resource($handle)) {
-                fclose($handle);
-            }
         }
     }
 
