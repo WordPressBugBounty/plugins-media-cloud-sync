@@ -26,6 +26,7 @@ import ConfirmDialog from '../../components/ConfirmDialog';
 import SchemaOptions from '../../components/SchemaOptions';
 import Spinner from '../../components/Spinner';
 import BackLink from '../../components/BackLink';
+import Slot from '../../components/Slot';
 
 const defaultBeforeStart = async () => true;
 
@@ -59,6 +60,14 @@ export default function SyncScreen({
 	// handleStart awaits the dialog, so it must read values set during it from a ref, not stale state.
 	const confirmValuesRef = React.useRef(confirmValues);
 	confirmValuesRef.current = confirmValues;
+
+	// Schema `selection`: an add-on's card (slot `syncScreen.selection`) choosing which media the run covers; its values are start options.
+	const selection = currentScreen?.selection;
+	const [selectionValues, setSelectionValues] = React.useState({});
+	// How many items the selection matches; null when it doesn't narrow the run.
+	const [selectionMatch, setSelectionMatch] = React.useState(null);
+	// Start label set by add-on run options (e.g. a closed time window); null keeps the default.
+	const [runOptionsLabel, setRunOptionsLabel] = React.useState(null);
 
 	const openConfirm = React.useCallback(
 		() =>
@@ -306,9 +315,13 @@ export default function SyncScreen({
 		await fetchWP
 			.post('sync/start', {
 				action,
-				options: confirm
-					? { ...startOptions, ...confirmValuesRef.current }
-					: startOptions
+				options: {
+					...startOptions,
+					...(selection ? selectionValues : {}),
+					// Add-on run options sent with the start, e.g. a time window.
+					...applyFilters('wpmcs.syncScreen.startOptions', {}, action),
+					...(confirm ? confirmValuesRef.current : {})
+				}
 			})
 			.then((response) => {
 				if (response.success) {
@@ -526,8 +539,19 @@ export default function SyncScreen({
 					(succeeded + failed).toLocaleString('en-US'),
 					runTotal.toLocaleString('en-US')
 				);
+	const isActive = status === 'running' || status === 'paused';
+	// Items the next run covers: the selection's match when it narrows the run, else everything ready.
+	const readyCount = currentScreen?.libraryProgress ? counterValues.libraryPending : runTotal;
+	const nextCount = selection && selectionMatch !== null ? selectionMatch : readyCount;
+	const startLabel = runOptionsLabel
+		? runOptionsLabel
+		: currentScreen?.startLabel
+		? wp.i18n.sprintf(currentScreen.startLabel, nextCount.toLocaleString('en-US'))
+		: showResult
+			? wp.i18n.__('Run again', 'media-cloud-sync')
+			: wp.i18n.__('Start', 'media-cloud-sync');
 	const buttonConfig = {
-		start: { label: showResult ? wp.i18n.__('Run again', 'media-cloud-sync') : wp.i18n.__('Start', 'media-cloud-sync'), tone: style.primary, onClick: handleStart },
+		start: { label: startLabel, tone: style.primary, onClick: handleStart },
 		resume: { label: wp.i18n.__('Resume', 'media-cloud-sync'), tone: style.primary, onClick: handleResume },
 		pause: { label: wp.i18n.__('Pause', 'media-cloud-sync'), tone: style.warning, onClick: handlePause },
 		stop: { label: wp.i18n.__('Stop', 'media-cloud-sync'), tone: style.danger, onClick: handleStop }
@@ -536,14 +560,50 @@ export default function SyncScreen({
 		(!requiresKnownTotal || (progress?.total || 0) > 0) &&
 		settings?.copy_to_bucket &&
 		service;
-	// Tile accent per counter value.
-	const tileTone = {
+	// A selection that matches nothing can't start.
+	const selectionEmpty = !!selection && selectionMatch === 0 && !isActive;
+	// Counter colour per value.
+	const counterTone = {
 		succeeded: style.success,
 		librarySynced: style.success,
 		failed: style.danger,
 		remaining: style.warning,
 		libraryPending: style.warning
 	};
+	// This run's progress, shown in the counter strip while a run is going.
+	// Jobs that learn their total after start show no run cell until it's known.
+	const showRun = isActive && runTotal > 0;
+	// The run line is a second bar, so only library jobs (whose main bar is the library) get it.
+	const showRunTrack = showRun && !!currentScreen?.libraryProgress;
+	const runDone = succeeded + failed;
+	const runPercent = runTotal > 0 ? Math.min(100, (runDone / runTotal) * 100) : 0;
+	const readyHead = (
+		<div className={style.readyHead}>
+			<span className={style.readyIcon} aria-hidden="true">
+				<svg viewBox="0 0 24 24" fill="none">
+					<path d="M7 18H6a4 4 0 0 1-.6-8 6 6 0 0 1 11.6 1.2A3.5 3.5 0 0 1 17.5 18H17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+					<path d="M12 12v8M9 15l3-3 3 3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+				</svg>
+			</span>
+			<div>
+				<h3>
+					{isActive
+						? progressLine
+						: currentScreen?.readyLabel
+							? wp.i18n.sprintf(currentScreen.readyLabel, readyCount.toLocaleString('en-US'))
+							: progress?.idle_message ||
+								wp.i18n.sprintf(
+									/* translators: %s: number of items */
+									wp.i18n.__('%s items ready to process', 'media-cloud-sync'),
+									readyCount.toLocaleString('en-US')
+								)}
+				</h3>
+				{currentScreen?.readyHint || (isIdle && progress?.idle_hint) ? (
+					<p>{currentScreen?.readyHint || progress.idle_hint}</p>
+				) : null}
+			</div>
+		</div>
+	);
 
 	return (
 		<div className={style.syncScreen}>
@@ -562,23 +622,116 @@ export default function SyncScreen({
 						doneMessage={currentScreen?.doneMessage}
 					/>
 
-					<div
-						className={ClassNames([
-							style.jobColumn,
-							isPro() ? style.fullWidth : null
-						])}
-					>
-						{showHeading ? (
-							<div className={style.jobHead}>
-								<h2>
-									{currentScreen?.title ||
-										wp.i18n.__('Syncing', 'media-cloud-sync')}
-								</h2>
-								{currentScreen?.description ? (
-									<p>{currentScreen?.description}</p>
+					<div className={style.jobColumn}>
+						{/* Status: the job, its state, counters and one progress bar. */}
+						<section className={style.band}>
+							<div className={style.bandBody}>
+								<div className={style.bandHead}>
+									{showHeading ? (
+										<h2>{currentScreen?.title || wp.i18n.__('Syncing', 'media-cloud-sync')}</h2>
+									) : null}
+									<span
+										className={ClassNames([
+											style.statusPill,
+											style[statusInfo.tone],
+											status === 'running' ? style.live : null
+										])}
+									>
+										<span className={style.dot} />
+										{statusInfo.label}
+									</span>
+									<Slot name="syncScreen.status" action={action} progress={progress} />
+								</div>
+								{showHeading && currentScreen?.description ? (
+									<p className={style.bandDesc}>{currentScreen.description}</p>
+								) : null}
+								<div className={style.bandProgress}>
+									<div className={style.progressHead}>
+										<span className={style.progressText}>{progressLine}</span>
+										<strong className={style.percent}>{formatPercent(percentage)}%</strong>
+									</div>
+									<div
+										className={ClassNames([
+											style.track,
+											currentScreen?.libraryProgress
+												? statusInfo.tone === 'running' ? style.active : null
+												: status === 'running' ? style.runActive : null,
+											statusInfo.tone === 'success' && percentage >= 100 ? style.done : null
+										])}
+										role="progressbar"
+										aria-label={wp.i18n.__('Progress', 'media-cloud-sync')}
+										aria-valuemin={0}
+										aria-valuemax={100}
+										aria-valuenow={Math.round(percentage)}
+									>
+										<span style={{ width: `${Math.min(100, Math.max(0, percentage))}%` }} />
+									</div>
+								</div>
+								{progress?.download?.url ? (
+									<div className={style.bandLine}>
+										<button
+											type="button"
+											className={ClassNames([
+												style.jobButton,
+												style.primary,
+												downloading ? style.loading : null
+											])}
+											disabled={downloading}
+											onClick={handleDownload}
+										>
+											{currentScreen?.downloadLabel || wp.i18n.__('Download', 'media-cloud-sync')}
+											<span className={style.loader} />
+										</button>
+									</div>
 								) : null}
 							</div>
-						) : null}
+							{showRunTrack ? (
+								<div
+									className={ClassNames([
+										style.runTrack,
+										status === 'paused' ? style.paused : null,
+										status === 'running' ? style.active : null
+									])}
+									role="progressbar"
+									aria-label={wp.i18n.__('This run', 'media-cloud-sync')}
+									aria-valuemin={0}
+									aria-valuemax={100}
+									aria-valuenow={Math.round(runPercent)}
+								>
+									<span style={{ width: `${runPercent}%` }} />
+								</div>
+							) : null}
+							{showRun || counters.length ? (
+								<dl className={ClassNames([style.counters, showRunTrack ? style.withRun : null])}>
+									{showRun ? (
+										<div className={ClassNames([style.counter, style.run, status === 'paused' ? style.paused : null])}>
+											<dt>
+												<span className={style.runDot} />
+												{status === 'paused'
+													? wp.i18n.__('This run · paused', 'media-cloud-sync')
+													: wp.i18n.__('This run', 'media-cloud-sync')}
+											</dt>
+											<dd>
+												{runDone.toLocaleString('en-US')}{' '}
+												<span>
+													{wp.i18n.sprintf(
+														/* translators: %s: items in this run */
+														wp.i18n.__('of %s processed', 'media-cloud-sync'),
+														runTotal.toLocaleString('en-US')
+													)}
+												</span>
+											</dd>
+										</div>
+									) : null}
+									{counters.map(({ label, value }, index) => (
+										<div key={`${index}-${value}`} className={ClassNames([style.counter, counterTone[value] || null])}>
+											<dt>{label}</dt>
+											<dd>{counterValues[value].toLocaleString('en-US')}</dd>
+										</div>
+									))}
+								</dl>
+							) : null}
+						</section>
 
 						{/* Status `summary`: the settings this job applies, read fresh with each status. */}
 						{progress?.summary?.rows?.length ? (
@@ -603,167 +756,94 @@ export default function SyncScreen({
 							</div>
 						) : null}
 
-						<div className={style.jobGrid}>
-							{/* Setup: the method is chosen before Start. */}
-							<div className={ClassNames([style.jobCard, style.setupCard])}>
-								<div className={style.stepTitle}>
-									<span className={ClassNames([style.stepBadge, style.current])}>1</span>
-									{wp.i18n.__('Choose how it runs', 'media-cloud-sync')}
+						{/* Run: what it covers, how it runs, and its controls. */}
+						<section className={style.runCard}>
+							{hasOtherSyncRunning || (canRun && window.wpmcs_object.is_cron_disabled && activeMode !== 'ajax') ? (
+								<div className={style.runAlerts}>
+									{hasOtherSyncRunning ? (
+										<div className={style.alert}>
+											{wp.i18n.__(
+												'Another sync process is currently in progress. Please make sure that is finished or stop it before starting a new one.',
+												'media-cloud-sync'
+											)}
+										</div>
+									) : null}
+									{canRun && window.wpmcs_object.is_cron_disabled && activeMode !== 'ajax' ? (
+										<div className={ClassNames([style.alert, style.warning])}>
+											{wp.i18n.__(
+												'WP-Cron is not enabled on your site. Please enable WP-Cron or configure a server-level cron job to ensure the sync feature operates correctly. Without an active cron process, the sync will not run even if it is initiated.',
+												'media-cloud-sync'
+											)}
+										</div>
+									) : null}
 								</div>
+							) : null}
+
+							{selection ? (
+								<Slot
+									name="syncScreen.selection"
+									action={action}
+									options={selection}
+									values={selectionValues}
+									onChange={setSelectionValues}
+									onMatch={setSelectionMatch}
+									disabled={isActive || hasOtherSyncRunning}
+								>
+									{readyHead}
+								</Slot>
+							) : (
+								readyHead
+							)}
+
+							{/* Add-on run options, e.g. a time window; gets the selection to save with them and can relabel Start. */}
+							<Slot
+								name="syncScreen.runOptions"
+								action={action}
+								screen={currentScreen}
+								progress={progress}
+								selectionValues={selection ? selectionValues : {}}
+								onStartLabel={setRunOptionsLabel}
+							/>
+
+							<div className={style.runFooter}>
+								<span className={style.runAs}>{wp.i18n.__('Run as', 'media-cloud-sync')}</span>
 								<SyncMethodToggle
 									value={localSyncMethod}
 									onChange={handleSyncMethodChange}
-									disabled={
-										status === 'running' ||
-										status === 'paused' ||
-										hasOtherSyncRunning ||
-										!!loading
-									}
+									disabled={isActive || hasOtherSyncRunning || !!loading}
 									allowed={currentScreen?.syncMethods}
-									showLabel={false}
+									layout="segmented"
 								/>
-
-								<div className={style.stepTitle}>
-									<span className={style.stepBadge}>2</span>
-									{status === 'running' || status === 'paused'
-										? wp.i18n.__('Control the run', 'media-cloud-sync')
-										: wp.i18n.__('Start', 'media-cloud-sync')}
-								</div>
-								{canRun ? (
-									<>
-										{hasOtherSyncRunning ? (
-											<div className={style.alert}>
-												{wp.i18n.__(
-													'Another sync process is currently in progress. Please make sure that is finished or stop it before starting a new one.',
-													'media-cloud-sync'
-												)}
-											</div>
-										) : null}
-										{window.wpmcs_object.is_cron_disabled && activeMode !== 'ajax' ? (
-											<div className={ClassNames([style.alert, style.warning])}>
-												{wp.i18n.__(
-													'WP-Cron is not enabled on your site. Please enable WP-Cron or configure a server-level cron job to ensure the sync feature operates correctly. Without an active cron process, the sync will not run even if it is initiated.',
-													'media-cloud-sync'
-												)}
-											</div>
-										) : null}
-										{!hasOtherSyncRunning ? (
-											<div className={style.actions}>
-												{activeButtons?.map((button) => {
-													const config = buttonConfig[button];
-													if (!config) return null;
-													return (
-														<button
-															key={button}
-															type="button"
-															className={ClassNames([
-																style.jobButton,
-																config.tone,
-																loading === button ? style.loading : null
-															])}
-															disabled={!!loading}
-															onClick={config.onClick}
-														>
-															{config.label}
-															<span className={style.loader} />
-														</button>
-													);
-												})}
-											</div>
-										) : null}
-									</>
-								) : (
-									<p className={style.nothingToRun}>
-										{wp.i18n.__('Nothing to process right now.', 'media-cloud-sync')}
-									</p>
-								)}
-							</div>
-
-							{/* Progress: status, ring and this job's counters. */}
-							<div className={ClassNames([style.jobCard, style.progressCard])}>
-								<span className={ClassNames([style.statusPill, style[statusInfo.tone]])}>
-									<span className={style.dot} />
-									{statusInfo.label}
-								</span>
-								<div
-									className={ClassNames([
-										style.ring,
-										status === 'running' ? style.active : null
-									])}
-								>
-									<svg viewBox="0 0 120 120" aria-label={wp.i18n.__('Progress', 'media-cloud-sync')}>
-										<circle className={style.track} cx="60" cy="60" r="52" />
-										{/* While running, a faint arc sweeps the track under the bar. */}
-										{status === 'running' ? (
-											<circle
-												className={style.sweep}
-												cx="60"
-												cy="60"
-												r="52"
-												strokeDasharray="70 256.73"
-											/>
-										) : null}
-										<circle
-											className={style.bar}
-											cx="60"
-											cy="60"
-											r="52"
-											strokeDasharray="326.73"
-											strokeDashoffset={326.73 - (percentage * 326.73) / 100}
-										/>
-										{/* And a glowing head at the bar's tip. */}
-										{status === 'running' ? (
-											<g
-												className={style.head}
-												style={{ transform: `rotate(${(percentage * 360) / 100}deg)` }}
-											>
-												<circle className={style.halo} cx="112" cy="60" r="4.5" />
-												<circle className={style.tip} cx="112" cy="60" r="4.5" />
-											</g>
-										) : null}
-									</svg>
-									<div className={style.ringValue}>
-										<span className={style.ringPercent}>
-											{formatPercent(percentage)}
-											<small>%</small>
+								<div className={style.actions}>
+									{!canRun ? (
+										<span className={style.nothingToRun}>
+											{wp.i18n.__('Nothing to process right now.', 'media-cloud-sync')}
 										</span>
-									</div>
+									) : !hasOtherSyncRunning ? (
+										activeButtons?.map((button) => {
+											const config = buttonConfig[button];
+											if (!config) return null;
+											return (
+												<button
+													key={button}
+													type="button"
+													className={ClassNames([
+														style.jobButton,
+														config.tone,
+														loading === button ? style.loading : null
+													])}
+													disabled={!!loading || (button === 'start' && selectionEmpty)}
+													onClick={config.onClick}
+												>
+													{config.label}
+													<span className={style.loader} />
+												</button>
+											);
+										})
+									) : null}
 								</div>
-								<div className={style.progressLine}>{progressLine}</div>
-								{isIdle && progress?.idle_hint ? (
-									<p className={style.progressHint}>{progress.idle_hint}</p>
-								) : null}
-								<div className={style.statTiles}>
-									{counters.map(({ label, value }, index) => (
-										<div
-											className={ClassNames([style.statTile, tileTone[value] || null])}
-											key={`${index}-${value}`}
-										>
-											<span className={style.statValue}>
-												{counterValues[value].toLocaleString('en-US')}
-											</span>
-											<span className={style.statLabel}>{label}</span>
-										</div>
-									))}
-								</div>
-								{progress?.download?.url ? (
-									<button
-										type="button"
-										className={ClassNames([
-											style.jobButton,
-											style.primary,
-											style.downloadButton,
-											downloading ? style.loading : null
-										])}
-										disabled={downloading}
-										onClick={handleDownload}
-									>
-										{currentScreen?.downloadLabel || wp.i18n.__('Download', 'media-cloud-sync')}
-										<span className={style.loader} />
-									</button>
-								) : null}
 							</div>
-						</div>
+						</section>
 					</div>
 
 					{!isPro() ? <PremiumCard /> : null}

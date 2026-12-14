@@ -5,6 +5,13 @@
 
     .pageHead {
         margin-bottom: 24px;
+        display: flex;
+        align-items: flex-end;
+        gap: 16px;
+        > div {
+            flex: 1;
+            min-width: 0;
+        }
         h2 {
             margin: 0 0 4px;
             font-size: 24px;
@@ -28,28 +35,49 @@
         }
     }
 
+    .toggleAll {
+        flex: 0 0 auto;
+        padding: 8px 12px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        font-family: $primary_font;
+        font-size: 13px;
+        font-weight: 600;
+        color: $secondary_color;
+        cursor: pointer;
+        &:hover {
+            background-color: #eef3ff;
+        }
+        &:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba($secondary_color, 0.3);
+        }
+    }
+
     .card {
         background: $white_color;
-        border-radius: 18px;
+        border-radius: 16px;
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
         // No overflow clipping: dropdown menus and PRO popovers must spill out.
         position: relative;
     }
 
     .banner {
-        padding: 22px 24px;
-        border-radius: 18px 18px 0 0;
+        padding: 20px;
+        border-radius: 16px 16px 0 0;
+        border-top: 4px solid transparent;
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: 14px;
         &.storageBanner {
-            background: linear-gradient(135deg, #eef3ff 0%, $white_color 85%);
+            border-top-color: $secondary_color;
             .eyebrow {
                 color: $secondary_color;
             }
         }
         &.deliveryBanner {
-            background: linear-gradient(135deg, #fff4ec 0%, $white_color 85%);
+            border-top-color: #c2410c;
             .eyebrow {
                 color: #c2410c;
             }
@@ -58,21 +86,22 @@
     .provider {
         display: flex;
         align-items: center;
-        gap: 16px;
+        gap: 14px;
     }
     .logo {
-        width: 56px;
-        height: 56px;
-        flex: 0 0 56px;
-        border-radius: 16px;
+        width: 48px;
+        height: 48px;
+        flex: 0 0 48px;
+        border-radius: 14px;
         background: $white_color;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+        border: 1px solid #e7e9ef;
+        box-sizing: border-box;
         display: flex;
         align-items: center;
         justify-content: center;
         img {
-            width: 32px;
-            height: 32px;
+            width: 28px;
+            height: 28px;
             object-fit: contain;
         }
     }
@@ -129,24 +158,122 @@
         font-size: 13px;
     }
 
-    // Group title band inside a card.
-    .band {
-        padding: 9px 24px;
-        background-color: #f8f9fb;
+    // Collapsible section: header button, then its rows while open.
+    .sectionHead {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 20px;
+        border: 0;
         border-top: 1px solid #eef0f3;
-        border-bottom: 1px solid #eef0f3;
+        border-radius: 0;
+        background: $white_color;
+        font-family: $primary_font;
+        text-align: left;
+        color: $primary_color;
+        cursor: pointer;
+        &:hover {
+            background-color: #fafbfc;
+        }
+        &:focus-visible {
+            outline: none;
+            box-shadow: inset 0 0 0 2px rgba($secondary_color, 0.45);
+        }
+    }
+    .group.open .sectionHead {
+        background-color: #fafbfc;
+    }
+    .group:last-child .sectionHead:not([aria-expanded="true"]) {
+        border-radius: 0 0 16px 16px;
+    }
+    .chevron {
+        display: flex;
+        color: #646970;
+        transition: transform 0.15s ease;
+    }
+    .group.open .chevron {
+        transform: rotate(90deg);
+    }
+    .sectionTitle {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        strong {
+            font-size: 14px;
+            font-weight: 700;
+        }
+    }
+    .summary {
+        font-size: 12.5px;
+        color: #646970;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .count {
+        flex: 0 0 auto;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background-color: #eef3ff;
         font-size: 12px;
         font-weight: 700;
-        letter-spacing: 0.5px;
-        text-transform: uppercase;
-        color: #646970;
+        color: $secondary_color;
+        &.off {
+            background-color: #f3f4f6;
+            color: #646970;
+        }
+        &.pro {
+            background-color: #fff1e6;
+            color: #a04008;
+        }
     }
-    .group:first-of-type .band {
-        border-top: 1px solid #eef0f3;
+    .sectionBody {
+        border-top: 1px solid $border;
+    }
+
+    // Paths section: where a new upload lands with the current settings.
+    .pathExample {
+        margin: 12px 20px 2px 46px;
+        padding: 10px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        border: 1px dashed #c8d4f6;
+        border-radius: 10px;
+        background-color: #f6f8fc;
+        span {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: #646970;
+        }
+        code {
+            padding: 0;
+            background: none;
+            font: 13px ui-monospace, Menlo, Consolas, monospace;
+            color: $primary_color;
+            word-break: break-all;
+        }
+        b {
+            font-weight: 700;
+        }
+        .pathBase {
+            color: $secondary_color;
+        }
+        .pathDate {
+            color: #1a7d43;
+        }
+        .pathVersion {
+            color: #a04008;
+        }
     }
 
     .row {
-        padding: 18px 24px;
+        padding: 14px 20px 14px 46px;
         & + .row {
             border-top: 1px solid $border;
         }
@@ -154,7 +281,7 @@
     .rowHead {
         display: flex;
         align-items: flex-start;
-        gap: 20px;
+        gap: 16px;
     }
     .rowText {
         flex: 1;
@@ -167,8 +294,8 @@
             cursor: pointer;
         }
         p {
-            margin: 4px 0 0;
-            font-size: 13px;
+            margin: 3px 0 0;
+            font-size: 12.5px;
             line-height: 1.5;
             color: #646970;
             a {
@@ -193,7 +320,7 @@
 
     // Child fields of a switch that is on.
     .children {
-        margin-top: 14px;
+        margin-top: 10px;
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 14px;
@@ -300,6 +427,14 @@
             padding: 16px;
             border-radius: 14px 14px 0 0;
         }
+        .sectionHead {
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+        .pathExample {
+            margin-left: 16px;
+            margin-right: 16px;
+        }
         .provider {
             flex-wrap: wrap;
             gap: 12px;
@@ -323,7 +458,6 @@
         .change {
             margin-left: 56px;
         }
-        .band,
         .row {
             padding-left: 16px;
             padding-right: 16px;

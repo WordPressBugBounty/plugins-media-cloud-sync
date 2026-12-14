@@ -142,3 +142,56 @@
         color: $secondary_text_color;
     }
 }
+
+// layout 'segmented'
+.segmentedWrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    min-width: 0;
+}
+.segmented {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 10px;
+    background-color: #f0f1f4;
+}
+.segment {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    font-family: $primary_font;
+    font-size: 13px;
+    font-weight: 600;
+    color: $text_color;
+    cursor: pointer;
+    transition: 0.15s ease all;
+    &:hover:not(:disabled):not(.active):not(.locked) {
+        color: $primary_color;
+    }
+    &:disabled {
+        cursor: default;
+    }
+    &.active {
+        background-color: $white_color;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+        color: $secondary_color;
+    }
+    &.locked {
+        padding: 0 8px 0 12px;
+        color: $secondary_text_color;
+        cursor: default;
+    }
+}
+.segmentHint {
+    font-size: 12px;
+    line-height: 1.4;
+    color: $secondary_text_color;
+}

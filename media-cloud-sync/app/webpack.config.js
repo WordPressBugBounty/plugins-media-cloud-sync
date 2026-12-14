@@ -47,13 +47,7 @@ const webpackConfig = {
 					options: {
 						presets: ['@babel/preset-env', '@babel/preset-react'],
 						plugins: [
-							['@babel/plugin-proposal-class-properties'],
-							[
-								'@wordpress/babel-plugin-makepot',
-								{
-									output: '../languages/media-cloud-sync-en_US.po'
-								}
-							]
+							['@babel/plugin-proposal-class-properties']
 						]
 					}
 				}

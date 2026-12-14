@@ -65,25 +65,39 @@ class S3 {
         $this->cdnConfig    = isset($this->credentials['cdn']) && !empty($this->credentials['cdn']) 
                                 ? $this->credentials['cdn']
                                 : [];
-        
-        if (
-            isset($this->config['region']) && !empty($this->config['region']) &&
-            isset($this->config['access_key']) && !empty($this->config['access_key']) &&
-            isset($this->config['secret_key']) && !empty($this->config['secret_key'])
-        ) {
-            $this->s3Client = new S3Client([
-                'version'     => '2006-03-01',
-                'region'      => $this->config['region'],
-                'use_accelerate_endpoint' => isset($this->bucketConfig['transfer_acceleration'])
-                                                ? $this->bucketConfig['transfer_acceleration'] : false,
-                'use_aws_shared_config_files' => false,
-                'credentials' => [
-                    'key'    => $this->config['access_key'],
-                    'secret' => $this->config['secret_key'],
-                ],
-            ]);
-        }
 
+        // Built on first use (see __get): making URLs needs no SDK client.
+        unset($this->s3Client);
+    }
+
+    /** Builds the SDK client the first time $this->s3Client is read. */
+    public function __get($name) {
+        if ($name !== 's3Client') {
+            return null;
+        }
+        $this->s3Client = $this->make_client();
+        return $this->s3Client;
+    }
+
+    private function make_client() {
+        if (
+            empty($this->config['region']) ||
+            empty($this->config['access_key']) ||
+            empty($this->config['secret_key'])
+        ) {
+            return false;
+        }
+        return new S3Client([
+            'version'     => '2006-03-01',
+            'region'      => $this->config['region'],
+            'use_accelerate_endpoint' => isset($this->bucketConfig['transfer_acceleration'])
+                                            ? $this->bucketConfig['transfer_acceleration'] : false,
+            'use_aws_shared_config_files' => false,
+            'credentials' => [
+                'key'    => $this->config['access_key'],
+                'secret' => $this->config['secret_key'],
+            ],
+        ]);
     }
 
 

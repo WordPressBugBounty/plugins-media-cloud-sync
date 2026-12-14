@@ -65,26 +65,40 @@ class S3Compatible {
                                 ? $this->credentials['cdn']
                                 : [];
         
-        if (
-            isset($this->config['access_key']) && !empty($this->config['access_key']) &&
-            isset($this->config['secret_key']) && !empty($this->config['secret_key']) &&
-            isset($this->config['endpoint']) && !empty($this->config['endpoint'])
-        ) {
-            $this->S3CompatibleClient = new S3Client([
-                'version'     => '2006-03-01',
-                'region'      => $this->config['region'] ? $this->config['region'] : 'us-east-1',
-                'endpoint'    => $this->config['endpoint'], // DigitalOcean Spaces requires a custom endpoint
-                'use_accelerate_endpoint' => isset($this->bucketConfig['transfer_acceleration'])
-                                                ? $this->bucketConfig['transfer_acceleration'] : false,
-                'use_path_style_endpoint' => true, // DigitalOcean Spaces often requires path-style endpoints
-                'use_aws_shared_config_files' => false,
-                'credentials' => [
-                    'key'    => $this->config['access_key'],
-                    'secret' => $this->config['secret_key'],
-                ],
-            ]);
-        }
+        // Built on first use (see __get): making URLs needs no SDK client.
+        unset($this->S3CompatibleClient);
+    }
 
+    /** Builds the SDK client the first time $this->S3CompatibleClient is read. */
+    public function __get($name) {
+        if ($name !== 'S3CompatibleClient') {
+            return null;
+        }
+        $this->S3CompatibleClient = $this->make_client();
+        return $this->S3CompatibleClient;
+    }
+
+    private function make_client() {
+        if (
+            empty($this->config['access_key']) ||
+            empty($this->config['secret_key']) ||
+            empty($this->config['endpoint'])
+        ) {
+            return false;
+        }
+        return new S3Client([
+            'version'     => '2006-03-01',
+            'region'      => !empty($this->config['region']) ? $this->config['region'] : 'us-east-1',
+            'endpoint'    => $this->config['endpoint'], // DigitalOcean Spaces requires a custom endpoint
+            'use_accelerate_endpoint' => isset($this->bucketConfig['transfer_acceleration'])
+                                            ? $this->bucketConfig['transfer_acceleration'] : false,
+            'use_path_style_endpoint' => true, // DigitalOcean Spaces often requires path-style endpoints
+            'use_aws_shared_config_files' => false,
+            'credentials' => [
+                'key'    => $this->config['access_key'],
+                'secret' => $this->config['secret_key'],
+            ],
+        ]);
     }
 
 

@@ -50,11 +50,16 @@ class SyncToCloud {
                 $failed     = isset($failed_count[$source_type]) ? $failed_count[$source_type] : 0;
 
                 $pending = $total - ($uploaded + $failed);
-                if($pending > 0) {
+                if($pending > 0 && !apply_filters('wpmcs_sync_skip_source_type', false, $source_type)) {
                     $handler = Integration::instance()->get_handler_class($source_type);
                     if ($handler) {
                         $after_id = isset($last_ids[$source_type]) ? (int) $last_ids[$source_type] : 0;
                         $result   = $handler::instance()->upload_pending_media($source_type, 1, $after_id);
+
+                        // Nothing left in this source's (date-narrowed) pending query: try the next source.
+                        if (!empty($result['empty'])) {
+                            continue;
+                        }
 
                         if (isset($result['last_id'])) {
                             $last_ids[$source_type] = (int) $result['last_id'];
@@ -86,12 +91,20 @@ class SyncToCloud {
     /**
      * Start the action.
      */
-    public function start() {
+    public function start($options = []) {
+        // Lets an add-on read this run's start options (e.g. a date range or folder) before the total is counted.
+        do_action('wpmcs_sync_to_cloud_before_start', is_array($options) ? $options : []);
+
         // Fetch and update media counts for make sure they are up to date
         Counter::fetch_and_update();
 
+        $total = $this->get_pending_media_count();
+        if ($total <= 0 && $this->has_selection()) {
+            return ['notice' => __('No unsynced media matches the chosen dates or folder.', 'media-cloud-sync')];
+        }
+
         // Start the action
-        $this->runner->start($this->action, $this->get_pending_media_count());
+        $this->runner->start($this->action, $total);
     }
 
     /**
@@ -171,6 +184,11 @@ class SyncToCloud {
      * Get pending Media count
      */
     private function get_pending_media_count() {
+        // A selection (dates or folder) narrows the run to the Media Library uploads it matches.
+        if ($this->has_selection()) {
+            return MediaLibrary::instance()->count_pending('media_library');
+        }
+
         $counts = Counter::get_count();
 
         $total = isset($counts['total']) ? (int)$counts['total'] : 0;
@@ -180,6 +198,11 @@ class SyncToCloud {
         return $pending;
     }
     
+
+    private function has_selection() {
+        $selection = MediaLibrary::pending_selection('media_library');
+        return $selection['after'] !== '' || $selection['before'] !== '' || $selection['folder'] !== '';
+    }
 
     /**
      * Clear State

@@ -504,7 +504,7 @@ class Utils {
         }
 
         // An empty/unknown provider falls back to the storage's own delivery entry (R2's needs a domain).
-        $entries = UISchema::instance()->get_all(false)['cdnServers'][$storage] ?? [];
+        $entries = UISchema::instance()->delivery_servers()[$storage] ?? [];
         $entry   = $entries[$delivery] ?? $entries[$storage] ?? [];
         foreach ((array) ($entry['fields'] ?? []) as $field) {
             foreach ((array) ($field['childrens'] ?? []) as $child) {
@@ -557,7 +557,7 @@ class Utils {
         );
     }
 
-    // delivery_needs_domain() for the saved settings, once per request per configuration (it reads the UI schema).
+    // delivery_needs_domain() for the saved settings, once per request per configuration.
     private static function is_delivery_domain_missing() {
         static $memo = [];
         $settings    = self::get_settings();

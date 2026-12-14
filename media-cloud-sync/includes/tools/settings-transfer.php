@@ -159,7 +159,7 @@ class SettingsTransfer {
         if ($saved !== '') {
             return $saved;
         }
-        $servers = (array) (UISchema::instance()->get_all()['cdnServers'][$storage] ?? []);
+        $servers = (array) (UISchema::instance()->delivery_servers()[$storage] ?? []);
         return (string) ($servers[$cdn]['label'] ?? $cdn);
     }
 

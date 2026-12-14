@@ -64,16 +64,31 @@ class UISchema {
 				$sections['services'][ $service ]['settings'] = $this->with_sections( apply_filters( 'wpmcs_ui_schema_settings_fields', $fields, $service ) );
 			}
 		}
-		foreach ( (array) $sections['cdnServers'] as $service => $entries ) {
+		$sections['cdnServers'] = $this->with_delivery_fields( $sections['cdnServers'] );
+
+		return $this->sanitize( $whole_filter ? apply_filters( 'wpmcs_ui_schema', $sections ) : $sections );
+	}
+
+	/**
+	 * Just the delivery providers (`cdnServers`), filtered as in get_all() but without building the rest.
+	 * @return array
+	 */
+	public function delivery_servers() {
+		return $this->with_delivery_fields( apply_filters( 'wpmcs_ui_schema_cdnServers', $this->cdn_servers() ) );
+	}
+
+	// Adds the delivery field filters to each entry (after section filters, so added entries get them too).
+	private function with_delivery_fields( $servers ) {
+		$servers = (array) $servers;
+		foreach ( $servers as $service => $entries ) {
 			foreach ( (array) $entries as $key => $entry ) {
 				if ( is_array( $entry ) ) {
 					$fields = $this->with_force_https( array_merge( (array) ( $entry['fields'] ?? [] ), $this->pro_preview_delivery_fields( ! empty( $entry['privateSupport'] ) ) ) );
-					$sections['cdnServers'][ $service ][ $key ]['fields'] = $this->with_sections( apply_filters( 'wpmcs_ui_schema_delivery_fields', $fields, $service, $key, $entry ) );
+					$servers[ $service ][ $key ]['fields'] = $this->with_sections( apply_filters( 'wpmcs_ui_schema_delivery_fields', $fields, $service, $key, $entry ) );
 				}
 			}
 		}
-
-		return $this->sanitize( $whole_filter ? apply_filters( 'wpmcs_ui_schema', $sections ) : $sections );
+		return $servers;
 	}
 
 	/**
@@ -177,6 +192,9 @@ class UISchema {
 		return [
 			$this->pro_preview_field( 'extensions_include_enabled', __( 'Include Extensions', 'media-cloud-sync' ), __( 'Only upload files with the extensions you choose.', 'media-cloud-sync' ) ),
 			$this->pro_preview_field( 'extensions_exclude_enabled', __( 'Exclude Extensions', 'media-cloud-sync' ), __( 'Never upload files with the extensions you choose.', 'media-cloud-sync' ) ),
+			$this->pro_preview_field( 'file_size_limit_enabled', __( 'File Size Limits', 'media-cloud-sync' ), __( 'Keep files above or below a size you choose on your server.', 'media-cloud-sync' ) ),
+			$this->pro_preview_field( 'lazy_sync', __( 'Lazy Sync', 'media-cloud-sync' ), __( 'Finish uploads right away and copy new media to the cloud in the background.', 'media-cloud-sync' ) ),
+			$this->pro_preview_field( 'auto_retry', __( 'Auto-Retry Failed Syncs', 'media-cloud-sync' ), __( 'Try failed uploads again automatically, a few times, with growing gaps.', 'media-cloud-sync' ) ),
 		];
 	}
 
@@ -344,6 +362,8 @@ class UISchema {
 			'syncRunning'  => __( 'Sync in progress. Please wait until it completes before saving changes.', 'media-cloud-sync' ),
 			'cancel'       => __( 'Cancel', 'media-cloud-sync' ),
 			'save'         => __( 'Save Changes', 'media-cloud-sync' ),
+			// Site time's offset from UTC in seconds, so the Paths example uses the time uploads do.
+			'timeOffset'   => (int) round( (float) get_option( 'gmt_offset' ) * HOUR_IN_SECONDS ),
 		];
 	}
 
@@ -357,6 +377,7 @@ class UISchema {
 			'uploads'      => __( 'Uploads', 'media-cloud-sync' ),
 			'paths'        => __( 'Paths', 'media-cloud-sync' ),
 			'fileTypes'    => __( 'File types', 'media-cloud-sync' ),
+			'automation'   => __( 'Automation', 'media-cloud-sync' ),
 			'delivery'     => __( 'Delivery', 'media-cloud-sync' ),
 			'privateMedia' => __( 'Private media', 'media-cloud-sync' ),
 		];
@@ -372,6 +393,9 @@ class UISchema {
 			'object_versioning'          => 'paths',
 			'extensions_include_enabled' => 'fileTypes',
 			'extensions_exclude_enabled' => 'fileTypes',
+			'file_size_limit_enabled'    => 'fileTypes',
+			'lazy_sync'                  => 'automation',
+			'auto_retry'                 => 'automation',
 			'rewrite_url'                => 'delivery',
 			'enable_cdn'                 => 'delivery',
 			'force_https'                => 'delivery',
@@ -2048,7 +2072,8 @@ class UISchema {
 	 * Bulk job screens; each entry's `path` becomes its route. Optional keys: description, confirm
 	 * (title, message, confirmLabel, danger, options[] of toggle fields sent as start options),
 	 * retry (default true), requiresKnownTotal (default true), syncMethods (allowed method values), back (label + path of the back link),
-	 * libraryProgress (progress = Synced ÷ Total media), counters (label + value; defaults to run_counters()).
+	 * libraryProgress (progress = Synced ÷ Total media), counters (label + value; defaults to run_counters()),
+	 * readyLabel / startLabel (%s = items the next run covers), selection (an add-on's media selection card).
 	 *
 	 * Counter values:
 	 * - libraryTotal:   all media in the library
@@ -2065,6 +2090,11 @@ class UISchema {
 				'title' => __( 'Sync Media to Cloud Storage', 'media-cloud-sync' ),
 				'path' => '/sync-to-cloud',
 				'doneMessage' => __( 'All your existing media are synced successfully.', 'media-cloud-sync' ),
+				/* translators: %s: number of media files */
+				'readyLabel' => __( '%s files to sync', 'media-cloud-sync' ),
+				'readyHint' => __( 'Every media file not yet in your bucket.', 'media-cloud-sync' ),
+				/* translators: %s: number of media files */
+				'startLabel' => __( 'Sync %s files', 'media-cloud-sync' ),
 				// Counters and progress show the whole library, matching the dashboard.
 				'libraryProgress' => true,
 				'counters' => [

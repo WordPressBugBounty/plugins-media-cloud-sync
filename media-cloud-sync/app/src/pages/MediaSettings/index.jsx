@@ -55,6 +55,7 @@ const getField = ({
 				<SelectInput
 					type="text"
 					name={field?.name}
+					label={isChild ? field?.label : ''}
 					key={field?.name}
 					options={field?.options}
 					placeholder={field?.placeholder}
@@ -470,29 +471,148 @@ export default function MediaSettings() {
 
 	const page = getSchema('settingsPage') || {};
 	const sectionTitles = getSchema('settingsSections') || {};
+	const upsell = getSchema('upsell') || {};
 	const visible = (fields) =>
 		(fields || []).filter(
 			(field) => !field?.hidden
 		);
 
-	const renderGroups = (fields, rowProps) =>
-		groupBySection(visible(fields)).map((group) => (
-			<div className={style.group} key={group.key || 'general'}>
-				{group.key && sectionTitles?.[group.key] ? (
-					<div className={style.band}>{sectionTitles[group.key]}</div>
-				) : null}
-				{group.fields.map((field) => (
-					<SettingRow
-						key={field?.name}
-						field={field}
-						config={config}
-						onWarningNeeded={setPendingWarningField}
-						handleChange={(name, value) => handleChange(field, name, value)}
-						{...rowProps(field)}
-					/>
-				))}
+	// Titled sections of both columns; the first of each column starts open.
+	const columns = [
+		{ key: 'storage', fields: currentService?.settings },
+		{ key: 'delivery', fields: currentCdnServer?.fields }
+	];
+	const sectionIds = columns.flatMap((column) =>
+		groupBySection(visible(column.fields))
+			.filter((group) => group.key && sectionTitles?.[group.key])
+			.map((group, index) => ({ id: `${column.key}-${group.key}`, index, fields: group.fields }))
+	);
+	const [openSections, setOpenSections] = useState({});
+	const hasError = (fields) =>
+		config?.showErrors &&
+		fields.some((field) =>
+			[field, ...(field?.childrens || [])].some((item) =>
+				config?.errors?.some((err) => err?.name === item?.name)
+			)
+		);
+	const isOpen = ({ id, index, fields }) =>
+		hasError(fields) || (openSections[id] ?? index === 0);
+	const allOpen = sectionIds.length > 0 && sectionIds.every(isOpen);
+	const toggleAll = () =>
+		setOpenSections(Object.fromEntries(sectionIds.map((section) => [section.id, !allOpen])));
+
+	// Closed section's one-line summary: the switches that are on, with their text and tag values.
+	const sectionSummary = (fields) => {
+		const parts = fields
+			.filter((field) => !field?.preview && field?.type === 'toggle' && config?.settings?.[field?.name])
+			.map((field) => {
+				const values = (field?.childrens || [])
+					.filter((child) => !child?.hidden && ['tags', 'text', undefined].includes(child?.type))
+					.map((child) => config?.settings?.[child?.name])
+					.map((value) => (Array.isArray(value) ? value.join(', ') : value))
+					.filter((value) => value !== undefined && value !== null && value !== '');
+				return values.length ? `${field.label}: ${values.join(' ')}` : field.label;
+			});
+		return parts.length ? parts.join(' · ') : wp.i18n.__('All off', 'media-cloud-sync');
+	};
+
+	// Where a new upload goes with the Paths settings as they stand (mirrors Utils::generate_object_key()).
+	const pathExample = () => {
+		// Site time, read through the UTC getters (as PHP's gmdate() on current_time()).
+		const now = new Date(Date.now() + (Number(page.timeOffset) || 0) * 1000);
+		const pad = (number) => String(number).padStart(2, '0');
+		const current = config?.settings || {};
+		const base = current.enable_base_path
+			? String(current.base_path || '').replace(/\\/g, '/').replace(/\/+/g, '/').replace(/^\/+|\/+$/g, '')
+			: '';
+		const year = now.getUTCFullYear();
+		const month = pad(now.getUTCMonth() + 1);
+		const yearMonth = current.year_month ? `${year}/${month}` : '';
+		const stamp = `${pad(now.getUTCDate())}${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}${pad(now.getUTCSeconds())}`;
+		const version = current.object_versioning ? `${yearMonth ? '' : `${year}${month}`}${stamp}` : '';
+		return (
+			<div className={style.pathExample}>
+				<span>{wp.i18n.__('A new upload goes to', 'media-cloud-sync')}</span>
+				<code>
+					{bucketConfig?.bucket_name ? `${bucketConfig.bucket_name}/` : ''}
+					{base ? <b className={style.pathBase}>{`${base}/`}</b> : null}
+					{yearMonth ? <b className={style.pathDate}>{`${yearMonth}/`}</b> : null}
+					{version ? <b className={style.pathVersion}>{`${version}/`}</b> : null}
+					photo.jpg
+				</code>
 			</div>
-		));
+		);
+	};
+
+	const chevron = (
+		<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+			<path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+		</svg>
+	);
+
+	const renderGroups = (columnKey, fields, rowProps) => {
+		let titled = -1;
+		return groupBySection(visible(fields)).map((group) => {
+			const rows = group.fields.map((field) => (
+				<SettingRow
+					key={field?.name}
+					field={field}
+					config={config}
+					onWarningNeeded={setPendingWarningField}
+					handleChange={(name, value) => handleChange(field, name, value)}
+					{...rowProps(field)}
+				/>
+			));
+			if (!group.key || !sectionTitles?.[group.key]) {
+				return (
+					<div className={style.group} key={group.key || 'general'}>
+						{rows}
+					</div>
+				);
+			}
+			titled += 1;
+			const section = { id: `${columnKey}-${group.key}`, index: titled, fields: group.fields };
+			const open = isOpen(section);
+			const locked = group.fields.every((field) => field?.preview);
+			const onCount = group.fields.filter(
+				(field) => !field?.preview && field?.type === 'toggle' && config?.settings?.[field?.name]
+			).length;
+			return (
+				<div className={ClassNames([style.group, open ? style.open : null])} key={group.key}>
+					<button
+						type="button"
+						className={style.sectionHead}
+						aria-expanded={open}
+						aria-controls={`wpmcs-section-${section.id}`}
+						onClick={() => setOpenSections({ ...openSections, [section.id]: !open })}
+					>
+						<span className={style.chevron}>{chevron}</span>
+						<span className={style.sectionTitle}>
+							<strong>{sectionTitles[group.key]}</strong>
+							{!open && !locked ? <span className={style.summary}>{sectionSummary(group.fields)}</span> : null}
+						</span>
+						<span className={ClassNames([style.count, locked ? style.pro : null, !locked && !onCount ? style.off : null])}>
+							{locked
+								? upsell?.lockedBadge || 'PRO'
+								: onCount
+									? wp.i18n.sprintf(
+											/* translators: %d: number of settings switched on */
+											wp.i18n.__('%d on', 'media-cloud-sync'),
+											onCount
+										)
+									: wp.i18n.__('Off', 'media-cloud-sync')}
+						</span>
+					</button>
+					{open ? (
+						<div id={`wpmcs-section-${section.id}`} className={style.sectionBody}>
+							{group.key === 'paths' ? pathExample() : null}
+							{rows}
+						</div>
+					) : null}
+				</div>
+			);
+		});
+	};
 
 	const externalArrow = (
 		<svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -510,8 +630,17 @@ export default function MediaSettings() {
 		<>
 			<div className={style.settingsPage}>
 				<div className={style.pageHead}>
-					<h2>{page.title || wp.i18n.__('Settings', 'media-cloud-sync')}</h2>
-					{page.description ? <p>{page.description}</p> : null}
+					<div>
+						<h2>{page.title || wp.i18n.__('Settings', 'media-cloud-sync')}</h2>
+						{page.description ? <p>{page.description}</p> : null}
+					</div>
+					{sectionIds.length ? (
+						<button type="button" className={style.toggleAll} onClick={toggleAll}>
+							{allOpen
+								? wp.i18n.__('Collapse all', 'media-cloud-sync')
+								: wp.i18n.__('Expand all', 'media-cloud-sync')}
+						</button>
+					) : null}
 				</div>
 
 				<div className={style.columns}>
@@ -564,7 +693,7 @@ export default function MediaSettings() {
 								onRefresh={() => runConnectionStatusCheck('storage')}
 							/>
 						</div>
-						{renderGroups(currentService?.settings, (field) => ({
+						{renderGroups('storage', currentService?.settings, (field) => ({
 							disabled: !hasService || !!field?.preview
 						}))}
 					</section>
@@ -626,7 +755,7 @@ export default function MediaSettings() {
 								/>
 							) : null}
 						</div>
-						{renderGroups(currentCdnServer?.fields, (field) => ({
+						{renderGroups('delivery', currentCdnServer?.fields, (field) => ({
 							disabled: !!field?.preview,
 							extra: field?.action ? (
 								<FieldActionPanel

@@ -207,6 +207,7 @@ class Admin {
             // Enqueue custom backend script.
             // WordPress's React; wp-hooks is the admin app's extension API for add-ons.
             wp_enqueue_script($this->token . '-backend', esc_url($this->assets_url) . 'js/backend.js', array('react', 'react-dom', 'wp-i18n', 'wp-hooks'), $this->version, true);
+            wp_set_script_translations($this->token . '-backend', 'media-cloud-sync', WPMCS_PATH . 'languages');
 
             // Localize a script.
             wp_localize_script(

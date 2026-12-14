@@ -1,3 +1,20 @@
+// Run progress motion: sliding stripes plus a sheen.
+@mixin runMotion {
+    position: relative;
+    overflow: hidden;
+    background-image: repeating-linear-gradient(135deg, rgba($white_color, 0.18) 0 10px, transparent 10px 20px);
+    background-size: 28.28px 28.28px;
+    animation: runStripes 1s linear infinite;
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, transparent, rgba($white_color, 0.55), transparent);
+        transform: translateX(-100%);
+        animation: barSheen 1.8s ease-in-out infinite;
+    }
+}
+
 .syncScreen {
     $border: #e7e9ef;
     $green: #1a9d52;
@@ -11,52 +28,233 @@
     }
 
     .jobColumn {
-        width: calc(100% - 350px);
+        width: 100%;
         display: flex;
         flex-direction: column;
         gap: 20px;
-        &.fullWidth {
-            width: 100%;
-        }
-        @media screen and (max-width: 1040px) {
-            width: 100%;
-        }
     }
 
-    .jobHead {
+    // Status band: job, state, counters and one progress bar.
+    .band {
+        display: flex;
+        flex-direction: column;
+        border-radius: 18px;
+        background-color: $white_color;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+    }
+    .bandBody {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 22px 26px 20px;
+    }
+    .bandHead {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 16px;
         h2 {
-            margin: 0 0 6px;
-            font-size: 22px;
-            font-weight: 600;
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
             color: $primary_color;
         }
-        p {
-            margin: 0;
-            max-width: 820px;
-            font-size: 14px;
-            line-height: 1.55;
-            color: $text_color;
+    }
+    // Counter strip along the card's foot; the run cell leads it while a run is going.
+    .counters {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 0;
+        overflow: hidden;
+        background-color: #f6f7f9;
+        border-top: 1px solid #eceef2;
+        &.withRun {
+            border-top: 0;
         }
     }
-
-    .jobGrid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px;
-        @media screen and (max-width: 1100px) {
-            grid-template-columns: minmax(0, 1fr);
+    .counter {
+        flex: 1 1 140px;
+        padding: 16px 26px;
+        // Left and top dividers; the strip clips them on the outer edges, so every wrapped row matches.
+        box-shadow: -1px 0 0 #eceef2, 0 -1px 0 #eceef2;
+        dt {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 13px;
+            color: #646970;
+        }
+        dd {
+            margin: 4px 0 0;
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: $primary_color;
+            span {
+                font-size: 14px;
+                font-weight: 500;
+                color: #646970;
+            }
+        }
+        &.success dd {
+            color: #1a7d43;
+        }
+        &.warning dd {
+            color: #9a5c00;
+        }
+        &.danger dd {
+            color: #b32d2e;
+        }
+        &.run {
+            flex-grow: 1.3;
+            background-color: #f0f4fe;
+            dt {
+                font-weight: 700;
+                color: $secondary_color;
+            }
+            &.paused {
+                background-color: #fdf6e9;
+                dt {
+                    color: #9a5c00;
+                }
+                .runDot {
+                    box-shadow: none;
+                    &::after {
+                        animation: none;
+                    }
+                }
+            }
         }
     }
-
-    .jobCard {
-        padding: 24px;
-        border-radius: 14px;
-        background-color: $white_color;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    // Run dot: pings while the run is going, still when paused.
+    .runDot {
+        position: relative;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background-color: currentColor;
+        box-shadow: 0 0 0 3px rgba($secondary_color, 0.18);
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background-color: inherit;
+            animation: dotPing 1.4s ease-out infinite;
+        }
+    }
+    // Run line: this run's progress along the top of the strip.
+    .runTrack {
+        height: 4px;
+        background-color: #e8ecf4;
+        > span {
+            display: block;
+            height: 100%;
+            background-color: $secondary_color;
+            transition: width 1.6s ease-out;
+        }
+        &.active > span {
+            @include runMotion;
+        }
+        &.paused > span {
+            background-color: #c07a00;
+        }
+    }
+    .bandDesc {
+        margin: -6px 0 0;
+        max-width: 820px;
+        font-size: 13px;
+        line-height: 1.55;
+        color: $text_color;
+    }
+    // Progress: "9 of 10 media synced" and the percentage above the bar.
+    .bandProgress {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .progressHead {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+    }
+    .progressText {
+        flex: 1;
+        min-width: 0;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.4;
+        color: $primary_color;
+    }
+    .percent {
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1;
+        color: $primary_color;
+        font-variant-numeric: tabular-nums;
+    }
+    .track {
+        position: relative;
+        height: 10px;
+        border-radius: 999px;
+        background-color: #eef0f4;
+        > span {
+            position: relative;
+            display: block;
+            height: 100%;
+            border-radius: 999px;
+            background-color: $secondary_color;
+            transition: width 1.6s ease-out;
+        }
+        &.done > span {
+            background-color: $green;
+        }
+        // A job without a library bar: its one bar is the run, so it moves like the run line.
+        &.runActive > span {
+            @include runMotion;
+        }
+        // While running, blues flow toward a glowing tip.
+        &.active > span {
+            background-image: linear-gradient(90deg, #2a56cf 0%, #7fa2ff 25%, #2a56cf 50%, #7fa2ff 75%, #2a56cf 100%);
+            background-size: 200% 100%;
+            animation: libFlow 2.2s linear infinite;
+            &::after {
+                content: "";
+                position: absolute;
+                top: 50%;
+                right: -2px;
+                width: 14px;
+                height: 14px;
+                margin-top: -7px;
+                border-radius: 50%;
+                background-color: $white_color;
+                box-shadow: 0 0 0 3px $secondary_color, 0 0 10px 4px rgba($secondary_color, 0.55);
+                animation: libTip 1.4s ease-in-out infinite;
+            }
+        }
+    }
+    .bandLine {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 16px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .track.active > span,
+        .track.active > span::after,
+        .runTrack.active > span,
+        .runTrack.active > span::after,
+        .track.runActive > span,
+        .track.runActive > span::after,
+        .runDot::after,
+        .statusPill.live .dot {
+            animation: none;
+        }
     }
 
     .summaryBox {
-        margin-bottom: 20px;
+        margin-bottom: 0;
         padding: 18px 22px;
         background-color: $white_color;
         border-radius: 16px;
@@ -112,124 +310,76 @@
         }
     }
 
-    .setupCard {
+    // Run card: what the run covers, then how it runs and its controls.
+    .runCard {
+        border-radius: 18px;
+        background-color: $white_color;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+    }
+    .runAlerts {
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: 10px;
+        padding: 18px 24px 0;
     }
-
-    .stepTitle {
+    .readyHead {
         display: flex;
         align-items: center;
-        gap: 10px;
-        font-size: 16px;
-        font-weight: 600;
-        color: $primary_color;
+        gap: 18px;
+        padding: 22px 24px;
+        h3 {
+            margin: 0;
+            font-size: 19px;
+            font-weight: 700;
+            color: $primary_color;
+        }
+        p {
+            margin: 3px 0 0;
+            font-size: 13px;
+            line-height: 1.5;
+            color: $secondary_text_color;
+        }
     }
-    .stepBadge {
-        width: 26px;
-        height: 26px;
+    .readyIcon {
         display: flex;
         align-items: center;
         justify-content: center;
-        border-radius: 50%;
-        font-size: 13px;
-        font-weight: 700;
-        background-color: #f0f1f4;
-        color: $text_color;
-        &.current {
-            background-color: $secondary_color;
-            color: $white_color;
+        width: 48px;
+        height: 48px;
+        flex: 0 0 48px;
+        border-radius: 14px;
+        background-color: rgba($secondary_color, 0.08);
+        color: $secondary_color;
+        svg {
+            width: 24px;
+            height: 24px;
         }
+    }
+    .runFooter {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 14px;
+        padding: 16px 24px;
+        border-top: 1px solid #eef0f3;
+        background-color: #fafbfc;
+    }
+    .runAs {
+        font-size: 13px;
+        font-weight: 600;
+        color: $text_color;
+    }
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-left: auto;
     }
     .nothingToRun {
-        margin: 0;
         font-size: 13px;
         color: $secondary_text_color;
-    }
-
-    .progressCard {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 16px;
-        .statusPill {
-            align-self: flex-start;
-        }
-        .downloadButton {
-            width: 100%;
-        }
-    }
-
-    .ring {
-        position: relative;
-        width: 200px;
-        height: 200px;
-        svg {
-            width: 100%;
-            height: 100%;
-            transform: rotate(-90deg);
-        }
-        circle {
-            fill: none;
-            stroke-width: 9;
-        }
-        .track {
-            stroke: #eef0f4;
-        }
-        .bar {
-            stroke: $secondary_color;
-            stroke-linecap: round;
-            transition: stroke-dashoffset 0.6s ease;
-        }
-        .sweep {
-            stroke: rgba($secondary_color, 0.22);
-            stroke-linecap: round;
-            animation: ringSweep 1.8s linear infinite;
-        }
-        .head {
-            transform-box: view-box;
-            transform-origin: 60px 60px;
-            transition: transform 0.6s ease;
-            circle {
-                stroke: none;
-            }
-            .tip {
-                fill: $white_color;
-                stroke: $secondary_color;
-                stroke-width: 2.5;
-            }
-            .halo {
-                fill: $secondary_color;
-                transform-box: fill-box;
-                transform-origin: center;
-                animation: ringHalo 1.6s ease-out infinite;
-            }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .sweep,
-            .head .halo {
-                animation: none;
-            }
-        }
-        .ringValue {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .ringPercent {
-            font-size: 32px;
-            font-weight: 700;
-            color: $primary_color;
-            small {
-                margin-left: 2px;
-                font-size: 15px;
-                font-weight: 600;
-                color: $text_color;
-            }
-        }
     }
 
     .statusPill {
@@ -251,9 +401,9 @@
         &.running {
             background-color: rgba($secondary_color, 0.1);
             color: $secondary_color;
-            .dot {
-                animation: dotPulse 1.4s ease-in-out infinite;
-            }
+        }
+        &.live .dot {
+            animation: dotPulse 1.4s ease-in-out infinite;
         }
         &.warning {
             background-color: rgba(255, 153, 0, 0.12);
@@ -262,30 +412,6 @@
         &.success {
             background-color: rgba($green, 0.1);
             color: $green;
-        }
-    }
-
-    .progressLine {
-        font-size: 16px;
-        font-weight: 600;
-        text-align: center;
-        color: $primary_color;
-    }
-    .progressHint {
-        max-width: 320px;
-        margin: -8px 0 0;
-        font-size: 13px;
-        line-height: 1.5;
-        text-align: center;
-        color: $secondary_text_color;
-    }
-
-    .actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        .jobButton {
-            flex: 1 1 120px;
         }
     }
 
@@ -373,73 +499,47 @@
             color: $amber;
         }
     }
-
-    .statTiles {
-        width: 100%;
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-    }
-
-    .statTile {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        padding: 12px 14px;
-        border-radius: 10px;
-        background-color: #f6f7f9;
-        .statValue {
-            font-size: 22px;
-            font-weight: 700;
-            line-height: 1.1;
-            color: $primary_color;
-        }
-        .statLabel {
-            font-size: 12px;
-            color: $text_color;
-        }
-        &.success {
-            background-color: rgba($green, 0.08);
-            .statValue {
-                color: #1a7d43;
-            }
-        }
-        &.danger {
-            background-color: rgba($red, 0.07);
-            .statValue {
-                color: #b32d2e;
-            }
-        }
-        &.warning {
-            background-color: rgba(255, 153, 0, 0.1);
-            .statValue {
-                color: #9a5c00;
-            }
-        }
-    }
 }
 
-@keyframes ringSweep {
+@keyframes barSheen {
     from {
-        stroke-dashoffset: 0;
+        transform: translateX(-100%);
     }
     to {
-        stroke-dashoffset: -326.73;
+        transform: translateX(100%);
     }
 }
-@keyframes ringHalo {
+@keyframes dotPulse {
+    50% {
+        opacity: 0.35;
+    }
+}
+@keyframes dotPing {
     from {
         transform: scale(1);
-        opacity: 0.45;
+        opacity: 0.6;
     }
     to {
         transform: scale(3);
         opacity: 0;
     }
 }
-@keyframes dotPulse {
+@keyframes runStripes {
+    to {
+        background-position: 28.28px 0;
+    }
+}
+@keyframes libFlow {
+    from {
+        background-position: 200% 0;
+    }
+    to {
+        background-position: 0% 0;
+    }
+}
+@keyframes libTip {
     50% {
-        opacity: 0.35;
+        box-shadow: 0 0 0 3px $secondary_color, 0 0 16px 8px rgba($secondary_color, 0.25);
     }
 }
 @keyframes loaderSpin {

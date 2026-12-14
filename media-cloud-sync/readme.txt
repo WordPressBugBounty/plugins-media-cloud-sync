@@ -7,7 +7,7 @@ License: GPLv2 or later
 Requires PHP: 8.1
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 1.5.2
+Stable tag: 1.5.3
 
 Offload media to cloud storage (S3, DigitalOcean, Google Cloud, Cloudflare R2, S3 compatible Services) and rewrite URLs for seamless file delivery.
 
@@ -190,6 +190,13 @@ This plugin integrates with third-party services to enhance its functionality. B
   - **Data Sent**: User authentication data, file metadata (name, size, MIME type).
 
 == Changelog ==
+= 1.5.3 =
+* Feature: Previews of the new PRO automation settings (Lazy Sync, Auto-Retry Failed Syncs, File Size Limits).
+* Tweak: Add-ons can defer a new upload to the background, narrow Sync to Cloud to upload dates or an uploads folder, add a media selection and run options (such as a time window) to job screens, pass options to a job at start, or hold a start until later.
+* Tweak: Cleaner job screens: one status band with the progress bar, a strip of counts and the current run's own progress, and a run card showing how many files the next run covers, with "Run as" next to the Start button. The Settings page's nested dropdowns show their labels.
+* Tweak: Tidier Settings page: storage and delivery options sit in sections that open and close (the first of each starts open), each showing what's switched on, and Paths shows where a new upload goes in your bucket.
+* Tweak: Faster pages: showing synced media no longer loads the cloud storage library (about 15 MB of memory and up to a quarter of a second per page); it loads only when a file is uploaded, read or deleted. Serving media from the cloud also no longer builds the whole admin screen setup on every page (about 150 ms and 9 database queries saved).
+* Bug Fix: The plugin's admin screens now load their translations, so they appear in the site's language instead of always in English.
 = 1.5.2 =
 * Feature: Works with Dudle Image Optimizer. New uploads are offloaded once they're optimized, WebP copies are offloaded and served with the image, and images optimized, restored or re-cropped later are uploaded again.
 * Bug Fix: Dudle Image Optimizer can optimize, restore and re-crop images already removed from your server: their files are copied back for the run and removed again afterwards.

@@ -84,6 +84,19 @@ class Sync {
                 ];
             }
 
+            // Lets an add-on take over a start (e.g. wait for a time window): an array is returned instead of starting.
+            $pre = apply_filters('wpmcs_sync_before_start', null, $action, (array) $options);
+            if (is_array($pre)) {
+                if (isset($pre['success']) && $pre['success'] === false) {
+                    return $pre;
+                }
+                $status = $action_class->get_status();
+                if (!empty($pre['notice'])) {
+                    $status['notice'] = $pre['notice'];
+                }
+                return $status;
+            }
+
             $start_result = $action_class->start( $options );
             // A job's start() can signal a precondition failure (e.g. no destination
             // configured) by returning ['success' => false, ...] instead of the usual

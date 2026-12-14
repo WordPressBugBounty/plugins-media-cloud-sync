@@ -228,6 +228,13 @@ class MediaLibrary {
             }
 
             $existing = Item::instance()->get($attachment_id, 'media_library');
+
+            // Only a first upload from WordPress's own metadata save can be deferred; bulk sync and retries come through the action.
+            if (Utils::is_empty($existing) && current_filter() === 'wp_update_attachment_metadata'
+                && apply_filters('wpmcs_defer_upload', false, $attachment_id, 'media_library')) {
+                return $attachment_meta;
+            }
+
             $backup   = Item::instance()->get_backup($attachment_id, 'media_library');
 
             if (Utils::is_empty($existing)) {
@@ -1536,7 +1543,7 @@ class MediaLibrary {
      * @param int $attachment_id
      * @return bool
      */
-    private function is_attachment_not_yet_ready( $attachment_id ) {
+    public function is_attachment_not_yet_ready( $attachment_id ) {
         if ( ! wp_attachment_is_image( $attachment_id ) ) {
             return false;
         }
@@ -1573,24 +1580,25 @@ class MediaLibrary {
             return [];
         }
         $items = Db::get_table_name();
+        list( $after_on, $after, $before_on, $before, $folder_on, $postmeta, $folder_like ) = $this->pending_selection_args( $source_type );
 
         if ( ! empty( $this->region ) ) {
             $ids = $wpdb->get_col( $wpdb->prepare(
                 "SELECT posts.ID FROM %i AS posts
                 LEFT JOIN %i AS items USE INDEX (idx_item_lookup)
                     ON items.source_id = posts.ID AND items.source_type = %s AND items.provider = %s AND items.storage = %s AND items.region = %s
-                WHERE posts.post_type = 'attachment' AND items.source_id IS NULL AND posts.ID > %d
+                WHERE posts.post_type = 'attachment' AND items.source_id IS NULL AND (%d = 0 OR posts.post_date_gmt >= %s) AND (%d = 0 OR posts.post_date_gmt < %s) AND (%d = 0 OR posts.ID IN (SELECT post_id FROM %i WHERE meta_key = '_wp_attached_file' AND meta_value LIKE %s)) AND posts.ID > %d
                 ORDER BY posts.ID ASC LIMIT %d",
-                $posts, $items, $source_type, $this->service, $this->bucket_name, $this->region, (int) $after_id, (int) $limit
+                $posts, $items, $source_type, $this->service, $this->bucket_name, $this->region, $after_on, $after, $before_on, $before, $folder_on, $postmeta, $folder_like, (int) $after_id, (int) $limit
             ) );
         } else {
             $ids = $wpdb->get_col( $wpdb->prepare(
                 "SELECT posts.ID FROM %i AS posts
                 LEFT JOIN %i AS items USE INDEX (idx_item_lookup)
                     ON items.source_id = posts.ID AND items.source_type = %s AND items.provider = %s AND items.storage = %s
-                WHERE posts.post_type = 'attachment' AND items.source_id IS NULL AND posts.ID > %d
+                WHERE posts.post_type = 'attachment' AND items.source_id IS NULL AND (%d = 0 OR posts.post_date_gmt >= %s) AND (%d = 0 OR posts.post_date_gmt < %s) AND (%d = 0 OR posts.ID IN (SELECT post_id FROM %i WHERE meta_key = '_wp_attached_file' AND meta_value LIKE %s)) AND posts.ID > %d
                 ORDER BY posts.ID ASC LIMIT %d",
-                $posts, $items, $source_type, $this->service, $this->bucket_name, (int) $after_id, (int) $limit
+                $posts, $items, $source_type, $this->service, $this->bucket_name, $after_on, $after, $before_on, $before, $folder_on, $postmeta, $folder_like, (int) $after_id, (int) $limit
             ) );
         }
 
@@ -1608,23 +1616,48 @@ class MediaLibrary {
             return 0;
         }
         $items = Db::get_table_name();
+        list( $after_on, $after, $before_on, $before, $folder_on, $postmeta, $folder_like ) = $this->pending_selection_args( $source_type );
 
         if ( ! empty( $this->region ) ) {
             return (int) $wpdb->get_var( $wpdb->prepare(
                 "SELECT COUNT(*) FROM %i AS posts
                 LEFT JOIN %i AS items USE INDEX (idx_item_lookup)
                     ON items.source_id = posts.ID AND items.source_type = %s AND items.provider = %s AND items.storage = %s AND items.region = %s
-                WHERE posts.post_type = 'attachment' AND items.source_id IS NULL",
-                $posts, $items, $source_type, $this->service, $this->bucket_name, $this->region
+                WHERE posts.post_type = 'attachment' AND items.source_id IS NULL AND (%d = 0 OR posts.post_date_gmt >= %s) AND (%d = 0 OR posts.post_date_gmt < %s) AND (%d = 0 OR posts.ID IN (SELECT post_id FROM %i WHERE meta_key = '_wp_attached_file' AND meta_value LIKE %s))",
+                $posts, $items, $source_type, $this->service, $this->bucket_name, $this->region, $after_on, $after, $before_on, $before, $folder_on, $postmeta, $folder_like
             ) );
         }
         return (int) $wpdb->get_var( $wpdb->prepare(
             "SELECT COUNT(*) FROM %i AS posts
             LEFT JOIN %i AS items USE INDEX (idx_item_lookup)
                 ON items.source_id = posts.ID AND items.source_type = %s AND items.provider = %s AND items.storage = %s
-            WHERE posts.post_type = 'attachment' AND items.source_id IS NULL",
-            $posts, $items, $source_type, $this->service, $this->bucket_name
+            WHERE posts.post_type = 'attachment' AND items.source_id IS NULL AND (%d = 0 OR posts.post_date_gmt >= %s) AND (%d = 0 OR posts.post_date_gmt < %s) AND (%d = 0 OR posts.ID IN (SELECT post_id FROM %i WHERE meta_key = '_wp_attached_file' AND meta_value LIKE %s))",
+            $posts, $items, $source_type, $this->service, $this->bucket_name, $after_on, $after, $before_on, $before, $folder_on, $postmeta, $folder_like
         ) );
+    }
+
+    /**
+     * Add-on narrowing of the pending queries, '' when unset: upload date as GMT 'Y-m-d H:i:s'
+     * ('after' inclusive, 'before' exclusive) and an uploads subfolder ('folder', e.g. 2023/05).
+     */
+    public static function pending_selection( $source_type ) {
+        $selection = (array) apply_filters( 'wpmcs_pending_selection', [ 'after' => '', 'before' => '', 'folder' => '' ], $source_type );
+        return [
+            'after'  => (string) ( $selection['after'] ?? '' ),
+            'before' => (string) ( $selection['before'] ?? '' ),
+            'folder' => trim( (string) ( $selection['folder'] ?? '' ), '/' ),
+        ];
+    }
+
+    // Placeholder values for the pending queries' date and folder conditions.
+    private function pending_selection_args( $source_type ) {
+        global $wpdb;
+        $selection = self::pending_selection( $source_type );
+        return [
+            (int) ( $selection['after'] !== '' ), $selection['after'] !== '' ? $selection['after'] : '1000-01-01 00:00:00',
+            (int) ( $selection['before'] !== '' ), $selection['before'] !== '' ? $selection['before'] : '9999-12-31 23:59:59',
+            (int) ( $selection['folder'] !== '' ), $wpdb->postmeta, $wpdb->esc_like( $selection['folder'] ) . '/%',
+        ];
     }
 
     /** Posts table of a source type for the pending queries; null for an unknown source type. */
@@ -1644,7 +1677,7 @@ class MediaLibrary {
         $ids = $this->get_pending_ids( $source_type, $limit, $after_id );
 
         if ( empty( $ids ) ) {
-            return [ 'success' => true, 'failed' => 0, 'last_id' => $after_id ];
+            return [ 'success' => true, 'failed' => 0, 'last_id' => $after_id, 'empty' => true ];
         }
 
         $last_id = $after_id;

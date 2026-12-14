@@ -37,6 +37,37 @@ export default function SyncMethodToggle({
 	const isRow = layout === 'row';
 	const activeMode = MODES.find((mode) => mode.value === value);
 
+	// layout 'segmented': one compact switch, the selected method's description beside it.
+	if (layout === 'segmented') {
+		return (
+			<div className={style.segmentedWrap}>
+				<div className={style.segmented} role="radiogroup" aria-label={wp.i18n.__('Sync Method', 'media-cloud-sync')}>
+					{MODES.map((mode) =>
+						mode.preview ? (
+							<span key={mode.value} className={ClassNames([style.segment, style.locked])} aria-disabled="true">
+								{mode.label}
+								<ProLock />
+							</span>
+						) : (
+							<button
+								key={mode.value}
+								type="button"
+								role="radio"
+								aria-checked={value === mode.value}
+								disabled={disabled}
+								className={ClassNames([style.segment, value === mode.value ? style.active : null])}
+								onClick={() => onChange(mode.value)}
+							>
+								{mode.label}
+							</button>
+						)
+					)}
+				</div>
+				{activeMode?.description ? <span className={style.segmentHint}>{activeMode.description}</span> : null}
+			</div>
+		);
+	}
+
 	return (
 		<div className={ClassNames([style.syncMethodToggle, isRow ? style.row : null])} role="radiogroup" aria-label={wp.i18n.__('Sync Method', 'media-cloud-sync')}>
 			{showLabel ? (

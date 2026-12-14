@@ -63,24 +63,14 @@ class GCloud {
                                 ? $this->credentials['cdn']
                                 : [];
 
+        // Built on first use (see __get): making URLs needs no SDK client.
+        unset($this->gcloudClient, $this->bucket);
+
         if (
             isset($this->config['config_json']) && !empty($this->config['config_json']) &&
             isset($this->bucket_name) && !empty($this->bucket_name)
         ) {
-            if(Utils::is_json($this->config['config_json'])){
-                // Set google client
-               $keyArray = json_decode($this->config['config_json'], true);
-    
-                if (is_array($keyArray)) {
-                    $this->gcloudClient = new StorageClient([
-                        'keyFile' => $keyArray,
-                    ]);
-                    $this->bucket = $this->gcloudClient->bucket($this->bucket_name);
-                } else {
-                    // Handle JSON decode failure
-                    throw new \Exception('Invalid JSON provided for GCloud credentials.');
-                }
-            } else {
+            if(!Utils::is_json($this->config['config_json'])){
                 add_action('admin_notices', function (){
                     Notices::dismissible('gcloud_config', (string) $this->bucket_name, 'error', sprintf( "<p><strong>%s: </strong><br>Google Cloud Storage configuration is invalid.
                         It may break the media url's as well as media uploads.<br>
@@ -91,8 +81,31 @@ class GCloud {
                     ));
                 });
 
-            }       
+            }
         }
+    }
+
+    /** Builds the SDK client and bucket the first time $this->gcloudClient or $this->bucket is read. */
+    public function __get($name) {
+        if ($name !== 'gcloudClient' && $name !== 'bucket') {
+            return null;
+        }
+        $this->gcloudClient = false;
+        $this->bucket       = null;
+        if (
+            !empty($this->config['config_json']) && !empty($this->bucket_name) &&
+            Utils::is_json($this->config['config_json'])
+        ) {
+            $keyArray = json_decode($this->config['config_json'], true);
+            if (!is_array($keyArray)) {
+                throw new \Exception('Invalid JSON provided for GCloud credentials.');
+            }
+            $this->gcloudClient = new StorageClient([
+                'keyFile' => $keyArray,
+            ]);
+            $this->bucket = $this->gcloudClient->bucket($this->bucket_name);
+        }
+        return $this->$name;
     }
 
     /**

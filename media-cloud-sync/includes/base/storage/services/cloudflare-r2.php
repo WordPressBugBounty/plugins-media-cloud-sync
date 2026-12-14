@@ -66,27 +66,41 @@ class CloudflareR2 {
                                 ? $this->credentials['cdn']
                                 : [];
 
+        // Built on first use (see __get): making URLs needs no SDK client.
+        unset($this->cloudflareClient);
+    }
+
+    /** Builds the SDK client the first time $this->cloudflareClient is read. */
+    public function __get($name) {
+        if ($name !== 'cloudflareClient') {
+            return null;
+        }
+        $this->cloudflareClient = $this->make_client();
+        return $this->cloudflareClient;
+    }
+
+    private function make_client() {
         // Cloudflare R2 needs Account ID + access/secret
         if (
-            isset($this->config['account_id']) && !empty($this->config['account_id']) &&
-            isset($this->config['access_key']) && !empty($this->config['access_key']) &&
-            isset($this->config['secret_key']) && !empty($this->config['secret_key'])
+            empty($this->config['account_id']) ||
+            empty($this->config['access_key']) ||
+            empty($this->config['secret_key'])
         ) {
-            $this->cloudflareClient = new S3Client([
-                'version'                   => '2006-03-01',
-                'region'                    => 'auto', // Cloudflare R2 uses 'auto' region
-                'endpoint'                  => $this->get_domain(),
-                'signature_version'         => 'v4',
-                'use_accelerate_endpoint'   => false,
-                'use_path_style_endpoint'   => true,
-                'use_aws_shared_config_files' => false,
-                'credentials' => [
-                    'key'    => $this->config['access_key'],
-                    'secret' => $this->config['secret_key'],
-                ],
-            ]);
+            return false;
         }
-
+        return new S3Client([
+            'version'                   => '2006-03-01',
+            'region'                    => 'auto', // Cloudflare R2 uses 'auto' region
+            'endpoint'                  => $this->get_domain(),
+            'signature_version'         => 'v4',
+            'use_accelerate_endpoint'   => false,
+            'use_path_style_endpoint'   => true,
+            'use_aws_shared_config_files' => false,
+            'credentials' => [
+                'key'    => $this->config['access_key'],
+                'secret' => $this->config['secret_key'],
+            ],
+        ]);
     }
 
 

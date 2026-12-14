@@ -165,6 +165,7 @@ class Autoloader {
 			'ReadOnlyStreamWrapperTrait' => 'includes/base/storage/stream-wrappers/readonly-trait.php',
 			'ReadOnlyS3StreamWrapper'    => 'includes/base/storage/stream-wrappers/s3.php',
 			'ReadOnlyGcsStreamWrapper'   => 'includes/base/storage/stream-wrappers/gcloud.php',
+			'LazyStreamWrapper'          => 'includes/base/storage/stream-wrappers/lazy.php',
 
 			// Sync
 			'SyncToCloud'	=> 'includes/bulk/sync-to-cloud.php',

@@ -2,23 +2,23 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Media Cloud Sync 1.5.2\n"
+"Project-Id-Version: Media Cloud Sync 1.5.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/media-cloud-sync\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T17:41:39+00:00\n"
+"POT-Creation-Date: 2026-12-13T18:35:56+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: media-cloud-sync\n"
 
 #. Plugin Name of the plugin
 #: media-cloud-sync.php
-#: includes/admin.php:296
 #: includes/admin.php:297
-#: includes/base/storage/services/gcloud.php:89
+#: includes/admin.php:298
+#: includes/base/storage/services/gcloud.php:79
 #: includes/tools/site-health.php:201
 #: includes/tools/site-health.php:254
 #: app/src/components/Header/index.jsx:105
@@ -41,73 +41,73 @@ msgstr ""
 msgid "http://dudlewebs.com"
 msgstr ""
 
-#: includes/admin.php:276
+#: includes/admin.php:277
 msgid "Get Started"
 msgstr ""
 
-#: includes/admin.php:277
-#: includes/admin.php:317
+#: includes/admin.php:278
 #: includes/admin.php:318
-#: includes/config/ui-schema.php:243
-#: includes/config/ui-schema.php:336
-#: includes/config/ui-schema.php:435
-#: app/src/pages/MediaSettings/index.jsx:513
+#: includes/admin.php:319
+#: includes/config/ui-schema.php:261
+#: includes/config/ui-schema.php:354
+#: includes/config/ui-schema.php:459
+#: app/src/pages/MediaSettings/index.jsx:634
 #: assets/js/backend.js:2
 msgid "Settings"
 msgstr ""
 
-#: includes/admin.php:282
+#: includes/admin.php:283
 msgid "Upgrade"
 msgstr ""
 
-#: includes/admin.php:307
 #: includes/admin.php:308
-#: includes/config/ui-schema.php:237
-#: includes/config/ui-schema.php:424
+#: includes/admin.php:309
+#: includes/config/ui-schema.php:255
+#: includes/config/ui-schema.php:448
 #: app/src/components/WelcomeContent/index.jsx:11
 #: assets/js/backend.js:2
 msgid "Dashboard"
 msgstr ""
 
-#: includes/admin.php:326
 #: includes/admin.php:327
+#: includes/admin.php:328
 #: app/src/components/ConnectionCard/index.jsx:87
 #: app/src/components/ConnectionCard/index.jsx:133
 #: assets/js/backend.js:2
 msgid "Configure"
 msgstr ""
 
-#: includes/admin.php:353
+#: includes/admin.php:354
 msgid "Open Media Cloud Sync settings"
 msgstr ""
 
-#: includes/admin.php:372
+#: includes/admin.php:373
 msgid "Media Cloud Sync By Dudlewebs"
 msgstr ""
 
-#: includes/admin.php:373
+#: includes/admin.php:374
 msgid "Plugin is loading Please wait for a while.."
 msgstr ""
 
-#: includes/admin.php:412
+#: includes/admin.php:413
 msgid "Provider: "
 msgstr ""
 
-#: includes/admin.php:413
+#: includes/admin.php:414
 msgid "Region: "
 msgstr ""
 
-#: includes/admin.php:414
+#: includes/admin.php:415
 msgid "Access: "
 msgstr ""
 
-#: includes/admin.php:415
-#: includes/integrations/media-library.php:1719
+#: includes/admin.php:416
+#: includes/integrations/media-library.php:1752
 msgid "Private"
 msgstr ""
 
-#: includes/admin.php:416
-#: includes/integrations/media-library.php:1719
+#: includes/admin.php:417
+#: includes/integrations/media-library.php:1752
 msgid "Public"
 msgstr ""
 
@@ -195,406 +195,406 @@ msgstr ""
 msgid "The file could not be copied to the server. Please try again."
 msgstr ""
 
-#: includes/base/storage/services/cloudflare-r2.php:123
-#: includes/base/storage/services/cloudflare-r2.php:187
-#: includes/base/storage/services/cloudflare-r2.php:189
-#: includes/base/storage/services/cloudflare-r2.php:247
-#: includes/base/storage/services/cloudflare-r2.php:249
-#: includes/base/storage/services/cloudflare-r2.php:298
-#: includes/base/storage/services/cloudflare-r2.php:300
-#: includes/base/storage/services/cloudflare-r2.php:353
-#: includes/base/storage/services/cloudflare-r2.php:355
-#: includes/base/storage/services/cloudflare-r2.php:407
-#: includes/base/storage/services/cloudflare-r2.php:409
-#: includes/base/storage/services/cloudflare-r2.php:487
-#: includes/base/storage/services/cloudflare-r2.php:488
-#: includes/base/storage/services/cloudflare-r2.php:490
-#: includes/base/storage/services/cloudflare-r2.php:491
-#: includes/base/storage/services/cloudflare-r2.php:493
-#: includes/base/storage/services/cloudflare-r2.php:494
-#: includes/base/storage/services/docean.php:121
-#: includes/base/storage/services/docean.php:184
-#: includes/base/storage/services/docean.php:186
-#: includes/base/storage/services/docean.php:242
-#: includes/base/storage/services/docean.php:244
-#: includes/base/storage/services/docean.php:308
-#: includes/base/storage/services/docean.php:310
-#: includes/base/storage/services/docean.php:470
-#: includes/base/storage/services/docean.php:472
-#: includes/base/storage/services/docean.php:526
-#: includes/base/storage/services/docean.php:528
-#: includes/base/storage/services/docean.php:603
-#: includes/base/storage/services/docean.php:604
-#: includes/base/storage/services/docean.php:606
-#: includes/base/storage/services/docean.php:607
-#: includes/base/storage/services/docean.php:609
-#: includes/base/storage/services/docean.php:610
-#: includes/base/storage/services/gcloud.php:131
-#: includes/base/storage/services/gcloud.php:187
-#: includes/base/storage/services/gcloud.php:248
-#: includes/base/storage/services/gcloud.php:342
-#: includes/base/storage/services/gcloud.php:398
-#: includes/base/storage/services/gcloud.php:468
-#: includes/base/storage/services/gcloud.php:483
-#: includes/base/storage/services/gcloud.php:557
-#: includes/base/storage/services/gcloud.php:558
-#: includes/base/storage/services/gcloud.php:560
-#: includes/base/storage/services/gcloud.php:561
-#: includes/base/storage/services/gcloud.php:680
-#: includes/base/storage/services/gcloud.php:682
-#: includes/base/storage/services/gcloud.php:718
-#: includes/base/storage/services/gcloud.php:720
-#: includes/base/storage/services/s3.php:115
-#: includes/base/storage/services/s3.php:180
-#: includes/base/storage/services/s3.php:182
-#: includes/base/storage/services/s3.php:235
-#: includes/base/storage/services/s3.php:237
-#: includes/base/storage/services/s3.php:312
-#: includes/base/storage/services/s3.php:314
-#: includes/base/storage/services/s3.php:366
-#: includes/base/storage/services/s3.php:368
-#: includes/base/storage/services/s3.php:421
-#: includes/base/storage/services/s3.php:423
-#: includes/base/storage/services/s3.php:499
-#: includes/base/storage/services/s3.php:500
-#: includes/base/storage/services/s3.php:502
-#: includes/base/storage/services/s3.php:503
-#: includes/base/storage/services/s3.php:505
-#: includes/base/storage/services/s3.php:506
-#: includes/base/storage/services/s3.php:585
-#: includes/base/storage/services/s3.php:587
-#: includes/base/storage/services/s3.php:628
-#: includes/base/storage/services/s3.php:630
-#: includes/base/storage/services/s3.php:635
-#: includes/base/storage/services/s3.php:637
-#: includes/base/storage/services/s3.php:680
-#: includes/base/storage/services/s3.php:682
-#: includes/base/storage/services/s3.php:689
-#: includes/base/storage/services/s3.php:691
-#: includes/base/storage/services/s3compatible.php:119
-#: includes/base/storage/services/s3compatible.php:163
-#: includes/base/storage/services/s3compatible.php:165
-#: includes/base/storage/services/s3compatible.php:220
-#: includes/base/storage/services/s3compatible.php:222
-#: includes/base/storage/services/s3compatible.php:275
-#: includes/base/storage/services/s3compatible.php:277
-#: includes/base/storage/services/s3compatible.php:330
-#: includes/base/storage/services/s3compatible.php:332
-#: includes/base/storage/services/s3compatible.php:385
-#: includes/base/storage/services/s3compatible.php:387
-#: includes/base/storage/services/s3compatible.php:463
-#: includes/base/storage/services/s3compatible.php:464
-#: includes/base/storage/services/s3compatible.php:466
-#: includes/base/storage/services/s3compatible.php:467
-#: includes/base/storage/services/s3compatible.php:469
-#: includes/base/storage/services/s3compatible.php:470
+#: includes/base/storage/services/cloudflare-r2.php:137
+#: includes/base/storage/services/cloudflare-r2.php:201
+#: includes/base/storage/services/cloudflare-r2.php:203
+#: includes/base/storage/services/cloudflare-r2.php:261
+#: includes/base/storage/services/cloudflare-r2.php:263
+#: includes/base/storage/services/cloudflare-r2.php:312
+#: includes/base/storage/services/cloudflare-r2.php:314
+#: includes/base/storage/services/cloudflare-r2.php:367
+#: includes/base/storage/services/cloudflare-r2.php:369
+#: includes/base/storage/services/cloudflare-r2.php:421
+#: includes/base/storage/services/cloudflare-r2.php:423
+#: includes/base/storage/services/cloudflare-r2.php:501
+#: includes/base/storage/services/cloudflare-r2.php:502
+#: includes/base/storage/services/cloudflare-r2.php:504
+#: includes/base/storage/services/cloudflare-r2.php:505
+#: includes/base/storage/services/cloudflare-r2.php:507
+#: includes/base/storage/services/cloudflare-r2.php:508
+#: includes/base/storage/services/docean.php:133
+#: includes/base/storage/services/docean.php:196
+#: includes/base/storage/services/docean.php:198
+#: includes/base/storage/services/docean.php:254
+#: includes/base/storage/services/docean.php:256
+#: includes/base/storage/services/docean.php:320
+#: includes/base/storage/services/docean.php:322
+#: includes/base/storage/services/docean.php:482
+#: includes/base/storage/services/docean.php:484
+#: includes/base/storage/services/docean.php:538
+#: includes/base/storage/services/docean.php:540
+#: includes/base/storage/services/docean.php:615
+#: includes/base/storage/services/docean.php:616
+#: includes/base/storage/services/docean.php:618
+#: includes/base/storage/services/docean.php:619
+#: includes/base/storage/services/docean.php:621
+#: includes/base/storage/services/docean.php:622
+#: includes/base/storage/services/gcloud.php:144
+#: includes/base/storage/services/gcloud.php:200
+#: includes/base/storage/services/gcloud.php:261
+#: includes/base/storage/services/gcloud.php:355
+#: includes/base/storage/services/gcloud.php:411
+#: includes/base/storage/services/gcloud.php:481
+#: includes/base/storage/services/gcloud.php:496
+#: includes/base/storage/services/gcloud.php:570
+#: includes/base/storage/services/gcloud.php:571
+#: includes/base/storage/services/gcloud.php:573
+#: includes/base/storage/services/gcloud.php:574
+#: includes/base/storage/services/gcloud.php:693
+#: includes/base/storage/services/gcloud.php:695
+#: includes/base/storage/services/gcloud.php:731
+#: includes/base/storage/services/gcloud.php:733
+#: includes/base/storage/services/s3.php:129
+#: includes/base/storage/services/s3.php:194
+#: includes/base/storage/services/s3.php:196
+#: includes/base/storage/services/s3.php:249
+#: includes/base/storage/services/s3.php:251
+#: includes/base/storage/services/s3.php:326
+#: includes/base/storage/services/s3.php:328
+#: includes/base/storage/services/s3.php:380
+#: includes/base/storage/services/s3.php:382
+#: includes/base/storage/services/s3.php:435
+#: includes/base/storage/services/s3.php:437
+#: includes/base/storage/services/s3.php:513
+#: includes/base/storage/services/s3.php:514
+#: includes/base/storage/services/s3.php:516
+#: includes/base/storage/services/s3.php:517
+#: includes/base/storage/services/s3.php:519
+#: includes/base/storage/services/s3.php:520
+#: includes/base/storage/services/s3.php:599
+#: includes/base/storage/services/s3.php:601
+#: includes/base/storage/services/s3.php:642
+#: includes/base/storage/services/s3.php:644
+#: includes/base/storage/services/s3.php:649
+#: includes/base/storage/services/s3.php:651
+#: includes/base/storage/services/s3.php:694
+#: includes/base/storage/services/s3.php:696
+#: includes/base/storage/services/s3.php:703
+#: includes/base/storage/services/s3.php:705
+#: includes/base/storage/services/s3compatible.php:133
+#: includes/base/storage/services/s3compatible.php:177
+#: includes/base/storage/services/s3compatible.php:179
+#: includes/base/storage/services/s3compatible.php:234
+#: includes/base/storage/services/s3compatible.php:236
+#: includes/base/storage/services/s3compatible.php:289
+#: includes/base/storage/services/s3compatible.php:291
+#: includes/base/storage/services/s3compatible.php:344
+#: includes/base/storage/services/s3compatible.php:346
+#: includes/base/storage/services/s3compatible.php:399
+#: includes/base/storage/services/s3compatible.php:401
+#: includes/base/storage/services/s3compatible.php:477
+#: includes/base/storage/services/s3compatible.php:478
+#: includes/base/storage/services/s3compatible.php:480
+#: includes/base/storage/services/s3compatible.php:481
+#: includes/base/storage/services/s3compatible.php:483
+#: includes/base/storage/services/s3compatible.php:484
 msgid "Please check the authorization details"
 msgstr ""
 
-#: includes/base/storage/services/cloudflare-r2.php:135
-#: includes/base/storage/services/cloudflare-r2.php:154
-#: includes/base/storage/services/docean.php:133
-#: includes/base/storage/services/docean.php:152
-#: includes/base/storage/services/gcloud.php:142
-#: includes/base/storage/services/gcloud.php:154
-#: includes/base/storage/services/s3.php:127
-#: includes/base/storage/services/s3.php:146
-#: includes/base/storage/services/s3compatible.php:131
-#: includes/base/storage/services/s3compatible.php:150
+#: includes/base/storage/services/cloudflare-r2.php:149
+#: includes/base/storage/services/cloudflare-r2.php:168
+#: includes/base/storage/services/docean.php:145
+#: includes/base/storage/services/docean.php:164
+#: includes/base/storage/services/gcloud.php:155
+#: includes/base/storage/services/gcloud.php:167
+#: includes/base/storage/services/s3.php:141
+#: includes/base/storage/services/s3.php:160
+#: includes/base/storage/services/s3compatible.php:145
+#: includes/base/storage/services/s3compatible.php:164
 msgid "Credentials are valid"
 msgstr ""
 
-#: includes/base/storage/services/cloudflare-r2.php:174
-#: includes/base/storage/services/docean.php:171
-#: includes/base/storage/services/gcloud.php:178
-#: includes/base/storage/services/s3.php:166
-#: includes/base/storage/services/s3compatible.php:159
+#: includes/base/storage/services/cloudflare-r2.php:188
+#: includes/base/storage/services/docean.php:183
+#: includes/base/storage/services/gcloud.php:191
+#: includes/base/storage/services/s3.php:180
+#: includes/base/storage/services/s3compatible.php:173
 msgid "Buckets listed successfully"
 msgstr ""
 
-#: includes/base/storage/services/cloudflare-r2.php:178
-#: includes/base/storage/services/cloudflare-r2.php:182
-#: includes/base/storage/services/docean.php:175
-#: includes/base/storage/services/docean.php:179
-#: includes/base/storage/services/gcloud.php:182
-#: includes/base/storage/services/s3.php:170
-#: includes/base/storage/services/s3.php:174
+#: includes/base/storage/services/cloudflare-r2.php:192
+#: includes/base/storage/services/cloudflare-r2.php:196
+#: includes/base/storage/services/docean.php:187
+#: includes/base/storage/services/docean.php:191
+#: includes/base/storage/services/gcloud.php:195
+#: includes/base/storage/services/s3.php:184
+#: includes/base/storage/services/s3.php:188
 msgid "Unable to list buckets, Please check the bucket listing permission"
 msgstr ""
 
-#: includes/base/storage/services/cloudflare-r2.php:192
-#: includes/base/storage/services/cloudflare-r2.php:208
-#: includes/base/storage/services/cloudflare-r2.php:265
-#: includes/base/storage/services/cloudflare-r2.php:316
-#: includes/base/storage/services/cloudflare-r2.php:371
-#: includes/base/storage/services/cloudflare-r2.php:588
-#: includes/base/storage/services/cloudflare-r2.php:771
-#: includes/base/storage/services/docean.php:189
-#: includes/base/storage/services/docean.php:247
-#: includes/base/storage/services/docean.php:262
-#: includes/base/storage/services/docean.php:432
-#: includes/base/storage/services/docean.php:489
-#: includes/base/storage/services/docean.php:751
-#: includes/base/storage/services/docean.php:919
-#: includes/base/storage/services/gcloud.php:190
+#: includes/base/storage/services/cloudflare-r2.php:206
+#: includes/base/storage/services/cloudflare-r2.php:222
+#: includes/base/storage/services/cloudflare-r2.php:279
+#: includes/base/storage/services/cloudflare-r2.php:330
+#: includes/base/storage/services/cloudflare-r2.php:385
+#: includes/base/storage/services/cloudflare-r2.php:602
+#: includes/base/storage/services/cloudflare-r2.php:785
+#: includes/base/storage/services/docean.php:201
+#: includes/base/storage/services/docean.php:259
+#: includes/base/storage/services/docean.php:274
+#: includes/base/storage/services/docean.php:444
+#: includes/base/storage/services/docean.php:501
+#: includes/base/storage/services/docean.php:763
+#: includes/base/storage/services/docean.php:931
 #: includes/base/storage/services/gcloud.php:203
-#: includes/base/storage/services/gcloud.php:263
-#: includes/base/storage/services/gcloud.php:354
-#: includes/base/storage/services/gcloud.php:411
-#: includes/base/storage/services/gcloud.php:662
-#: includes/base/storage/services/gcloud.php:699
-#: includes/base/storage/services/gcloud.php:784
-#: includes/base/storage/services/gcloud.php:914
-#: includes/base/storage/services/s3.php:185
-#: includes/base/storage/services/s3.php:240
-#: includes/base/storage/services/s3.php:256
-#: includes/base/storage/services/s3.php:330
-#: includes/base/storage/services/s3.php:386
-#: includes/base/storage/services/s3.php:522
-#: includes/base/storage/services/s3.php:605
-#: includes/base/storage/services/s3.php:655
-#: includes/base/storage/services/s3.php:1034
-#: includes/base/storage/services/s3.php:1203
-#: includes/base/storage/services/s3compatible.php:168
-#: includes/base/storage/services/s3compatible.php:225
-#: includes/base/storage/services/s3compatible.php:241
-#: includes/base/storage/services/s3compatible.php:294
-#: includes/base/storage/services/s3compatible.php:350
-#: includes/base/storage/services/s3compatible.php:614
-#: includes/base/storage/services/s3compatible.php:783
+#: includes/base/storage/services/gcloud.php:216
+#: includes/base/storage/services/gcloud.php:276
+#: includes/base/storage/services/gcloud.php:367
+#: includes/base/storage/services/gcloud.php:424
+#: includes/base/storage/services/gcloud.php:675
+#: includes/base/storage/services/gcloud.php:712
+#: includes/base/storage/services/gcloud.php:797
+#: includes/base/storage/services/gcloud.php:927
+#: includes/base/storage/services/s3.php:199
+#: includes/base/storage/services/s3.php:254
+#: includes/base/storage/services/s3.php:270
+#: includes/base/storage/services/s3.php:344
+#: includes/base/storage/services/s3.php:400
+#: includes/base/storage/services/s3.php:536
+#: includes/base/storage/services/s3.php:619
+#: includes/base/storage/services/s3.php:669
+#: includes/base/storage/services/s3.php:1048
+#: includes/base/storage/services/s3.php:1217
+#: includes/base/storage/services/s3compatible.php:182
+#: includes/base/storage/services/s3compatible.php:239
+#: includes/base/storage/services/s3compatible.php:255
+#: includes/base/storage/services/s3compatible.php:308
+#: includes/base/storage/services/s3compatible.php:364
+#: includes/base/storage/services/s3compatible.php:628
+#: includes/base/storage/services/s3compatible.php:797
 msgid "Insufficient Data. Please try again"
 msgstr ""
 
-#: includes/base/storage/services/cloudflare-r2.php:242
-#: includes/base/storage/services/docean.php:236
-#: includes/base/storage/services/s3.php:229
-#: includes/base/storage/services/s3compatible.php:214
+#: includes/base/storage/services/cloudflare-r2.php:256
+#: includes/base/storage/services/docean.php:248
+#: includes/base/storage/services/s3.php:243
+#: includes/base/storage/services/s3compatible.php:228
 msgid "Bucket exist"
 msgstr ""
 
-#: includes/base/storage/services/cloudflare-r2.php:244
+#: includes/base/storage/services/cloudflare-r2.php:258
 msgid "Bucket chosen does not exist or you don't have permission"
 msgstr ""
 
-#: includes/base/storage/services/cloudflare-r2.php:287
-#: includes/base/storage/services/docean.php:293
-#: includes/base/storage/services/gcloud.php:332
-#: includes/base/storage/services/s3compatible.php:264
+#: includes/base/storage/services/cloudflare-r2.php:301
+#: includes/base/storage/services/docean.php:305
+#: includes/base/storage/services/gcloud.php:345
+#: includes/base/storage/services/s3compatible.php:278
 msgid "Bucket created successfully."
 msgstr ""
 
-#: includes/base/storage/services/cloudflare-r2.php:345
-#: includes/base/storage/services/docean.php:462
-#: includes/base/storage/services/gcloud.php:392
-#: includes/base/storage/services/s3.php:358
-#: includes/base/storage/services/s3compatible.php:322
+#: includes/base/storage/services/cloudflare-r2.php:359
+#: includes/base/storage/services/docean.php:474
+#: includes/base/storage/services/gcloud.php:405
+#: includes/base/storage/services/s3.php:372
+#: includes/base/storage/services/s3compatible.php:336
 msgid "Bucket write permission verified successfully"
 msgstr ""
 
-#: includes/base/storage/services/cloudflare-r2.php:347
-#: includes/base/storage/services/docean.php:464
-#: includes/base/storage/services/gcloud.php:394
-#: includes/base/storage/services/s3.php:360
-#: includes/base/storage/services/s3compatible.php:324
+#: includes/base/storage/services/cloudflare-r2.php:361
+#: includes/base/storage/services/docean.php:476
+#: includes/base/storage/services/gcloud.php:407
+#: includes/base/storage/services/s3.php:374
+#: includes/base/storage/services/s3compatible.php:338
 msgid "Bucket write permission not verified"
 msgstr ""
 
-#: includes/base/storage/services/cloudflare-r2.php:399
-#: includes/base/storage/services/docean.php:518
-#: includes/base/storage/services/s3.php:413
-#: includes/base/storage/services/s3compatible.php:377
+#: includes/base/storage/services/cloudflare-r2.php:413
+#: includes/base/storage/services/docean.php:530
+#: includes/base/storage/services/s3.php:427
+#: includes/base/storage/services/s3compatible.php:391
 msgid "Bucket delete permission verified successfully"
 msgstr ""
 
-#: includes/base/storage/services/cloudflare-r2.php:401
-#: includes/base/storage/services/docean.php:520
-#: includes/base/storage/services/s3.php:415
-#: includes/base/storage/services/s3compatible.php:379
+#: includes/base/storage/services/cloudflare-r2.php:415
+#: includes/base/storage/services/docean.php:532
+#: includes/base/storage/services/s3.php:429
+#: includes/base/storage/services/s3compatible.php:393
 msgid "Bucket delete permission not verified"
 msgstr ""
 
-#: includes/base/storage/services/cloudflare-r2.php:425
-#: includes/base/storage/services/cloudflare-r2.php:426
-#: includes/base/storage/services/docean.php:544
-#: includes/base/storage/services/docean.php:545
-#: includes/base/storage/services/s3.php:440
-#: includes/base/storage/services/s3.php:441
-#: includes/base/storage/services/s3compatible.php:404
-#: includes/base/storage/services/s3compatible.php:405
+#: includes/base/storage/services/cloudflare-r2.php:439
+#: includes/base/storage/services/cloudflare-r2.php:440
+#: includes/base/storage/services/docean.php:556
+#: includes/base/storage/services/docean.php:557
+#: includes/base/storage/services/s3.php:454
+#: includes/base/storage/services/s3.php:455
+#: includes/base/storage/services/s3compatible.php:418
+#: includes/base/storage/services/s3compatible.php:419
 msgid "Invalid Request"
 msgstr ""
 
-#: includes/base/storage/services/cloudflare-r2.php:460
-#: includes/base/storage/services/docean.php:576
-#: includes/base/storage/services/gcloud.php:531
-#: includes/base/storage/services/s3.php:472
-#: includes/base/storage/services/s3compatible.php:436
+#: includes/base/storage/services/cloudflare-r2.php:474
+#: includes/base/storage/services/docean.php:588
+#: includes/base/storage/services/gcloud.php:544
+#: includes/base/storage/services/s3.php:486
+#: includes/base/storage/services/s3compatible.php:450
 msgid "Objects are accessible to Read"
 msgstr ""
 
-#: includes/base/storage/services/cloudflare-r2.php:464
-#: includes/base/storage/services/docean.php:580
-#: includes/base/storage/services/gcloud.php:535
-#: includes/base/storage/services/s3.php:476
-#: includes/base/storage/services/s3compatible.php:440
+#: includes/base/storage/services/cloudflare-r2.php:478
+#: includes/base/storage/services/docean.php:592
+#: includes/base/storage/services/gcloud.php:548
+#: includes/base/storage/services/s3.php:490
+#: includes/base/storage/services/s3compatible.php:454
 msgid "Access Denied. Please check your bucket policy. Public Read Access is required."
 msgstr ""
 
-#: includes/base/storage/services/cloudflare-r2.php:466
-#: includes/base/storage/services/docean.php:582
-#: includes/base/storage/services/gcloud.php:537
-#: includes/base/storage/services/s3.php:478
-#: includes/base/storage/services/s3compatible.php:442
+#: includes/base/storage/services/cloudflare-r2.php:480
+#: includes/base/storage/services/docean.php:594
+#: includes/base/storage/services/gcloud.php:550
+#: includes/base/storage/services/s3.php:492
+#: includes/base/storage/services/s3compatible.php:456
 msgid "Access Denied. Please check your bucket policy"
 msgstr ""
 
-#: includes/base/storage/services/cloudflare-r2.php:470
-#: includes/base/storage/services/docean.php:586
-#: includes/base/storage/services/gcloud.php:541
-#: includes/base/storage/services/s3.php:482
-#: includes/base/storage/services/s3compatible.php:446
+#: includes/base/storage/services/cloudflare-r2.php:484
+#: includes/base/storage/services/docean.php:598
+#: includes/base/storage/services/gcloud.php:554
+#: includes/base/storage/services/s3.php:496
+#: includes/base/storage/services/s3compatible.php:460
 msgid "Object not found. Please check your bucket policy"
 msgstr ""
 
-#: includes/base/storage/services/cloudflare-r2.php:473
-#: includes/base/storage/services/docean.php:589
-#: includes/base/storage/services/gcloud.php:544
-#: includes/base/storage/services/s3.php:485
-#: includes/base/storage/services/s3compatible.php:449
+#: includes/base/storage/services/cloudflare-r2.php:487
+#: includes/base/storage/services/docean.php:601
+#: includes/base/storage/services/gcloud.php:557
+#: includes/base/storage/services/s3.php:499
+#: includes/base/storage/services/s3compatible.php:463
 msgid "Internal Server error. Please check your bucket policy"
 msgstr ""
 
-#: includes/base/storage/services/cloudflare-r2.php:476
-#: includes/base/storage/services/docean.php:592
-#: includes/base/storage/services/gcloud.php:547
-#: includes/base/storage/services/s3.php:488
-#: includes/base/storage/services/s3compatible.php:452
+#: includes/base/storage/services/cloudflare-r2.php:490
+#: includes/base/storage/services/docean.php:604
+#: includes/base/storage/services/gcloud.php:560
+#: includes/base/storage/services/s3.php:502
+#: includes/base/storage/services/s3compatible.php:466
 msgid "Objects are not accessible to read"
 msgstr ""
 
-#: includes/base/storage/services/cloudflare-r2.php:578
-#: includes/base/storage/services/docean.php:737
-#: includes/base/storage/services/gcloud.php:770
-#: includes/base/storage/services/s3.php:1020
-#: includes/base/storage/services/s3compatible.php:600
+#: includes/base/storage/services/cloudflare-r2.php:592
+#: includes/base/storage/services/docean.php:749
+#: includes/base/storage/services/gcloud.php:783
+#: includes/base/storage/services/s3.php:1034
+#: includes/base/storage/services/s3compatible.php:614
 msgid "This file is marked private, but the private-media add-on is not currently active — reupload skipped to avoid exposing it."
 msgstr ""
 
-#: includes/base/storage/services/cloudflare-r2.php:652
-#: includes/base/storage/services/docean.php:821
-#: includes/base/storage/services/gcloud.php:818
-#: includes/base/storage/services/s3.php:1104
-#: includes/base/storage/services/s3compatible.php:684
+#: includes/base/storage/services/cloudflare-r2.php:666
+#: includes/base/storage/services/docean.php:833
+#: includes/base/storage/services/gcloud.php:831
+#: includes/base/storage/services/s3.php:1118
+#: includes/base/storage/services/s3compatible.php:698
 msgid "File Uploaded Successfully"
 msgstr ""
 
-#: includes/base/storage/services/cloudflare-r2.php:737
-#: includes/base/storage/services/docean.php:885
-#: includes/base/storage/services/gcloud.php:882
-#: includes/base/storage/services/s3.php:1169
-#: includes/base/storage/services/s3compatible.php:749
+#: includes/base/storage/services/cloudflare-r2.php:751
+#: includes/base/storage/services/docean.php:897
+#: includes/base/storage/services/gcloud.php:895
+#: includes/base/storage/services/s3.php:1183
+#: includes/base/storage/services/s3compatible.php:763
 msgid "Client not configured"
 msgstr ""
 
-#: includes/base/storage/services/cloudflare-r2.php:751
-#: includes/base/storage/services/docean.php:899
-#: includes/base/storage/services/gcloud.php:894
-#: includes/base/storage/services/s3.php:1183
-#: includes/base/storage/services/s3compatible.php:763
+#: includes/base/storage/services/cloudflare-r2.php:765
+#: includes/base/storage/services/docean.php:911
+#: includes/base/storage/services/gcloud.php:907
+#: includes/base/storage/services/s3.php:1197
+#: includes/base/storage/services/s3compatible.php:777
 msgid "Deleted Successfully"
 msgstr ""
 
-#: includes/base/storage/services/cloudflare-r2.php:757
-#: includes/base/storage/services/docean.php:905
-#: includes/base/storage/services/gcloud.php:900
-#: includes/base/storage/services/s3.php:1189
-#: includes/base/storage/services/s3compatible.php:769
+#: includes/base/storage/services/cloudflare-r2.php:771
+#: includes/base/storage/services/docean.php:917
+#: includes/base/storage/services/gcloud.php:913
+#: includes/base/storage/services/s3.php:1203
+#: includes/base/storage/services/s3compatible.php:783
 msgid "File not deleted"
 msgstr ""
 
-#: includes/base/storage/services/docean.php:238
-#: includes/base/storage/services/s3.php:231
-#: includes/base/storage/services/s3compatible.php:216
+#: includes/base/storage/services/docean.php:250
+#: includes/base/storage/services/s3.php:245
+#: includes/base/storage/services/s3compatible.php:230
 msgid "Bucket chosen does not exist / does not have read permission"
 msgstr ""
 
-#: includes/base/storage/services/docean.php:303
-#: includes/base/storage/services/s3.php:307
+#: includes/base/storage/services/docean.php:315
+#: includes/base/storage/services/s3.php:321
 msgid "Bucket created. But the following error happened while setting the public access,"
 msgstr ""
 
-#: includes/base/storage/services/docean.php:745
-#: includes/base/storage/services/gcloud.php:778
-#: includes/base/storage/services/s3.php:1028
-#: includes/base/storage/services/s3compatible.php:608
+#: includes/base/storage/services/docean.php:757
+#: includes/base/storage/services/gcloud.php:791
+#: includes/base/storage/services/s3.php:1042
+#: includes/base/storage/services/s3compatible.php:622
 msgid "Check the file you are trying to upload. Please try again"
 msgstr ""
 
-#: includes/base/storage/services/gcloud.php:110
+#: includes/base/storage/services/gcloud.php:123
 msgid "Invalid JSON configuration, please try again"
 msgstr ""
 
-#: includes/base/storage/services/gcloud.php:124
-#: includes/base/storage/services/gcloud.php:207
+#: includes/base/storage/services/gcloud.php:137
 #: includes/base/storage/services/gcloud.php:220
-#: includes/base/storage/services/gcloud.php:267
+#: includes/base/storage/services/gcloud.php:233
 #: includes/base/storage/services/gcloud.php:280
-#: includes/base/storage/services/gcloud.php:358
+#: includes/base/storage/services/gcloud.php:293
 #: includes/base/storage/services/gcloud.php:371
-#: includes/base/storage/services/gcloud.php:414
+#: includes/base/storage/services/gcloud.php:384
 #: includes/base/storage/services/gcloud.php:427
-#: includes/base/storage/services/gcloud.php:668
-#: includes/base/storage/services/gcloud.php:705
+#: includes/base/storage/services/gcloud.php:440
+#: includes/base/storage/services/gcloud.php:681
+#: includes/base/storage/services/gcloud.php:718
 msgid "JSON Configuration is invalid"
 msgstr ""
 
-#: includes/base/storage/services/gcloud.php:229
-#: includes/base/storage/services/gcloud.php:441
+#: includes/base/storage/services/gcloud.php:242
+#: includes/base/storage/services/gcloud.php:454
 msgid "Bucket exists"
 msgstr ""
 
-#: includes/base/storage/services/gcloud.php:235
+#: includes/base/storage/services/gcloud.php:248
 msgid "Bucket does not exist"
 msgstr ""
 
-#: includes/base/storage/services/gcloud.php:242
+#: includes/base/storage/services/gcloud.php:255
 msgid "Bucket does not exist or credentials are invalid: "
 msgstr ""
 
-#: includes/base/storage/services/gcloud.php:311
-#: includes/base/storage/services/gcloud.php:321
+#: includes/base/storage/services/gcloud.php:324
+#: includes/base/storage/services/gcloud.php:334
 msgid "Bucket created successfully. But failed to set IAM policy."
 msgstr ""
 
-#: includes/base/storage/services/gcloud.php:378
+#: includes/base/storage/services/gcloud.php:391
 msgid "No Buckets found"
 msgstr ""
 
-#: includes/base/storage/services/gcloud.php:447
+#: includes/base/storage/services/gcloud.php:460
 msgid "You do not have permission to delete object"
 msgstr ""
 
-#: includes/base/storage/services/gcloud.php:454
+#: includes/base/storage/services/gcloud.php:467
 msgid "Object does not exist"
 msgstr ""
 
-#: includes/base/storage/services/gcloud.php:461
+#: includes/base/storage/services/gcloud.php:474
 msgid "Object does not exist or credentials are invalid: "
 msgstr ""
 
-#: includes/base/storage/services/gcloud.php:508
+#: includes/base/storage/services/gcloud.php:521
 msgid "Failed to create an object for read permission check, please check service configuration"
 msgstr ""
 
-#: includes/base/storage/services/gcloud.php:824
+#: includes/base/storage/services/gcloud.php:837
 msgid "Object not found at server."
 msgstr ""
 
-#: includes/base/storage/services/s3.php:295
+#: includes/base/storage/services/s3.php:309
 msgid "Bucket created successfully. Choose bucket from list to select the bucket."
 msgstr ""
 
-#: includes/base/storage/services/s3.php:304
+#: includes/base/storage/services/s3.php:318
 msgid "Bucket created and made public. But the following error happened while setting the transfer accilaration,"
 msgstr ""
 
@@ -655,6 +655,10 @@ msgstr ""
 msgid "No storage service configured"
 msgstr ""
 
+#: includes/bulk/sync-to-cloud.php:103
+msgid "No unsynced media matches the chosen dates or folder."
+msgstr ""
+
 #. translators: %s: the action that is currently running
 #: includes/bulk/sync.php:83
 #, php-format
@@ -662,7 +666,7 @@ msgid "Another sync (%s) is currently running. Stop or finish it before starting
 msgstr ""
 
 #. translators: %s: action name
-#: includes/bulk/sync.php:108
+#: includes/bulk/sync.php:121
 #, php-format
 msgid "Invalid action: %s"
 msgstr ""
@@ -672,306 +676,330 @@ msgid "AWS/S3"
 msgstr ""
 
 #: includes/config/schema.php:31
-#: includes/config/ui-schema.php:994
-#: includes/config/ui-schema.php:995
-#: includes/config/ui-schema.php:2121
-#: includes/config/ui-schema.php:2122
+#: includes/config/ui-schema.php:1018
+#: includes/config/ui-schema.php:1019
+#: includes/config/ui-schema.php:2151
+#: includes/config/ui-schema.php:2152
 msgid "Google Cloud Storage"
 msgstr ""
 
 #: includes/config/schema.php:32
-#: includes/config/ui-schema.php:1349
-#: includes/config/ui-schema.php:1350
-#: includes/config/ui-schema.php:2146
-#: includes/config/ui-schema.php:2147
+#: includes/config/ui-schema.php:1373
+#: includes/config/ui-schema.php:1374
+#: includes/config/ui-schema.php:2176
+#: includes/config/ui-schema.php:2177
 msgid "Digital Ocean Spaces"
 msgstr ""
 
 #: includes/config/schema.php:33
-#: includes/config/ui-schema.php:1568
-#: includes/config/ui-schema.php:1569
-#: includes/config/ui-schema.php:2171
-#: includes/config/ui-schema.php:2172
+#: includes/config/ui-schema.php:1592
+#: includes/config/ui-schema.php:1593
+#: includes/config/ui-schema.php:2201
+#: includes/config/ui-schema.php:2202
 msgid "Cloudflare R2"
 msgstr ""
 
 #: includes/config/schema.php:34
-#: includes/config/ui-schema.php:1753
+#: includes/config/ui-schema.php:1777
 msgid "S3 Compatible"
 msgstr ""
 
-#: includes/config/ui-schema.php:97
-#: includes/config/ui-schema.php:110
-#: includes/config/ui-schema.php:133
+#: includes/config/ui-schema.php:112
+#: includes/config/ui-schema.php:125
+#: includes/config/ui-schema.php:148
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: includes/config/ui-schema.php:99
+#: includes/config/ui-schema.php:114
 msgid "Media Cloud Sync PRO"
 msgstr ""
 
-#: includes/config/ui-schema.php:100
+#: includes/config/ui-schema.php:115
 msgid "Unlock the full power of Media Cloud Sync"
 msgstr ""
 
-#: includes/config/ui-schema.php:101
+#: includes/config/ui-schema.php:116
 msgid "Manage every file in your bucket, move between providers, and run bulk jobs faster, all from your WordPress admin."
 msgstr ""
 
-#: includes/config/ui-schema.php:103
+#: includes/config/ui-schema.php:118
 msgid "Restore to server"
 msgstr ""
 
-#: includes/config/ui-schema.php:104
-#: includes/config/ui-schema.php:157
+#: includes/config/ui-schema.php:119
+#: includes/config/ui-schema.php:172
 msgid "File Manager"
 msgstr ""
 
-#: includes/config/ui-schema.php:105
+#: includes/config/ui-schema.php:120
 msgid "Bucket to Bucket"
 msgstr ""
 
-#: includes/config/ui-schema.php:106
-#: includes/config/ui-schema.php:361
+#: includes/config/ui-schema.php:121
+#: includes/config/ui-schema.php:382
 #: app/src/components/ConnectionCard/index.jsx:108
 #: app/src/pages/ChooseCDN/index.jsx:304
 #: assets/js/backend.js:2
 msgid "Private media"
 msgstr ""
 
-#: includes/config/ui-schema.php:107
+#: includes/config/ui-schema.php:122
 msgid "Import from other plugins"
 msgstr ""
 
-#: includes/config/ui-schema.php:108
+#: includes/config/ui-schema.php:123
 msgid "Ajax and Mixed sync"
 msgstr ""
 
-#: includes/config/ui-schema.php:111
+#: includes/config/ui-schema.php:126
 msgid "View all features"
 msgstr ""
 
-#: includes/config/ui-schema.php:114
+#: includes/config/ui-schema.php:129
 msgid "Upgrade To Premium"
 msgstr ""
 
-#: includes/config/ui-schema.php:115
+#: includes/config/ui-schema.php:130
 msgid "Everything in the free version, plus:"
 msgstr ""
 
-#: includes/config/ui-schema.php:117
+#: includes/config/ui-schema.php:132
 msgid "Manage synced media from the Media Library"
 msgstr ""
 
-#: includes/config/ui-schema.php:118
+#: includes/config/ui-schema.php:133
 msgid "File Manager to browse and manage your cloud bucket"
 msgstr ""
 
-#: includes/config/ui-schema.php:119
+#: includes/config/ui-schema.php:134
 msgid "Restore media back to your server"
 msgstr ""
 
-#: includes/config/ui-schema.php:120
+#: includes/config/ui-schema.php:135
 msgid "Remove local copies of synced media to free server space"
 msgstr ""
 
-#: includes/config/ui-schema.php:121
+#: includes/config/ui-schema.php:136
 msgid "Move media to a new path"
 msgstr ""
 
-#: includes/config/ui-schema.php:122
+#: includes/config/ui-schema.php:137
 msgid "Bucket-to-bucket migration"
 msgstr ""
 
-#: includes/config/ui-schema.php:123
+#: includes/config/ui-schema.php:138
 msgid "Faster Ajax/Mixed bulk sync"
 msgstr ""
 
-#: includes/config/ui-schema.php:124
+#: includes/config/ui-schema.php:139
 msgid "Private media with expiring links"
 msgstr ""
 
-#: includes/config/ui-schema.php:125
+#: includes/config/ui-schema.php:140
 msgid "Import media offloaded by other plugins"
 msgstr ""
 
-#: includes/config/ui-schema.php:126
+#: includes/config/ui-schema.php:141
 msgid "Works with WooCommerce, EDD, Elementor, Divi, WPML, and more"
 msgstr ""
 
-#: includes/config/ui-schema.php:127
+#: includes/config/ui-schema.php:142
 msgid "And much more"
 msgstr ""
 
-#: includes/config/ui-schema.php:129
+#: includes/config/ui-schema.php:144
 msgid "View All Features"
 msgstr ""
 
-#: includes/config/ui-schema.php:131
+#: includes/config/ui-schema.php:146
 msgid "PRO"
 msgstr ""
 
-#: includes/config/ui-schema.php:132
+#: includes/config/ui-schema.php:147
 msgid "This feature is available in Media Cloud Sync PRO."
 msgstr ""
 
-#: includes/config/ui-schema.php:155
+#: includes/config/ui-schema.php:170
 msgid "Restore Media to Server"
 msgstr ""
 
-#: includes/config/ui-schema.php:155
+#: includes/config/ui-schema.php:170
 msgid "Download cloud copies back to your server"
 msgstr ""
 
-#: includes/config/ui-schema.php:156
+#: includes/config/ui-schema.php:171
 msgid "Move Media to New Path"
 msgstr ""
 
-#: includes/config/ui-schema.php:156
+#: includes/config/ui-schema.php:171
 msgid "Move synced media to the path set in Settings"
 msgstr ""
 
-#: includes/config/ui-schema.php:157
+#: includes/config/ui-schema.php:172
 msgid "Browse and manage files in your bucket"
 msgstr ""
 
-#: includes/config/ui-schema.php:158
+#: includes/config/ui-schema.php:173
 msgid "Migrate Bucket to Bucket"
 msgstr ""
 
-#: includes/config/ui-schema.php:158
+#: includes/config/ui-schema.php:173
 msgid "Copy synced media to another bucket or provider"
 msgstr ""
 
-#: includes/config/ui-schema.php:159
+#: includes/config/ui-schema.php:174
 msgid "Remove Media from Cloud"
 msgstr ""
 
-#: includes/config/ui-schema.php:159
+#: includes/config/ui-schema.php:174
 msgid "Delete cloud copies, optionally restoring them first"
 msgstr ""
 
-#: includes/config/ui-schema.php:160
+#: includes/config/ui-schema.php:175
 msgid "Remove Media from Server"
 msgstr ""
 
-#: includes/config/ui-schema.php:160
+#: includes/config/ui-schema.php:175
 msgid "Delete local copies of synced media to free server space"
 msgstr ""
 
-#: includes/config/ui-schema.php:161
-#: includes/config/ui-schema.php:392
+#: includes/config/ui-schema.php:176
+#: includes/config/ui-schema.php:416
 #: app/src/pages/Tools/index.jsx:32
 #: assets/js/backend.js:2
 msgid "Tools"
 msgstr ""
 
-#: includes/config/ui-schema.php:161
+#: includes/config/ui-schema.php:176
 msgid "One-off utilities like importing from other plugins"
 msgstr ""
 
-#: includes/config/ui-schema.php:178
+#: includes/config/ui-schema.php:193
 msgid "Include Extensions"
 msgstr ""
 
-#: includes/config/ui-schema.php:178
+#: includes/config/ui-schema.php:193
 msgid "Only upload files with the extensions you choose."
 msgstr ""
 
-#: includes/config/ui-schema.php:179
+#: includes/config/ui-schema.php:194
 msgid "Exclude Extensions"
 msgstr ""
 
-#: includes/config/ui-schema.php:179
+#: includes/config/ui-schema.php:194
 msgid "Never upload files with the extensions you choose."
 msgstr ""
 
-#: includes/config/ui-schema.php:186
-msgid "Private Media"
+#: includes/config/ui-schema.php:195
+msgid "File Size Limits"
 msgstr ""
 
-#: includes/config/ui-schema.php:186
-msgid "Mark individual media items private and serve them through short-lived signed URLs."
-msgstr ""
-
-#: includes/config/ui-schema.php:188
-msgid "Cache-Control Duration"
-msgstr ""
-
-#: includes/config/ui-schema.php:188
-msgid "Set how long browsers and CDNs cache newly uploaded files."
+#: includes/config/ui-schema.php:195
+msgid "Keep files above or below a size you choose on your server."
 msgstr ""
 
 #: includes/config/ui-schema.php:196
-msgid "Media Cloud Sync offloads your WordPress media to Amazon S3, Google Cloud Storage, DigitalOcean Spaces, Cloudflare R2, or any S3-compatible storage, and serves it from the cloud or your CDN."
+msgid "Lazy Sync"
+msgstr ""
+
+#: includes/config/ui-schema.php:196
+msgid "Finish uploads right away and copy new media to the cloud in the background."
 msgstr ""
 
 #: includes/config/ui-schema.php:197
-msgid "Follow the steps to connect your cloud storage. Click Get started to begin."
+msgid "Auto-Retry Failed Syncs"
 msgstr ""
 
-#: includes/config/ui-schema.php:200
-msgid "About 3 minutes"
-msgstr ""
-
-#: includes/config/ui-schema.php:201
-msgid "No files move until you sync"
-msgstr ""
-
-#: includes/config/ui-schema.php:202
-msgid "Change any time in Settings"
+#: includes/config/ui-schema.php:197
+msgid "Try failed uploads again automatically, a few times, with growing gaps."
 msgstr ""
 
 #: includes/config/ui-schema.php:204
-msgid "Works with"
+msgid "Private Media"
 msgstr ""
 
-#: includes/config/ui-schema.php:213
-msgid "Ajax"
+#: includes/config/ui-schema.php:204
+msgid "Mark individual media items private and serve them through short-lived signed URLs."
+msgstr ""
+
+#: includes/config/ui-schema.php:206
+msgid "Cache-Control Duration"
+msgstr ""
+
+#: includes/config/ui-schema.php:206
+msgid "Set how long browsers and CDNs cache newly uploaded files."
 msgstr ""
 
 #: includes/config/ui-schema.php:214
-msgid "Fastest. Runs live in your browser — stay in the plugin admin while it syncs."
+msgid "Media Cloud Sync offloads your WordPress media to Amazon S3, Google Cloud Storage, DigitalOcean Spaces, Cloudflare R2, or any S3-compatible storage, and serves it from the cloud or your CDN."
+msgstr ""
+
+#: includes/config/ui-schema.php:215
+msgid "Follow the steps to connect your cloud storage. Click Get started to begin."
+msgstr ""
+
+#: includes/config/ui-schema.php:218
+msgid "About 3 minutes"
 msgstr ""
 
 #: includes/config/ui-schema.php:219
-msgid "Cron"
+msgid "No files move until you sync"
 msgstr ""
 
 #: includes/config/ui-schema.php:220
+msgid "Change any time in Settings"
+msgstr ""
+
+#: includes/config/ui-schema.php:222
+msgid "Works with"
+msgstr ""
+
+#: includes/config/ui-schema.php:231
+msgid "Ajax"
+msgstr ""
+
+#: includes/config/ui-schema.php:232
+msgid "Fastest. Runs live in your browser — stay in the plugin admin while it syncs."
+msgstr ""
+
+#: includes/config/ui-schema.php:237
+msgid "Cron"
+msgstr ""
+
+#: includes/config/ui-schema.php:238
 msgid "Runs entirely in the background via WP-Cron. No need to keep this page open."
 msgstr ""
 
-#: includes/config/ui-schema.php:225
+#: includes/config/ui-schema.php:243
 msgid "Mixed"
 msgstr ""
 
-#: includes/config/ui-schema.php:226
+#: includes/config/ui-schema.php:244
 msgid "Fastest while you stay here, and automatically falls back to WP-Cron if you leave."
 msgstr ""
 
-#: includes/config/ui-schema.php:250
-#: includes/config/ui-schema.php:468
-#: includes/config/ui-schema.php:2221
-#: includes/config/ui-schema.php:2334
-#: includes/config/ui-schema.php:2352
+#: includes/config/ui-schema.php:268
+#: includes/config/ui-schema.php:492
+#: includes/config/ui-schema.php:2251
+#: includes/config/ui-schema.php:2364
+#: includes/config/ui-schema.php:2382
 msgid "Documentation"
 msgstr ""
 
-#: includes/config/ui-schema.php:337
+#: includes/config/ui-schema.php:355
 msgid "Where media is stored and how it is delivered."
 msgstr ""
 
-#: includes/config/ui-schema.php:338
+#: includes/config/ui-schema.php:356
 #: includes/tools/cli.php:481
 #: app/src/components/ConnectionCard/index.jsx:39
 #: assets/js/backend.js:2
 msgid "Storage"
 msgstr ""
 
-#: includes/config/ui-schema.php:339
-#: includes/config/ui-schema.php:360
-#: includes/config/ui-schema.php:544
+#: includes/config/ui-schema.php:357
+#: includes/config/ui-schema.php:381
+#: includes/config/ui-schema.php:568
 #: includes/tools/cli.php:481
 #: includes/tools/settings-transfer.php:191
 #: app/src/components/ConnectionCard/index.jsx:95
@@ -979,904 +1007,924 @@ msgstr ""
 msgid "Delivery"
 msgstr ""
 
-#: includes/config/ui-schema.php:340
+#: includes/config/ui-schema.php:358
 msgid "Change"
 msgstr ""
 
-#: includes/config/ui-schema.php:341
+#: includes/config/ui-schema.php:359
 msgid "No delivery provider chosen"
 msgstr ""
 
-#: includes/config/ui-schema.php:342
+#: includes/config/ui-schema.php:360
 msgid "Media is served from your server until you choose one."
 msgstr ""
 
-#: includes/config/ui-schema.php:343
+#: includes/config/ui-schema.php:361
 msgid "You have unsaved changes"
 msgstr ""
 
-#: includes/config/ui-schema.php:344
+#: includes/config/ui-schema.php:362
 msgid "Sync in progress. Please wait until it completes before saving changes."
 msgstr ""
 
-#: includes/config/ui-schema.php:345
-#: includes/config/ui-schema.php:415
+#: includes/config/ui-schema.php:363
+#: includes/config/ui-schema.php:439
 #: app/src/components/ConfirmDialog/index.jsx:13
 #: app/src/pages/ChooseCDN/index.jsx:240
-#: app/src/pages/MediaSettings/index.jsx:654
+#: app/src/pages/MediaSettings/index.jsx:783
 #: assets/js/backend.js:2
 msgid "Cancel"
 msgstr ""
 
-#: includes/config/ui-schema.php:346
-#: app/src/pages/MediaSettings/index.jsx:668
+#: includes/config/ui-schema.php:364
+#: app/src/pages/MediaSettings/index.jsx:797
 #: assets/js/backend.js:2
 msgid "Save Changes"
 msgstr ""
 
-#: includes/config/ui-schema.php:357
+#: includes/config/ui-schema.php:377
 msgid "Uploads"
 msgstr ""
 
-#: includes/config/ui-schema.php:358
+#: includes/config/ui-schema.php:378
 msgid "Paths"
 msgstr ""
 
-#: includes/config/ui-schema.php:359
+#: includes/config/ui-schema.php:379
 msgid "File types"
 msgstr ""
 
-#: includes/config/ui-schema.php:393
+#: includes/config/ui-schema.php:380
+msgid "Automation"
+msgstr ""
+
+#: includes/config/ui-schema.php:417
 msgid "One-off utilities for moving to Media Cloud Sync and maintaining your media."
 msgstr ""
 
-#: includes/config/ui-schema.php:394
+#: includes/config/ui-schema.php:418
 #: app/src/pages/Tools/index.jsx:50
 #: assets/js/backend.js:2
 msgid "Open tool"
 msgstr ""
 
-#: includes/config/ui-schema.php:395
+#: includes/config/ui-schema.php:419
 msgid "Connect your cloud storage to use this tool."
 msgstr ""
 
-#: includes/config/ui-schema.php:402
-#: includes/config/ui-schema.php:446
+#: includes/config/ui-schema.php:426
+#: includes/config/ui-schema.php:470
 msgid "Import / Export"
 msgstr ""
 
-#: includes/config/ui-schema.php:403
+#: includes/config/ui-schema.php:427
 msgid "Copy these settings to another site or a staging copy. Storage keys and other secrets are never included."
 msgstr ""
 
-#: includes/config/ui-schema.php:404
+#: includes/config/ui-schema.php:428
 msgid "Export settings"
 msgstr ""
 
-#: includes/config/ui-schema.php:405
+#: includes/config/ui-schema.php:429
 msgid "Downloads a JSON file with all Settings options and the delivery provider."
 msgstr ""
 
-#: includes/config/ui-schema.php:406
+#: includes/config/ui-schema.php:430
 msgid "Download settings file"
 msgstr ""
 
-#: includes/config/ui-schema.php:407
+#: includes/config/ui-schema.php:431
 msgid "Import settings"
 msgstr ""
 
-#: includes/config/ui-schema.php:408
+#: includes/config/ui-schema.php:432
 msgid "Choose a file exported from Media Cloud Sync. You see which settings would change before anything is saved."
 msgstr ""
 
-#: includes/config/ui-schema.php:409
+#: includes/config/ui-schema.php:433
 msgid "Choose settings file"
 msgstr ""
 
-#: includes/config/ui-schema.php:410
+#: includes/config/ui-schema.php:434
 msgid "Wait for the running job to finish, or stop it, before importing."
 msgstr ""
 
-#: includes/config/ui-schema.php:411
+#: includes/config/ui-schema.php:435
 msgid "Connect your cloud storage to import settings."
 msgstr ""
 
-#: includes/config/ui-schema.php:412
+#: includes/config/ui-schema.php:436
 msgid "These settings will change"
 msgstr ""
 
-#: includes/config/ui-schema.php:413
+#: includes/config/ui-schema.php:437
 #: includes/tools/settings-transfer.php:124
 msgid "Nothing to import: the settings already match."
 msgstr ""
 
-#: includes/config/ui-schema.php:414
+#: includes/config/ui-schema.php:438
 msgid "Apply settings"
 msgstr ""
 
-#: includes/config/ui-schema.php:416
+#: includes/config/ui-schema.php:440
 msgid "This file isn't valid JSON. Choose a file exported from Media Cloud Sync."
 msgstr ""
 
-#: includes/config/ui-schema.php:425
+#: includes/config/ui-schema.php:449
 msgid "Your media library in the cloud at a glance."
 msgstr ""
 
-#: includes/config/ui-schema.php:426
+#: includes/config/ui-schema.php:450
 #: app/src/components/LibrarySync/index.jsx:53
 #: assets/js/backend.js:2
 msgid "Library sync"
 msgstr ""
 
-#: includes/config/ui-schema.php:427
+#: includes/config/ui-schema.php:451
 #: app/src/pages/Dashboard/index.jsx:45
 #: assets/js/backend.js:2
 msgid "Bulk tools"
 msgstr ""
 
-#: includes/config/ui-schema.php:436
+#: includes/config/ui-schema.php:460
 msgid "Paths, delivery and file options"
 msgstr ""
 
-#: includes/config/ui-schema.php:447
+#: includes/config/ui-schema.php:471
 msgid "Copy settings to another site"
 msgstr ""
 
-#: includes/config/ui-schema.php:458
+#: includes/config/ui-schema.php:482
 msgid "Sync Media to Cloud"
 msgstr ""
 
-#: includes/config/ui-schema.php:459
+#: includes/config/ui-schema.php:483
 msgid "Upload media that isn't in your bucket yet"
 msgstr ""
 
-#: includes/config/ui-schema.php:469
+#: includes/config/ui-schema.php:493
 msgid "Guides for every feature"
 msgstr ""
 
-#: includes/config/ui-schema.php:487
+#: includes/config/ui-schema.php:511
 msgid "Welcome"
 msgstr ""
 
-#: includes/config/ui-schema.php:489
-#: includes/config/ui-schema.php:580
+#: includes/config/ui-schema.php:513
+#: includes/config/ui-schema.php:604
 msgid "Get started"
 msgstr ""
 
-#: includes/config/ui-schema.php:491
+#: includes/config/ui-schema.php:515
 msgid "Hey, There"
 msgstr ""
 
-#: includes/config/ui-schema.php:492
+#: includes/config/ui-schema.php:516
 msgid "Welcome to Media Cloud Sync"
 msgstr ""
 
-#: includes/config/ui-schema.php:495
+#: includes/config/ui-schema.php:519
 msgid "Choose Provider"
 msgstr ""
 
-#: includes/config/ui-schema.php:497
+#: includes/config/ui-schema.php:521
 msgid "Where your media lives"
 msgstr ""
 
-#: includes/config/ui-schema.php:499
+#: includes/config/ui-schema.php:523
 msgid "Choose your cloud storage"
 msgstr ""
 
-#: includes/config/ui-schema.php:500
+#: includes/config/ui-schema.php:524
 msgid "Pick where your media should live. You can switch later."
 msgstr ""
 
-#: includes/config/ui-schema.php:503
+#: includes/config/ui-schema.php:527
 msgid "Connect"
 msgstr ""
 
-#: includes/config/ui-schema.php:505
+#: includes/config/ui-schema.php:529
 msgid "Credentials & bucket"
 msgstr ""
 
-#: includes/config/ui-schema.php:510
+#: includes/config/ui-schema.php:534
 #: app/src/pages/Configure/index.jsx:193
 #: app/src/pages/Configure/saveSettings.jsx:37
 #: assets/js/backend.js:2
 msgid "Credentials"
 msgstr ""
 
-#: includes/config/ui-schema.php:512
+#: includes/config/ui-schema.php:536
 msgid "Connect <servicename>"
 msgstr ""
 
-#: includes/config/ui-schema.php:513
+#: includes/config/ui-schema.php:537
 msgid "Trouble finding the credentials? View our <documentation_link>"
 msgstr ""
 
-#: includes/config/ui-schema.php:516
-#: includes/config/ui-schema.php:856
-#: includes/config/ui-schema.php:1030
-#: includes/config/ui-schema.php:1664
-#: includes/config/ui-schema.php:1834
+#: includes/config/ui-schema.php:540
+#: includes/config/ui-schema.php:880
+#: includes/config/ui-schema.php:1054
+#: includes/config/ui-schema.php:1688
+#: includes/config/ui-schema.php:1858
 #: includes/tools/site-health.php:151
 msgid "Bucket"
 msgstr ""
 
-#: includes/config/ui-schema.php:518
+#: includes/config/ui-schema.php:542
 msgid "Choose a <storage>"
 msgstr ""
 
-#: includes/config/ui-schema.php:519
+#: includes/config/ui-schema.php:543
 msgid "Your media is stored here. Use one you already have, or create a new one."
 msgstr ""
 
-#: includes/config/ui-schema.php:522
+#: includes/config/ui-schema.php:546
 msgid "Permissions"
 msgstr ""
 
-#: includes/config/ui-schema.php:524
+#: includes/config/ui-schema.php:548
 msgid "Checking permissions"
 msgstr ""
 
-#: includes/config/ui-schema.php:525
+#: includes/config/ui-schema.php:549
 msgid "A few quick checks against <bucket>."
 msgstr ""
 
-#: includes/config/ui-schema.php:528
-#: includes/config/ui-schema.php:905
-#: includes/config/ui-schema.php:1283
+#: includes/config/ui-schema.php:552
+#: includes/config/ui-schema.php:929
+#: includes/config/ui-schema.php:1307
 msgid "Security"
 msgstr ""
 
-#: includes/config/ui-schema.php:530
+#: includes/config/ui-schema.php:554
 msgid "<storage> security"
 msgstr ""
 
-#: includes/config/ui-schema.php:531
+#: includes/config/ui-schema.php:555
 msgid "These settings change the bucket itself. Current values are loaded from your account."
 msgstr ""
 
-#: includes/config/ui-schema.php:536
+#: includes/config/ui-schema.php:560
 #: app/src/pages/ChooseCDN/index.jsx:241
 #: assets/js/backend.js:2
 msgid "Save"
 msgstr ""
 
-#: includes/config/ui-schema.php:538
+#: includes/config/ui-schema.php:562
 msgid "Review the connection"
 msgstr ""
 
-#: includes/config/ui-schema.php:540
+#: includes/config/ui-schema.php:564
 msgid "Connected to <servicename>"
 msgstr ""
 
-#: includes/config/ui-schema.php:541
+#: includes/config/ui-schema.php:565
 msgid "Everything checks out. Save to finish connecting your storage."
 msgstr ""
 
-#: includes/config/ui-schema.php:546
+#: includes/config/ui-schema.php:570
 msgid "How media is served"
 msgstr ""
 
-#: includes/config/ui-schema.php:548
+#: includes/config/ui-schema.php:572
 msgid "Choose how media is delivered"
 msgstr ""
 
-#: includes/config/ui-schema.php:549
+#: includes/config/ui-schema.php:573
 msgid "Serve straight from your storage, or put a CDN in front for speed."
 msgstr ""
 
 #. translators: %1$s: current step number, %2$s: number of steps
-#: includes/config/ui-schema.php:561
+#: includes/config/ui-schema.php:585
 #, php-format
 msgid "Setup · step %1$s of %2$s"
 msgstr ""
 
-#: includes/config/ui-schema.php:563
+#: includes/config/ui-schema.php:587
 msgid "Need a hand?"
 msgstr ""
 
-#: includes/config/ui-schema.php:564
+#: includes/config/ui-schema.php:588
 msgid "Follow the <servicename> quick start."
 msgstr ""
 
-#: includes/config/ui-schema.php:565
+#: includes/config/ui-schema.php:589
 msgid "Read the Media Cloud Sync setup guide."
 msgstr ""
 
-#: includes/config/ui-schema.php:566
+#: includes/config/ui-schema.php:590
 msgid "Open guide"
 msgstr ""
 
-#: includes/config/ui-schema.php:569
+#: includes/config/ui-schema.php:593
 msgid "Saved"
 msgstr ""
 
-#: includes/config/ui-schema.php:570
+#: includes/config/ui-schema.php:594
 msgid "Nothing is uploaded yet. After saving, choose how media is delivered, then run Sync Media to Cloud from the Dashboard."
 msgstr ""
 
-#: includes/config/ui-schema.php:579
-#: includes/config/ui-schema.php:589
-#: includes/config/ui-schema.php:600
-#: includes/config/ui-schema.php:605
-#: includes/config/ui-schema.php:610
-#: includes/config/ui-schema.php:614
-#: includes/config/ui-schema.php:625
+#: includes/config/ui-schema.php:603
+#: includes/config/ui-schema.php:613
+#: includes/config/ui-schema.php:624
+#: includes/config/ui-schema.php:629
+#: includes/config/ui-schema.php:634
+#: includes/config/ui-schema.php:638
+#: includes/config/ui-schema.php:649
 #: app/src/pages/Configure/Footer/index.jsx:14
 #: assets/js/backend.js:2
 msgid "Back"
 msgstr ""
 
-#: includes/config/ui-schema.php:590
-#: includes/config/ui-schema.php:611
-#: includes/config/ui-schema.php:615
+#: includes/config/ui-schema.php:614
+#: includes/config/ui-schema.php:635
+#: includes/config/ui-schema.php:639
 #: app/src/pages/Configure/Footer/index.jsx:15
 #: assets/js/backend.js:2
 msgid "Next"
 msgstr ""
 
-#: includes/config/ui-schema.php:601
+#: includes/config/ui-schema.php:625
 msgid "Verify credentials"
 msgstr ""
 
-#: includes/config/ui-schema.php:606
+#: includes/config/ui-schema.php:630
 msgid "Verify bucket"
 msgstr ""
 
-#: includes/config/ui-schema.php:626
+#: includes/config/ui-schema.php:650
 msgid "Save and continue"
 msgstr ""
 
-#: includes/config/ui-schema.php:641
-#: includes/config/ui-schema.php:642
-#: includes/config/ui-schema.php:2096
-#: includes/config/ui-schema.php:2097
+#: includes/config/ui-schema.php:665
+#: includes/config/ui-schema.php:666
+#: includes/config/ui-schema.php:2126
+#: includes/config/ui-schema.php:2127
 msgid "Amazon S3"
 msgstr ""
 
-#: includes/config/ui-schema.php:645
+#: includes/config/ui-schema.php:669
 msgid "Amazon S3 is an object storage service that offers high scalability, durability, and security for data storage and retrieval across the web."
 msgstr ""
 
-#: includes/config/ui-schema.php:654
-#: includes/config/ui-schema.php:1377
-#: includes/config/ui-schema.php:1634
-#: includes/config/ui-schema.php:1796
+#: includes/config/ui-schema.php:678
+#: includes/config/ui-schema.php:1401
+#: includes/config/ui-schema.php:1658
+#: includes/config/ui-schema.php:1820
 msgid "Access Key"
 msgstr ""
 
-#: includes/config/ui-schema.php:657
-#: includes/config/ui-schema.php:1380
-#: includes/config/ui-schema.php:1799
+#: includes/config/ui-schema.php:681
+#: includes/config/ui-schema.php:1404
+#: includes/config/ui-schema.php:1823
 msgid "Enter access key"
 msgstr ""
 
-#: includes/config/ui-schema.php:669
-#: includes/config/ui-schema.php:1392
-#: includes/config/ui-schema.php:1649
-#: includes/config/ui-schema.php:1811
+#: includes/config/ui-schema.php:693
+#: includes/config/ui-schema.php:1416
+#: includes/config/ui-schema.php:1673
+#: includes/config/ui-schema.php:1835
 msgid "Secret Key"
 msgstr ""
 
-#: includes/config/ui-schema.php:672
-#: includes/config/ui-schema.php:1395
-#: includes/config/ui-schema.php:1814
+#: includes/config/ui-schema.php:696
+#: includes/config/ui-schema.php:1419
+#: includes/config/ui-schema.php:1838
 msgid "Enter secret key"
 msgstr ""
 
-#: includes/config/ui-schema.php:684
-#: includes/config/ui-schema.php:1065
-#: includes/config/ui-schema.php:1407
-#: includes/config/ui-schema.php:1826
+#: includes/config/ui-schema.php:708
+#: includes/config/ui-schema.php:1089
+#: includes/config/ui-schema.php:1431
+#: includes/config/ui-schema.php:1850
 #: includes/tools/site-health.php:152
 #: app/src/pages/Configure/saveSettings.jsx:46
 #: assets/js/backend.js:2
 msgid "Region"
 msgstr ""
 
-#: includes/config/ui-schema.php:687
-#: includes/config/ui-schema.php:1068
-#: includes/config/ui-schema.php:1408
-#: includes/config/ui-schema.php:1612
+#: includes/config/ui-schema.php:711
+#: includes/config/ui-schema.php:1092
+#: includes/config/ui-schema.php:1432
+#: includes/config/ui-schema.php:1636
 msgid "Choose region"
 msgstr ""
 
-#: includes/config/ui-schema.php:862
-#: includes/config/ui-schema.php:865
-#: includes/config/ui-schema.php:1036
-#: includes/config/ui-schema.php:1039
-#: includes/config/ui-schema.php:1670
-#: includes/config/ui-schema.php:1673
+#: includes/config/ui-schema.php:886
+#: includes/config/ui-schema.php:889
+#: includes/config/ui-schema.php:1060
+#: includes/config/ui-schema.php:1063
+#: includes/config/ui-schema.php:1694
+#: includes/config/ui-schema.php:1697
 msgid "Choose Bucket"
 msgstr ""
 
-#: includes/config/ui-schema.php:872
-#: includes/config/ui-schema.php:897
+#: includes/config/ui-schema.php:896
+#: includes/config/ui-schema.php:921
 msgid "Use Transfer Acceleration"
 msgstr ""
 
-#: includes/config/ui-schema.php:882
-#: includes/config/ui-schema.php:1050
+#: includes/config/ui-schema.php:906
+#: includes/config/ui-schema.php:1074
 msgid "Bucket Name"
 msgstr ""
 
-#: includes/config/ui-schema.php:885
-#: includes/config/ui-schema.php:1053
-#: includes/config/ui-schema.php:1684
-#: includes/config/ui-schema.php:1687
-#: includes/config/ui-schema.php:1839
+#: includes/config/ui-schema.php:909
+#: includes/config/ui-schema.php:1077
+#: includes/config/ui-schema.php:1708
+#: includes/config/ui-schema.php:1711
+#: includes/config/ui-schema.php:1863
 msgid "Enter Bucket Name"
 msgstr ""
 
-#: includes/config/ui-schema.php:909
-#: includes/config/ui-schema.php:1287
+#: includes/config/ui-schema.php:933
+#: includes/config/ui-schema.php:1311
 msgid "Block All Public Access"
 msgstr ""
 
-#: includes/config/ui-schema.php:910
+#: includes/config/ui-schema.php:934
 msgid "Since you are not using Amazon CloudFront for delivery, we recommend you keep Block All Public Access disabled, unless you have a very good reason to enable it."
 msgstr ""
 
-#: includes/config/ui-schema.php:916
+#: includes/config/ui-schema.php:940
 msgid "Enforce Object Ownership"
 msgstr ""
 
-#: includes/config/ui-schema.php:917
+#: includes/config/ui-schema.php:941
 msgid "Since you are not using Amazon CloudFront for delivery, we recommend you do not enforce Object Ownership, unless you have a very good reason to do so."
 msgstr ""
 
-#: includes/config/ui-schema.php:932
-#: includes/config/ui-schema.php:1000
-#: includes/config/ui-schema.php:1355
-#: includes/config/ui-schema.php:1574
-#: includes/config/ui-schema.php:1759
+#: includes/config/ui-schema.php:956
+#: includes/config/ui-schema.php:1024
+#: includes/config/ui-schema.php:1379
+#: includes/config/ui-schema.php:1598
+#: includes/config/ui-schema.php:1783
 msgid "Store in Database"
 msgstr ""
 
-#: includes/config/ui-schema.php:933
+#: includes/config/ui-schema.php:957
 msgid "Enter your AWS IAM access key, secret key, and region below."
 msgstr ""
 
-#: includes/config/ui-schema.php:936
-#: includes/config/ui-schema.php:1004
-#: includes/config/ui-schema.php:1359
-#: includes/config/ui-schema.php:1578
-#: includes/config/ui-schema.php:1763
+#: includes/config/ui-schema.php:960
+#: includes/config/ui-schema.php:1028
+#: includes/config/ui-schema.php:1383
+#: includes/config/ui-schema.php:1602
+#: includes/config/ui-schema.php:1787
 msgid "Use wp-config.php Constant"
 msgstr ""
 
-#: includes/config/ui-schema.php:937
-#: includes/config/ui-schema.php:1005
-#: includes/config/ui-schema.php:1360
-#: includes/config/ui-schema.php:1579
-#: includes/config/ui-schema.php:1764
+#: includes/config/ui-schema.php:961
+#: includes/config/ui-schema.php:1029
+#: includes/config/ui-schema.php:1384
+#: includes/config/ui-schema.php:1603
+#: includes/config/ui-schema.php:1788
 msgid "Keep credentials out of the database by defining a WPMCS_CONFIG constant in wp-config.php. More secure than storing in the database."
 msgstr ""
 
-#: includes/config/ui-schema.php:939
+#: includes/config/ui-schema.php:963
 msgid "Add the following to your wp-config.php (above the “That’s all, stop editing!” line) using your AWS IAM credentials:"
 msgstr ""
 
-#: includes/config/ui-schema.php:940
-#: includes/config/ui-schema.php:1008
-#: includes/config/ui-schema.php:1363
-#: includes/config/ui-schema.php:1582
-#: includes/config/ui-schema.php:1767
+#: includes/config/ui-schema.php:964
+#: includes/config/ui-schema.php:1032
+#: includes/config/ui-schema.php:1387
+#: includes/config/ui-schema.php:1606
+#: includes/config/ui-schema.php:1791
 msgid "Once it’s added, continue — we’ll verify the constant on the server."
 msgstr ""
 
-#: includes/config/ui-schema.php:941
+#: includes/config/ui-schema.php:965
 msgid "Pick an AWS region and copy its value for the region key in wp-config.php."
 msgstr ""
 
-#: includes/config/ui-schema.php:947
-#: includes/config/ui-schema.php:1302
-#: includes/config/ui-schema.php:1521
-#: includes/config/ui-schema.php:1707
-#: includes/config/ui-schema.php:1859
+#: includes/config/ui-schema.php:971
+#: includes/config/ui-schema.php:1326
+#: includes/config/ui-schema.php:1545
+#: includes/config/ui-schema.php:1731
+#: includes/config/ui-schema.php:1883
 msgid "Copy files to bucket"
 msgstr ""
 
-#: includes/config/ui-schema.php:948
-#: includes/config/ui-schema.php:1303
-#: includes/config/ui-schema.php:1522
-#: includes/config/ui-schema.php:1860
+#: includes/config/ui-schema.php:972
+#: includes/config/ui-schema.php:1327
+#: includes/config/ui-schema.php:1546
+#: includes/config/ui-schema.php:1884
 msgid "Upload to bucket, when ever a file is uploaded to Media Library"
 msgstr ""
 
-#: includes/config/ui-schema.php:953
-#: includes/config/ui-schema.php:1308
-#: includes/config/ui-schema.php:1527
-#: includes/config/ui-schema.php:1713
-#: includes/config/ui-schema.php:1865
+#: includes/config/ui-schema.php:977
+#: includes/config/ui-schema.php:1332
+#: includes/config/ui-schema.php:1551
+#: includes/config/ui-schema.php:1737
+#: includes/config/ui-schema.php:1889
 #: includes/tools/site-health.php:158
 #: app/src/components/ConnectionCard/index.jsx:103
 #: assets/js/backend.js:2
 msgid "Remove files from server"
 msgstr ""
 
-#: includes/config/ui-schema.php:954
-#: includes/config/ui-schema.php:1309
-#: includes/config/ui-schema.php:1528
-#: includes/config/ui-schema.php:1866
+#: includes/config/ui-schema.php:978
+#: includes/config/ui-schema.php:1333
+#: includes/config/ui-schema.php:1552
+#: includes/config/ui-schema.php:1890
 msgid "Use this to remove files from the server once they are uploaded to the bucket."
-msgstr ""
-
-#: includes/config/ui-schema.php:957
-#: includes/config/ui-schema.php:1312
-#: includes/config/ui-schema.php:1531
-#: includes/config/ui-schema.php:1717
-#: includes/config/ui-schema.php:1869
-msgid "<p>This setting permanently deletes files from the server once they're uploaded to your bucket — be careful before enabling it.</p><p>If you stop using this plugin, you will need to restore these files manually, by downloading them from the cloud and re-uploading via FTP, or automatically using our PRO version's restore feature.</p>"
-msgstr ""
-
-#: includes/config/ui-schema.php:963
-#: includes/config/ui-schema.php:1318
-#: includes/config/ui-schema.php:1537
-#: includes/config/ui-schema.php:1723
-#: includes/config/ui-schema.php:1875
-msgid "Add Prefix to Bucket Path"
-msgstr ""
-
-#: includes/config/ui-schema.php:964
-#: includes/config/ui-schema.php:1876
-msgid "Enable this option if you need a custom prefix for your bucket path in Amazon S3"
-msgstr ""
-
-#: includes/config/ui-schema.php:974
-#: includes/config/ui-schema.php:1329
-#: includes/config/ui-schema.php:1548
-#: includes/config/ui-schema.php:1733
-#: includes/config/ui-schema.php:1886
-msgid "Enter Prefix"
-msgstr ""
-
-#: includes/config/ui-schema.php:980
-#: includes/config/ui-schema.php:1335
-#: includes/config/ui-schema.php:1554
-#: includes/config/ui-schema.php:1739
-#: includes/config/ui-schema.php:1892
-msgid "Year/Month Structure"
 msgstr ""
 
 #: includes/config/ui-schema.php:981
 #: includes/config/ui-schema.php:1336
 #: includes/config/ui-schema.php:1555
+#: includes/config/ui-schema.php:1741
 #: includes/config/ui-schema.php:1893
-msgid "This will enable year/month directories at the end of your base path. Otherwise it will be uploaded in to the base path directly."
-msgstr ""
-
-#: includes/config/ui-schema.php:986
-#: includes/config/ui-schema.php:1341
-#: includes/config/ui-schema.php:1560
-#: includes/config/ui-schema.php:1745
-#: includes/config/ui-schema.php:1898
-#: includes/tools/site-health.php:157
-msgid "Object versioning"
+msgid "<p>This setting permanently deletes files from the server once they're uploaded to your bucket — be careful before enabling it.</p><p>If you stop using this plugin, you will need to restore these files manually, by downloading them from the cloud and re-uploading via FTP, or automatically using our PRO version's restore feature.</p>"
 msgstr ""
 
 #: includes/config/ui-schema.php:987
 #: includes/config/ui-schema.php:1342
 #: includes/config/ui-schema.php:1561
+#: includes/config/ui-schema.php:1747
 #: includes/config/ui-schema.php:1899
+msgid "Add Prefix to Bucket Path"
+msgstr ""
+
+#: includes/config/ui-schema.php:988
+#: includes/config/ui-schema.php:1900
+msgid "Enable this option if you need a custom prefix for your bucket path in Amazon S3"
+msgstr ""
+
+#: includes/config/ui-schema.php:998
+#: includes/config/ui-schema.php:1353
+#: includes/config/ui-schema.php:1572
+#: includes/config/ui-schema.php:1757
+#: includes/config/ui-schema.php:1910
+msgid "Enter Prefix"
+msgstr ""
+
+#: includes/config/ui-schema.php:1004
+#: includes/config/ui-schema.php:1359
+#: includes/config/ui-schema.php:1578
+#: includes/config/ui-schema.php:1763
+#: includes/config/ui-schema.php:1916
+msgid "Year/Month Structure"
+msgstr ""
+
+#: includes/config/ui-schema.php:1005
+#: includes/config/ui-schema.php:1360
+#: includes/config/ui-schema.php:1579
+#: includes/config/ui-schema.php:1917
+msgid "This will enable year/month directories at the end of your base path. Otherwise it will be uploaded in to the base path directly."
+msgstr ""
+
+#: includes/config/ui-schema.php:1010
+#: includes/config/ui-schema.php:1365
+#: includes/config/ui-schema.php:1584
+#: includes/config/ui-schema.php:1769
+#: includes/config/ui-schema.php:1922
+#: includes/tools/site-health.php:157
+msgid "Object versioning"
+msgstr ""
+
+#: includes/config/ui-schema.php:1011
+#: includes/config/ui-schema.php:1366
+#: includes/config/ui-schema.php:1585
+#: includes/config/ui-schema.php:1923
 msgid "Append a timestamp to the bucket path."
 msgstr ""
 
-#: includes/config/ui-schema.php:1001
+#: includes/config/ui-schema.php:1025
 msgid "Paste your Google Cloud service account JSON below."
 msgstr ""
 
-#: includes/config/ui-schema.php:1007
+#: includes/config/ui-schema.php:1031
 msgid "Add the following to your wp-config.php (above the “That’s all, stop editing!” line). Paste your service account JSON as a single-line string:"
 msgstr ""
 
-#: includes/config/ui-schema.php:1012
+#: includes/config/ui-schema.php:1036
 msgid "Google Cloud Storage is a unified object storage service that provides high scalability, durability, and seamless integration with Google Cloud services for efficient data management and access."
 msgstr ""
 
-#: includes/config/ui-schema.php:1021
+#: includes/config/ui-schema.php:1045
 msgid "JSON Config File"
 msgstr ""
 
-#: includes/config/ui-schema.php:1023
+#: includes/config/ui-schema.php:1047
 msgid "Add JSON Code here"
 msgstr ""
 
-#: includes/config/ui-schema.php:1288
+#: includes/config/ui-schema.php:1312
 msgid "Enforces Public Access Prevention on this bucket, blocking all public access regardless of any other setting. If Private Media is enabled on this connection, this also breaks the public side of that feature — enabling this and Private Media together is not recommended."
 msgstr ""
 
-#: includes/config/ui-schema.php:1319
+#: includes/config/ui-schema.php:1343
 msgid "Enable this option if you need a custom prefix for your bucket path in Google Cloud Storage"
 msgstr ""
 
-#: includes/config/ui-schema.php:1356
+#: includes/config/ui-schema.php:1380
 msgid "Enter your DigitalOcean Spaces access key, secret key, and region below."
 msgstr ""
 
-#: includes/config/ui-schema.php:1362
+#: includes/config/ui-schema.php:1386
 msgid "Add the following to your wp-config.php (above the “That’s all, stop editing!” line) using your Spaces API credentials:"
 msgstr ""
 
-#: includes/config/ui-schema.php:1364
+#: includes/config/ui-schema.php:1388
 msgid "Pick a Spaces region (e.g. nyc3, sfo3) and copy its value for wp-config.php."
 msgstr ""
 
-#: includes/config/ui-schema.php:1368
+#: includes/config/ui-schema.php:1392
 msgid "DigitalOcean Spaces is a cost-effective object storage solution designed for simplicity, scalability, and high availability, ideal for storing and serving large amounts of unstructured data"
 msgstr ""
 
-#: includes/config/ui-schema.php:1479
+#: includes/config/ui-schema.php:1503
 msgid "Space"
 msgstr ""
 
-#: includes/config/ui-schema.php:1484
-#: includes/config/ui-schema.php:1487
-#: includes/config/ui-schema.php:1498
-#: includes/config/ui-schema.php:1501
+#: includes/config/ui-schema.php:1508
+#: includes/config/ui-schema.php:1511
+#: includes/config/ui-schema.php:1522
+#: includes/config/ui-schema.php:1525
 msgid "Enter Space Name"
 msgstr ""
 
-#: includes/config/ui-schema.php:1538
+#: includes/config/ui-schema.php:1562
 msgid "Enable this option if you need a custom prefix for your bucket path in Digital Ocean Spaces."
 msgstr ""
 
-#: includes/config/ui-schema.php:1575
+#: includes/config/ui-schema.php:1599
 msgid "Enter your Cloudflare account ID, R2 access key, secret key, and region below."
 msgstr ""
 
-#: includes/config/ui-schema.php:1581
+#: includes/config/ui-schema.php:1605
 msgid "Add the following to your wp-config.php (above the “That’s all, stop editing!” line) using your Cloudflare R2 API credentials:"
 msgstr ""
 
-#: includes/config/ui-schema.php:1583
+#: includes/config/ui-schema.php:1607
 msgid "Pick a jurisdiction/region and copy its value for wp-config.php."
 msgstr ""
 
-#: includes/config/ui-schema.php:1587
+#: includes/config/ui-schema.php:1611
 msgid "Cloudflare R2 is a globally distributed, zero-egress-fee object storage service designed for high performance, reliability, and massive scalability."
 msgstr ""
 
-#: includes/config/ui-schema.php:1596
+#: includes/config/ui-schema.php:1620
 msgid "Account ID"
 msgstr ""
 
-#: includes/config/ui-schema.php:1599
+#: includes/config/ui-schema.php:1623
 msgid "Enter Account ID"
 msgstr ""
 
-#: includes/config/ui-schema.php:1611
+#: includes/config/ui-schema.php:1635
 msgid "Data Jurisdiction / Region"
 msgstr ""
 
-#: includes/config/ui-schema.php:1637
+#: includes/config/ui-schema.php:1661
 msgid "Enter Access Key"
 msgstr ""
 
-#: includes/config/ui-schema.php:1652
+#: includes/config/ui-schema.php:1676
 msgid "Enter Secret Key"
 msgstr ""
 
-#: includes/config/ui-schema.php:1708
+#: includes/config/ui-schema.php:1732
 msgid "Upload to the bucket whenever a file is uploaded to the Media Library."
 msgstr ""
 
-#: includes/config/ui-schema.php:1714
+#: includes/config/ui-schema.php:1738
 msgid "Remove the server file once it is successfully uploaded to the bucket."
 msgstr ""
 
-#: includes/config/ui-schema.php:1724
+#: includes/config/ui-schema.php:1748
 msgid "Enable this option if you want a custom folder prefix for your uploaded files."
 msgstr ""
 
-#: includes/config/ui-schema.php:1740
+#: includes/config/ui-schema.php:1764
 msgid "Automatically create year/month folders inside your base path."
 msgstr ""
 
-#: includes/config/ui-schema.php:1746
+#: includes/config/ui-schema.php:1770
 msgid "Append a timestamp to the file path for versioning."
 msgstr ""
 
-#: includes/config/ui-schema.php:1760
+#: includes/config/ui-schema.php:1784
 msgid "Enter your S3-compatible storage endpoint, access key, secret key, and region below."
 msgstr ""
 
-#: includes/config/ui-schema.php:1766
+#: includes/config/ui-schema.php:1790
 msgid "Add the following to your wp-config.php (above the “That’s all, stop editing!” line). Replace YOUR_STORAGE_ENDPOINT with your provider’s S3-compatible endpoint URL:"
 msgstr ""
 
-#: includes/config/ui-schema.php:1768
+#: includes/config/ui-schema.php:1792
 msgid "Pick a region and copy its value for wp-config.php."
 msgstr ""
 
-#: includes/config/ui-schema.php:1772
+#: includes/config/ui-schema.php:1796
 msgid "An S3-compatible storage service provides scalable, durable, and secure object storage with an interface and functionality similar to Amazon S3, enabling seamless integration with existing S3-based tools and applications."
 msgstr ""
 
-#: includes/config/ui-schema.php:1781
+#: includes/config/ui-schema.php:1805
 msgid "Storage Endpoint"
 msgstr ""
 
-#: includes/config/ui-schema.php:1784
+#: includes/config/ui-schema.php:1808
 msgid "Enter storage endpoint URL"
 msgstr ""
 
-#: includes/config/ui-schema.php:1829
+#: includes/config/ui-schema.php:1853
 msgid "Enter region"
 msgstr ""
 
-#: includes/config/ui-schema.php:1842
+#: includes/config/ui-schema.php:1866
 msgid "Enter bucket name"
 msgstr ""
 
-#: includes/config/ui-schema.php:2065
+#: includes/config/ui-schema.php:2090
 msgid "Sync Media to Cloud Storage"
 msgstr ""
 
-#: includes/config/ui-schema.php:2067
+#: includes/config/ui-schema.php:2092
 msgid "All your existing media are synced successfully."
 msgstr ""
 
-#: includes/config/ui-schema.php:2071
+#. translators: %s: number of media files
+#: includes/config/ui-schema.php:2094
+#, php-format
+msgid "%s files to sync"
+msgstr ""
+
+#: includes/config/ui-schema.php:2095
+msgid "Every media file not yet in your bucket."
+msgstr ""
+
+#. translators: %s: number of media files
+#: includes/config/ui-schema.php:2097
+#, php-format
+msgid "Sync %s files"
+msgstr ""
+
+#: includes/config/ui-schema.php:2101
 msgid "Total media"
 msgstr ""
 
-#: includes/config/ui-schema.php:2072
+#: includes/config/ui-schema.php:2102
 #: app/src/components/LibrarySync/index.jsx:94
 #: app/src/components/LibrarySync/index.jsx:117
 #: assets/js/backend.js:2
 msgid "Synced"
 msgstr ""
 
-#: includes/config/ui-schema.php:2073
+#: includes/config/ui-schema.php:2103
 msgid "Pending"
 msgstr ""
 
-#: includes/config/ui-schema.php:2074
+#: includes/config/ui-schema.php:2104
 msgid "Failed in this run"
 msgstr ""
 
-#: includes/config/ui-schema.php:2083
+#: includes/config/ui-schema.php:2113
 msgid "In this run"
 msgstr ""
 
-#: includes/config/ui-schema.php:2084
+#: includes/config/ui-schema.php:2114
 msgid "Succeeded"
 msgstr ""
 
-#: includes/config/ui-schema.php:2085
+#: includes/config/ui-schema.php:2115
 #: includes/tools/site-health.php:140
 msgid "Failed"
 msgstr ""
 
-#: includes/config/ui-schema.php:2086
+#: includes/config/ui-schema.php:2116
 msgid "Remaining"
 msgstr ""
 
-#: includes/config/ui-schema.php:2100
-#: includes/config/ui-schema.php:2125
-#: includes/config/ui-schema.php:2150
-#: includes/config/ui-schema.php:2175
+#: includes/config/ui-schema.php:2130
+#: includes/config/ui-schema.php:2155
+#: includes/config/ui-schema.php:2180
+#: includes/config/ui-schema.php:2205
 msgid "Provider Console"
 msgstr ""
 
-#: includes/config/ui-schema.php:2102
-#: includes/config/ui-schema.php:2127
-#: includes/config/ui-schema.php:2152
-#: includes/config/ui-schema.php:2177
-msgid "Slow"
-msgstr ""
-
-#: includes/config/ui-schema.php:2107
 #: includes/config/ui-schema.php:2132
 #: includes/config/ui-schema.php:2157
 #: includes/config/ui-schema.php:2182
-#: includes/config/ui-schema.php:2228
-#: includes/config/ui-schema.php:2285
-#: includes/config/ui-schema.php:2359
+#: includes/config/ui-schema.php:2207
+msgid "Slow"
+msgstr ""
+
+#: includes/config/ui-schema.php:2137
+#: includes/config/ui-schema.php:2162
+#: includes/config/ui-schema.php:2187
+#: includes/config/ui-schema.php:2212
+#: includes/config/ui-schema.php:2258
+#: includes/config/ui-schema.php:2315
+#: includes/config/ui-schema.php:2389
 msgid "Deliver Synced Media"
 msgstr ""
 
-#: includes/config/ui-schema.php:2108
-#: includes/config/ui-schema.php:2229
-#: includes/config/ui-schema.php:2286
-#: includes/config/ui-schema.php:2360
+#: includes/config/ui-schema.php:2138
+#: includes/config/ui-schema.php:2259
+#: includes/config/ui-schema.php:2316
+#: includes/config/ui-schema.php:2390
 msgid "For media library files that have been copied to the bucket, Enable this option to serve media from provider, so that they are served from the bucket instead of your server."
 msgstr ""
 
-#: includes/config/ui-schema.php:2133
-#: includes/config/ui-schema.php:2183
+#: includes/config/ui-schema.php:2163
+#: includes/config/ui-schema.php:2213
 msgid "For media library files that have been copied to the bucket, Enable this option to serve media from provider, so that they are served from the storage instead of your server."
 msgstr ""
 
-#: includes/config/ui-schema.php:2158
+#: includes/config/ui-schema.php:2188
 msgid "For media library files that have been copied to the bucket, Enable this option to serve media from provider, so that they are served from the space instead of your server."
 msgstr ""
 
-#: includes/config/ui-schema.php:2188
-#: includes/config/ui-schema.php:2236
-#: includes/config/ui-schema.php:2291
-#: includes/config/ui-schema.php:2367
+#: includes/config/ui-schema.php:2218
+#: includes/config/ui-schema.php:2266
+#: includes/config/ui-schema.php:2321
+#: includes/config/ui-schema.php:2397
 msgid "Use Custom Domain Name (CNAME)"
 msgstr ""
 
-#: includes/config/ui-schema.php:2189
+#: includes/config/ui-schema.php:2219
 msgid "Required to deliver media from R2, because its storage endpoint isn't public. Enter your bucket's public r2.dev URL (R2 → your bucket → Settings → Public access) or a custom domain connected to the bucket."
 msgstr ""
 
-#: includes/config/ui-schema.php:2200
-#: includes/config/ui-schema.php:2250
-#: includes/config/ui-schema.php:2303
-#: includes/config/ui-schema.php:2381
+#: includes/config/ui-schema.php:2230
+#: includes/config/ui-schema.php:2280
+#: includes/config/ui-schema.php:2333
+#: includes/config/ui-schema.php:2411
 msgid "Enter Domain"
 msgstr ""
 
-#: includes/config/ui-schema.php:2217
-#: includes/config/ui-schema.php:2348
+#: includes/config/ui-schema.php:2247
+#: includes/config/ui-schema.php:2378
 msgid "Other"
 msgstr ""
 
-#: includes/config/ui-schema.php:2223
-#: includes/config/ui-schema.php:2336
-#: includes/config/ui-schema.php:2354
+#: includes/config/ui-schema.php:2253
+#: includes/config/ui-schema.php:2366
+#: includes/config/ui-schema.php:2384
 msgid "Fast"
 msgstr ""
 
-#: includes/config/ui-schema.php:2231
-#: includes/config/ui-schema.php:2362
+#: includes/config/ui-schema.php:2261
+#: includes/config/ui-schema.php:2392
 msgid "How URL rewriting works"
 msgstr ""
 
-#: includes/config/ui-schema.php:2237
-#: includes/config/ui-schema.php:2292
-#: includes/config/ui-schema.php:2368
+#: includes/config/ui-schema.php:2267
+#: includes/config/ui-schema.php:2322
+#: includes/config/ui-schema.php:2398
 msgid "Serves media from a custom domain that has been pointed to your media storage."
 msgstr ""
 
-#: includes/config/ui-schema.php:2239
-#: includes/config/ui-schema.php:2370
+#: includes/config/ui-schema.php:2269
+#: includes/config/ui-schema.php:2400
 msgid "How to set a custom domain name"
 msgstr ""
 
-#: includes/config/ui-schema.php:2263
+#: includes/config/ui-schema.php:2293
 msgid "Force HTTPS"
 msgstr ""
 
-#: includes/config/ui-schema.php:2264
+#: includes/config/ui-schema.php:2294
 msgid "Serve media over https, even when the bucket or custom domain URL starts with http://. When off, URLs keep the scheme they are configured with."
 msgstr ""
 
-#: includes/config/ui-schema.php:2314
+#: includes/config/ui-schema.php:2344
 msgid "Amazon CloudFront"
 msgstr ""
 
-#: includes/config/ui-schema.php:2315
+#: includes/config/ui-schema.php:2345
 msgid "Bunny.net"
 msgstr ""
 
-#: includes/config/ui-schema.php:2316
+#: includes/config/ui-schema.php:2346
 msgid "Fastly"
 msgstr ""
 
-#: includes/config/ui-schema.php:2317
+#: includes/config/ui-schema.php:2347
 msgid "Cloudflare CDN"
 msgstr ""
 
-#: includes/config/ui-schema.php:2318
+#: includes/config/ui-schema.php:2348
 msgid "Akamai"
 msgstr ""
 
-#: includes/config/ui-schema.php:2319
+#: includes/config/ui-schema.php:2349
 msgid "KeyCDN"
 msgstr ""
 
-#: includes/config/ui-schema.php:2320
+#: includes/config/ui-schema.php:2350
 msgid "Gcore"
 msgstr ""
 
-#: includes/config/ui-schema.php:2321
+#: includes/config/ui-schema.php:2351
 msgid "Leaseweb CDN"
 msgstr ""
 
-#: includes/config/ui-schema.php:2322
+#: includes/config/ui-schema.php:2352
 msgid "CDNetworks"
 msgstr ""
 
@@ -1946,51 +1994,51 @@ msgstr[1] ""
 msgid "Media Library"
 msgstr ""
 
-#: includes/integrations/media-library.php:1166
+#: includes/integrations/media-library.php:1173
 msgid "File upload failed"
 msgstr ""
 
-#: includes/integrations/media-library.php:1187
+#: includes/integrations/media-library.php:1194
 msgid "HEIC source file not found"
 msgstr ""
 
-#: includes/integrations/media-library.php:1188
+#: includes/integrations/media-library.php:1195
 msgid "Animated video file not found"
 msgstr ""
 
-#: includes/integrations/media-library.php:1189
+#: includes/integrations/media-library.php:1196
 msgid "Animated video poster file not found"
 msgstr ""
 
-#: includes/integrations/media-library.php:1302
+#: includes/integrations/media-library.php:1309
 msgid "File not found"
 msgstr ""
 
-#: includes/integrations/media-library.php:1327
+#: includes/integrations/media-library.php:1334
 msgid "Original File not found"
 msgstr ""
 
 #. translators: %1$s: Image size name (e.g., thumbnail, medium, large).
-#: includes/integrations/media-library.php:1474
+#: includes/integrations/media-library.php:1481
 #, php-format
 msgid "Image size %1$s not found"
 msgstr ""
 
 #. translators: %1$s: Image size name (e.g., thumbnail, medium, large).
-#: includes/integrations/media-library.php:1490
+#: includes/integrations/media-library.php:1497
 #, php-format
 msgid "Image size %1$s upload failed"
 msgstr ""
 
-#: includes/integrations/media-library.php:1704
+#: includes/integrations/media-library.php:1737
 msgid "Provider :"
 msgstr ""
 
-#: includes/integrations/media-library.php:1712
+#: includes/integrations/media-library.php:1745
 msgid "Region :"
 msgstr ""
 
-#: includes/integrations/media-library.php:1719
+#: includes/integrations/media-library.php:1752
 msgid "Access :"
 msgstr ""
 
@@ -2277,6 +2325,7 @@ msgstr ""
 #: includes/tools/settings-transfer.php:239
 #: includes/tools/site-health.php:155
 #: app/src/components/ConnectionCard/index.jsx:29
+#: app/src/pages/MediaSettings/index.jsx:603
 #: assets/js/backend.js:2
 msgid "Off"
 msgstr ""
@@ -2735,7 +2784,7 @@ msgid "View details"
 msgstr ""
 
 #: app/src/components/HeaderPrgressIndicator/index.jsx:57
-#: app/src/pages/SyncScreen/index.jsx:497
+#: app/src/pages/SyncScreen/index.jsx:510
 #: assets/js/backend.js:2
 msgid "Paused"
 msgstr ""
@@ -2789,7 +2838,7 @@ msgstr ""
 
 #: app/src/components/ImagePreview/index.jsx:198
 #: app/src/components/ImagePreview/index.jsx:199
-#: app/src/pages/SyncScreen/index.jsx:761
+#: app/src/pages/SyncScreen/index.jsx:682
 #: assets/js/backend.js:2
 msgid "Download"
 msgstr ""
@@ -2846,7 +2895,7 @@ msgid "By source"
 msgstr ""
 
 #: app/src/components/LibrarySync/index.jsx:115
-#: app/src/pages/SyncScreen/index.jsx:694
+#: app/src/pages/SyncScreen/index.jsx:662
 #: assets/js/backend.js:2
 msgid "Progress"
 msgstr ""
@@ -2913,10 +2962,10 @@ msgstr ""
 #: app/src/pages/Configure/index.jsx:254
 #: app/src/pages/Configure/index.jsx:422
 #: app/src/pages/ImportExport/index.jsx:13
-#: app/src/pages/SyncScreen/index.jsx:335
-#: app/src/pages/SyncScreen/index.jsx:370
-#: app/src/pages/SyncScreen/index.jsx:405
-#: app/src/pages/SyncScreen/index.jsx:475
+#: app/src/pages/SyncScreen/index.jsx:348
+#: app/src/pages/SyncScreen/index.jsx:383
+#: app/src/pages/SyncScreen/index.jsx:418
+#: app/src/pages/SyncScreen/index.jsx:488
 #: app/src/pages/ToolPage/index.jsx:67
 #: app/src/pages/ToolPage/index.jsx:72
 #: assets/js/backend.js:2
@@ -2971,7 +3020,7 @@ msgid "Your plugin settings are not configured properly. Please ensure Service i
 msgstr ""
 
 #: app/src/components/SyncScreen/InfoBox/index.jsx:37
-#: app/src/pages/SyncScreen/index.jsx:677
+#: app/src/pages/SyncScreen/index.jsx:820
 #: assets/js/backend.js:2
 msgid "Nothing to process right now."
 msgstr ""
@@ -3006,13 +3055,14 @@ msgstr ""
 msgid "Your sync is running in the background. It may take some time, and regular site visits help it complete. Your site will stay online, and you can safely close this window."
 msgstr ""
 
-#: app/src/components/SyncScreen/SyncMethodToggle/index.jsx:41
 #: app/src/components/SyncScreen/SyncMethodToggle/index.jsx:44
+#: app/src/components/SyncScreen/SyncMethodToggle/index.jsx:72
+#: app/src/components/SyncScreen/SyncMethodToggle/index.jsx:75
 #: assets/js/backend.js:2
 msgid "Sync Method"
 msgstr ""
 
-#: app/src/components/SyncScreen/SyncMethodToggle/index.jsx:81
+#: app/src/components/SyncScreen/SyncMethodToggle/index.jsx:112
 #: app/src/pages/Configure/setCredentials.jsx:164
 #: assets/js/backend.js:2
 msgid "Recommended"
@@ -3118,7 +3168,7 @@ msgid "Please enter a provider name"
 msgstr ""
 
 #: app/src/pages/ChooseCDN/index.jsx:121
-#: app/src/pages/MediaSettings/index.jsx:356
+#: app/src/pages/MediaSettings/index.jsx:357
 #: assets/js/backend.js:2
 msgid "Please fix the highlighted errors before proceeding"
 msgstr ""
@@ -3339,142 +3389,182 @@ msgstr ""
 msgid "If you skip this, deleting media won’t remove its files from the cloud."
 msgstr ""
 
-#: app/src/pages/MediaSettings/index.jsx:392
+#: app/src/pages/MediaSettings/index.jsx:393
 #: assets/js/backend.js:2
 msgid "Failed to save settings. Please try again."
 msgstr ""
 
-#: app/src/pages/MediaSettings/index.jsx:403
+#: app/src/pages/MediaSettings/index.jsx:404
 #: assets/js/backend.js:2
 msgid "Saving configuration"
 msgstr ""
 
-#: app/src/pages/MediaSettings/index.jsx:688
+#: app/src/pages/MediaSettings/index.jsx:516
+#: assets/js/backend.js:2
+msgid "All off"
+msgstr ""
+
+#: app/src/pages/MediaSettings/index.jsx:535
+#: assets/js/backend.js:2
+msgid "A new upload goes to"
+msgstr ""
+
+#. translators: %d: number of settings switched on
+#: app/src/pages/MediaSettings/index.jsx:600
+#: assets/js/backend.js:2
+#, js-format
+msgid "%d on"
+msgstr ""
+
+#: app/src/pages/MediaSettings/index.jsx:640
+#: assets/js/backend.js:2
+msgid "Collapse all"
+msgstr ""
+
+#: app/src/pages/MediaSettings/index.jsx:641
+#: assets/js/backend.js:2
+msgid "Expand all"
+msgstr ""
+
+#: app/src/pages/MediaSettings/index.jsx:817
 #: assets/js/backend.js:2
 msgid "Enable"
 msgstr ""
 
-#: app/src/pages/SyncScreen/index.jsx:289
+#: app/src/pages/SyncScreen/index.jsx:298
 #: assets/js/backend.js:2
 msgid "Failed to save the sync method. Please try again."
 msgstr ""
 
-#: app/src/pages/SyncScreen/index.jsx:438
+#: app/src/pages/SyncScreen/index.jsx:451
 #: assets/js/backend.js:2
 msgid "Unable to download the file."
 msgstr ""
 
-#: app/src/pages/SyncScreen/index.jsx:490
-#: app/src/pages/SyncScreen/index.jsx:498
+#: app/src/pages/SyncScreen/index.jsx:503
+#: app/src/pages/SyncScreen/index.jsx:511
 #: assets/js/backend.js:2
 msgid "Completed"
 msgstr ""
 
-#: app/src/pages/SyncScreen/index.jsx:491
+#: app/src/pages/SyncScreen/index.jsx:504
 #: assets/js/backend.js:2
 msgid "Stopped"
 msgstr ""
 
-#: app/src/pages/SyncScreen/index.jsx:494
+#: app/src/pages/SyncScreen/index.jsx:507
 #: assets/js/backend.js:2
 msgid "Stopping…"
 msgstr ""
 
-#: app/src/pages/SyncScreen/index.jsx:494
+#: app/src/pages/SyncScreen/index.jsx:507
 #: assets/js/backend.js:2
 msgid "Pausing…"
 msgstr ""
 
-#: app/src/pages/SyncScreen/index.jsx:496
+#: app/src/pages/SyncScreen/index.jsx:509
 #: assets/js/backend.js:2
 msgid "Running"
 msgstr ""
 
-#: app/src/pages/SyncScreen/index.jsx:499
+#: app/src/pages/SyncScreen/index.jsx:512
 #: assets/js/backend.js:2
 msgid "Ready"
 msgstr ""
 
 #. translators: 1: succeeded items, 2: failed items
-#: app/src/pages/SyncScreen/index.jsx:504
+#: app/src/pages/SyncScreen/index.jsx:517
 #: assets/js/backend.js:2
 #, js-format
 msgid "%1$s succeeded, %2$s failed"
 msgstr ""
 
 #. translators: 1: synced media, 2: total media
-#: app/src/pages/SyncScreen/index.jsx:511
+#: app/src/pages/SyncScreen/index.jsx:524
 #: assets/js/backend.js:2
 #, js-format
 msgid "%1$s of %2$s media synced"
 msgstr ""
 
 #. translators: %s: number of items
-#: app/src/pages/SyncScreen/index.jsx:520
+#: app/src/pages/SyncScreen/index.jsx:533
+#: app/src/pages/SyncScreen/index.jsx:597
 #: assets/js/backend.js:2
 #, js-format
 msgid "%s items ready to process"
 msgstr ""
 
 #. translators: 1: processed items, 2: items in this run
-#: app/src/pages/SyncScreen/index.jsx:525
+#: app/src/pages/SyncScreen/index.jsx:538
 #: assets/js/backend.js:2
 #, js-format
 msgid "%1$s of %2$s processed"
 msgstr ""
 
-#: app/src/pages/SyncScreen/index.jsx:530
+#: app/src/pages/SyncScreen/index.jsx:551
 #: assets/js/backend.js:2
 msgid "Run again"
 msgstr ""
 
-#: app/src/pages/SyncScreen/index.jsx:530
-#: app/src/pages/SyncScreen/index.jsx:630
+#: app/src/pages/SyncScreen/index.jsx:552
 #: assets/js/backend.js:2
 msgid "Start"
 msgstr ""
 
-#: app/src/pages/SyncScreen/index.jsx:531
+#: app/src/pages/SyncScreen/index.jsx:555
 #: assets/js/backend.js:2
 msgid "Resume"
 msgstr ""
 
-#: app/src/pages/SyncScreen/index.jsx:532
+#: app/src/pages/SyncScreen/index.jsx:556
 #: assets/js/backend.js:2
 msgid "Pause"
 msgstr ""
 
-#: app/src/pages/SyncScreen/index.jsx:533
+#: app/src/pages/SyncScreen/index.jsx:557
 #: assets/js/backend.js:2
 msgid "Stop"
 msgstr ""
 
-#: app/src/pages/SyncScreen/index.jsx:575
+#: app/src/pages/SyncScreen/index.jsx:631
 #: assets/js/backend.js:2
 msgid "Syncing"
 msgstr ""
 
-#: app/src/pages/SyncScreen/index.jsx:611
+#: app/src/pages/SyncScreen/index.jsx:696
+#: app/src/pages/SyncScreen/index.jsx:712
 #: assets/js/backend.js:2
-msgid "Choose how it runs"
+msgid "This run"
 msgstr ""
 
-#: app/src/pages/SyncScreen/index.jsx:629
+#: app/src/pages/SyncScreen/index.jsx:711
 #: assets/js/backend.js:2
-msgid "Control the run"
+msgid "This run · paused"
 msgstr ""
 
-#: app/src/pages/SyncScreen/index.jsx:636
+#. translators: %s: items in this run
+#: app/src/pages/SyncScreen/index.jsx:719
+#: assets/js/backend.js:2
+#, js-format
+msgid "of %s processed"
+msgstr ""
+
+#: app/src/pages/SyncScreen/index.jsx:765
 #: assets/js/backend.js:2
 msgid "Another sync process is currently in progress. Please make sure that is finished or stop it before starting a new one."
 msgstr ""
 
-#: app/src/pages/SyncScreen/index.jsx:644
+#: app/src/pages/SyncScreen/index.jsx:773
 #: assets/js/backend.js:2
 msgid "WP-Cron is not enabled on your site. Please enable WP-Cron or configure a server-level cron job to ensure the sync feature operates correctly. Without an active cron process, the sync will not run even if it is initiated."
 msgstr ""
 
-#: app/src/pages/SyncScreen/index.jsx:798
+#: app/src/pages/SyncScreen/index.jsx:809
+#: assets/js/backend.js:2
+msgid "Run as"
+msgstr ""
+
+#: app/src/pages/SyncScreen/index.jsx:878
 #: assets/js/backend.js:2
 msgid "Counting matching media"
 msgstr ""
